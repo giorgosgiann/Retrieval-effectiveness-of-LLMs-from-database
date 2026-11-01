@@ -1,0 +1,59 @@
+# --- ΚΑΤΗΓΟΡΙΑ 1: Σκηνοθέτες ---
+Who directed the movie Pulp Fiction?
+Can you tell me the name of the director for Pulp Fiction?
+Who directed the movie The Dark Knight?
+Give me the director of The Dark Knight.
+Who is the director of the film Interstellar?
+Which person directed Interstellar?
+Who directed the movie The Matrix?
+Who directed the movie Gladiator?
+Can you tell me the name of the director for Gladiator?
+Who is the director of Titanic?
+
+# --- ΚΑΤΗΓΟΡΙΑ 2: Ηθοποιοί & Cast ---
+Which actors starred in the movie The Matrix?
+Who played in The Matrix?
+Which actors starred in the movie Forrest Gump?
+List the cast members of Forrest Gump.
+Who are the actors in the movie Fight Club?
+Can you name the cast of Fight Club?
+Which actors starred in the movie The Godfather?
+Who played in The Godfather?
+Which actors starred in the movie Goodfellas?
+List the cast members of Goodfellas.
+
+# --- ΚΑΤΗΓΟΡΙΑ 3: Μαθηματικά & Αθροίσματα ---
+How many movies did Steven Spielberg direct?
+What is the total number of films directed by Steven Spielberg?
+How many movies did Quentin Tarantino direct?
+What is the total number of films directed by Quentin Tarantino?
+How many movies did Martin Scorsese direct?
+Count the films directed by Martin Scorsese.
+How many movies did Christopher Nolan direct?
+How many movies did James Cameron direct?
+What is the total number of films directed by James Cameron?
+Count the films directed by David Fincher.
+
+# --- ΚΑΤΗΓΟΡΙΑ 4: Χρονολογικά Φίλτρα & Έτη ---
+What year was the movie The Shawshank Redemption released?
+When did The Shawshank Redemption come out?
+What year was the movie Inception released?
+When did the film Inception come out?
+What year was the movie The Silence of the Lambs released?
+List the movies Leonardo DiCaprio acted in between 2010 and 2015.
+Which films feature Leonardo DiCaprio released from 2010 to 2015?
+List the movies Tom Hanks acted in between 2000 and 2005.
+Which films feature Tom Hanks released from 2000 to 2005?
+List the movies Brad Pitt acted in between 2005 and 2010.
+
+# --- ΚΑΤΗΓΟΡΙΑ 5: Αξιολογήσεις ---
+What is the rating of the movie The Dark Knight?
+Tell me the IMDb rating for The Dark Knight.
+What is the rating of the movie Interstellar?
+Tell me the IMDb rating for Interstellar.
+What is the rating of the movie Pulp Fiction?
+What is the average rating of Fight Club?
+Tell me the IMDb rating for Fight Club.
+What is the rating of the movie The Matrix?
+What is the rating of the movie Gladiator?
+Tell me the IMDb rating for Gladiator.

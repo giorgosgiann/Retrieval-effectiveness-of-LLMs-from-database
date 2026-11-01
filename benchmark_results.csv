@@ -1,0 +1,51 @@
+Question ID,Question,Match Type,Similarity Score,T_cache (s),T_llm (s),T_db (s),Database Error
+1,Who directed the movie Pulp Fiction?,Zero-Shot,0.0,0.0,21.514,0.0117,No
+2,Can you tell me the name of the director for Pulp Fiction?,Similar Match,0.885,0.2238,13.708,0.9112,No
+3,Who directed the movie The Dark Knight?,Zero-Shot,0.502,0.1351,29.552,0.0115,No
+4,Give me the director of The Dark Knight.,Similar Match,0.839,0.1517,21.034,0.0137,No
+5,Who is the director of the film Interstellar?,Similar Match,0.645,0.1711,15.739,0.0112,No
+6,Which person directed Interstellar?,Similar Match,0.918,0.2014,14.183,0.0111,No
+7,Who directed the movie The Matrix?,Similar Match,0.668,0.1884,14.754,0.0218,No
+8,Who directed the movie Gladiator?,Zero-Shot,0.522,0.1944,21.433,0.0419,No
+9,Can you tell me the name of the director for Gladiator?,Similar Match,0.877,0.2599,6.243,0.03,No
+10,Who is the director of Titanic?,Similar Match,0.65,0.2279,13.985,0.0112,No
+11,Which actors starred in the movie The Matrix?,Similar Match,0.839,0.2576,33.061,0.0148,No
+12,Who played in The Matrix?,Similar Match,0.903,0.2784,28.416,0.0146,No
+13,Which actors starred in the movie Forrest Gump?,Zero-Shot,0.574,0.3191,28.041,0.0078,Yes
+14,List the cast members of Forrest Gump.,Zero-Shot,0.455,0.2876,22.135,0.0146,No
+15,Who are the actors in the movie Fight Club?,Zero-Shot,0.552,0.3115,21.804,0.0102,No
+16,Can you name the cast of Fight Club?,Similar Match,0.915,0.3364,5.679,0.012,No
+17,Which actors starred in the movie The Godfather?,Similar Match,0.692,0.3436,43.549,0.0261,No
+18,Who played in The Godfather?,Similar Match,0.918,0.481,71.93,0.0261,No
+19,Which actors starred in the movie Goodfellas?,Zero-Shot,0.595,0.5799,24.188,0.021,No
+20,List the cast members of Goodfellas.,Similar Match,0.901,0.4848,27.276,0.0198,No
+21,How many movies did Steven Spielberg direct?,Zero-Shot,0.574,0.5963,32.323,0.494,No
+22,What is the total number of films directed by Steven Spielberg?,Similar Match,0.912,0.7153,6.139,0.4866,No
+23,How many movies did Quentin Tarantino direct?,Similar Match,0.673,0.5017,16.446,0.4595,No
+24,What is the total number of films directed by Quentin Tarantino?,Exact Match,0.926,0.5087,0.0,0.4609,No
+25,How many movies did Martin Scorsese direct?,Similar Match,0.686,0.4831,9.581,0.4366,No
+26,Count the films directed by Martin Scorsese.,Similar Match,0.819,0.4878,101.683,0.0173,No
+27,How many movies did Christopher Nolan direct?,Similar Match,0.657,0.5627,19.714,0.4512,No
+28,How many movies did James Cameron direct?,Similar Match,0.745,0.5544,8.769,0.4079,No
+29,What is the total number of films directed by James Cameron?,Similar Match,0.896,0.5759,5.918,0.4049,No
+30,Count the films directed by David Fincher.,Similar Match,0.798,0.5593,20.516,0.4904,No
+31,What year was the movie The Shawshank Redemption released?,Zero-Shot,0.449,0.5857,18.325,0.0108,No
+32,When did The Shawshank Redemption come out?,Exact Match,0.946,0.637,0.0,0.0084,No
+33,What year was the movie Inception released?,Zero-Shot,0.502,0.6405,17.849,0.0128,No
+34,When did the film Inception come out?,Exact Match,0.956,0.651,0.0,0.0099,No
+35,What year was the movie The Silence of the Lambs released?,Zero-Shot,0.511,0.6767,14.019,0.0094,No
+36,List the movies Leonardo DiCaprio acted in between 2010 and 2015.,Zero-Shot,0.481,0.674,23.656,0.0069,Yes
+37,Which films feature Leonardo DiCaprio released from 2010 to 2015?,Zero-Shot,0.495,0.7625,60.229,0.0131,Yes
+38,List the movies Tom Hanks acted in between 2000 and 2005.,Zero-Shot,0.526,0.8206,32.349,0.0397,No
+39,Which films feature Tom Hanks released from 2000 to 2005?,Similar Match,0.849,0.8037,39.881,0.0083,Yes
+40,List the movies Brad Pitt acted in between 2005 and 2010.,Similar Match,0.689,0.9003,37.549,0.0122,Yes
+41,What is the rating of the movie The Dark Knight?,Similar Match,0.743,1.1588,11.488,0.0224,No
+42,Tell me the IMDb rating for The Dark Knight.,Similar Match,0.897,0.7087,11.197,0.0121,No
+43,What is the rating of the movie Interstellar?,Similar Match,0.703,0.7163,11.014,0.0202,No
+44,Tell me the IMDb rating for Interstellar.,Similar Match,0.873,0.7729,14.292,0.0107,No
+45,What is the rating of the movie Pulp Fiction?,Similar Match,0.756,0.8073,11.909,0.0114,No
+46,What is the average rating of Fight Club?,Zero-Shot,0.546,0.7905,17.767,0.0142,No
+47,Tell me the IMDb rating for Fight Club.,Similar Match,0.755,0.8349,21.698,1.1944,No
+48,What is the rating of the movie The Matrix?,Similar Match,0.789,0.9334,13.764,0.0104,No
+49,What is the rating of the movie Gladiator?,Similar Match,0.783,0.7904,19.001,0.013,No
+50,Tell me the IMDb rating for Gladiator.,Similar Match,0.881,1.04,16.422,0.0212,No
