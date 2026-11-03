@@ -47,8 +47,8 @@
 | `evaluate_bertscore.py` | Ο ίδιος agent με cache BERTScore |
 | `benchmark_questions.txt` | Οι 50 ερωτήσεις του πειράματος |
 | `ground_truth.json` | Το σωστό SQL κάθε ερώτησης (για έλεγχο ορθότητας) |
-| `check_ground_truth.py` | Τρέχει τα σωστά SQL και δείχνει τι επιστρέφουν |
-| `results/run1_preliminary/` | Τα αποτελέσματα (CSV) και οι μνήμες cache του πρώτου τρεξίματος |
+| `benchmark_results.csv` |`benchmark_results_bertscore.csv` |`benchmark_results_nocache.csv` | Τα αποτελέσματα (CSV)|
+
 
 ## Πώς το τρέχεις
 
