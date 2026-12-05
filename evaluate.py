@@ -49,6 +49,7 @@ RESULTS_DIR = "results"
 MAX_AGENT_STEPS = 15
 MAX_REPEATED_QUERIES = 2      # ίδιο ερώτημα ξανά και ξανά -> διακοπή του βρόχου
 MAX_ID_REJECTIONS = 2         # πόσες φορές απορρίπτουμε τελικό SQL με IDs που ο agent δεν είδε ποτέ
+MAX_FORMAT_RETRIES = 1        # τελική απάντηση χωρίς SQL (π.χ. "The director is ...") -> ζητάμε ξανά το SQL
 NUM_PREDICT = 1024            # όριο tokens ανά απάντηση
 OLLAMA_TIMEOUT_S = 180        # timeout ανά κλήση στο Ollama
 TOOL_MAX_ROWS = 50            # γραμμές που βλέπει το LLM στην εξερεύνηση
@@ -61,7 +62,7 @@ CACHE_EMPTY_RESULTS = False   # True: αποθήκευση και SQL που ε�
 CSV_COLUMNS = [
     "Run", "Question ID", "Group", "Question", "Match Type", "Similarity Score", "Cached Question", "Guard",
     "Cache Size", "T_embed (s)", "T_search (s)", "T_cache (s)", "T_llm (s)", "T_db (s)", "T_total (s)",
-    "ReAct Steps", "Hit Step Limit", "Repeated-Query Stop", "Ollama Timeout", "ID Rejections", "Unverified IDs",
+    "ReAct Steps", "Hit Step Limit", "Repeated-Query Stop", "Ollama Timeout", "ID Rejections", "Format Retries", "Unverified IDs",
     "Added To Cache", "Rows", "Status", "Correct (strict)", "Correct (lenient)", "Final SQL",
 ]
 
@@ -89,6 +90,11 @@ RULES:
 - NEVER guess identifiers or key values from pre-trained knowledge. ALWAYS look them up with the tool first.
 - Your final answer must be ONLY the SQL query inside a ```sql ``` block, with no other text.
 """
+
+NO_SQL_MSG = (
+    "Your answer did not contain a SQL query. Do not answer in words. Output ONLY the final SQL query that "
+    "answers the question, inside a ```sql block. You may reuse a query you already ran if it answers the question."
+)
 
 ID_REJECTION_MSG = (
     "Your SQL uses these identifiers, which never appeared in any query_database result in this conversation: "
@@ -230,6 +236,7 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
     seen_text = []          # όλα τα αποτελέσματα εργαλείων: εδώ ψάχνουμε αν ένα ID «το είδε» ο agent
     repeats = 0
     id_rejections = 0
+    format_retries = 0
 
     for _ in range(MAX_AGENT_STEPS):
         steps += 1
@@ -245,6 +252,11 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
         tool_calls = msg.get("tool_calls")
         if not tool_calls:
             final_text = msg.get("content") or ""
+            if not extract_sql(final_text) and format_retries < MAX_FORMAT_RETRIES:
+                format_retries += 1
+                print(f"   ⚠️ [ΑΠΑΝΤΗΣΗ ΧΩΡΙΣ SQL]: {final_text[:150]!r}")
+                messages.append({"role": "user", "content": NO_SQL_MSG})
+                continue
             bad_ids = unverified_ids(extract_sql(final_text), "\n".join(seen_text))
             if bad_ids and id_rejections < MAX_ID_REJECTIONS:
                 id_rejections += 1
@@ -289,6 +301,12 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
         try:
             response = _chat(messages, options)
             final_text = response["message"].get("content") or ""
+            if not extract_sql(final_text) and format_retries < MAX_FORMAT_RETRIES:
+                format_retries += 1
+                messages.append({"role": "assistant", "content": final_text})
+                messages.append({"role": "user", "content": NO_SQL_MSG})
+                response = _chat(messages, options)
+                final_text = response["message"].get("content") or ""
         except Exception as e:  # noqa: BLE001
             print(f"   ⚠️ [OLLAMA ΣΦΑΛΜΑ/TIMEOUT στο τελικό κάλεσμα]: {e}")
             timeout = True
@@ -303,6 +321,7 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
         "repeated_stop": repeated_stop,
         "timeout": timeout,
         "id_rejections": id_rejections,
+        "format_retries": format_retries,
         "unverified_ids": unverified_ids(sql, "\n".join(seen_text)),
         "raw": final_text,
     }
@@ -468,7 +487,7 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
     # --- T_llm ---
     t_llm = 0.0
     agent = {"steps": 0, "finished": True, "hit_step_limit": False, "repeated_stop": False, "timeout": False,
-             "id_rejections": 0, "unverified_ids": []}
+             "id_rejections": 0, "format_retries": 0, "unverified_ids": []}
     if reuse:
         final_sql = lk["sql"]
     else:
@@ -525,6 +544,7 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
         "Repeated-Query Stop": yn(agent["repeated_stop"]),
         "Ollama Timeout": yn(agent["timeout"]),
         "ID Rejections": agent["id_rejections"],
+        "Format Retries": agent["format_retries"],
         "Unverified IDs": " ".join(agent["unverified_ids"]),
         "Added To Cache": yn(added),
         "Rows": len(res["rows"]),
