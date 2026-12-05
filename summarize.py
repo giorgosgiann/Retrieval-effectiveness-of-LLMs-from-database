@@ -1,4 +1,8 @@
-"""Σύνοψη των runs: μέσος όρος και τυπική απόκλιση ανά ρύθμιση (nocache / cosine / bertscore ...).
+"""Σύνοψη των runs: μέσος όρος και τυπική απόκλιση ανά ρύθμιση
+(nocache / cosine_verified / bertscore_verified / cosine_unverified ...).
+
+Κάθε ρύθμιση που βρίσκεται στο results/ μπαίνει αυτόματα ως στήλη: αν τρέξεις αργότερα τις
+unverified, ξανατρέχεις μόνο αυτό το script, όχι τα υπόλοιπα runs.
 
     python summarize.py                    # διαβάζει results/*_run*.csv, γράφει results/summary.md
     python summarize.py --results-dir results --out results/summary.md
@@ -65,6 +69,19 @@ def run_stats(rows: list[dict]) -> dict:
         s[f"group:{g}:n"] = len(gr)
     exact = [r for r in rows if r["Match Type"] == "Exact Match"]
     s["exact_correct_strict"] = sum(r["Correct (strict)"] == "Yes" for r in exact)
+
+    # Διάδοση λαθών: λάθος SQL που μπήκε στη cache και μετά δόθηκε σε άλλη ερώτηση (reuse ή hint).
+    added = [r for r in rows if r["Added To Cache"] == "Yes"]
+    s["cache_added"] = len(added)
+    s["cache_added_wrong"] = sum(r["Correct (strict)"] != "Yes" for r in added)
+    served = [r for r in rows if r.get("Cached Entry Correct", "") in ("Yes", "No", "NA")]
+    from_wrong = [r for r in served if r["Cached Entry Correct"] != "Yes"]
+    s["served"] = len(served)
+    s["served_wrong"] = len(from_wrong)
+    s["served_wrong_reused"] = sum(r["Match Type"] == "Exact Match" for r in from_wrong)
+    s["propagated"] = sum(r["Correct (strict)"] != "Yes" for r in from_wrong)
+    s["served_right_but_wrong"] = sum(r["Cached Entry Correct"] == "Yes" and r["Correct (strict)"] != "Yes"
+                                      for r in served)
     return s
 
 
@@ -78,16 +95,20 @@ def mean_sd(values: list[float], fmt: str = "{:.1f}") -> str:
 
 
 def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
-    configs = sorted(runs, key=lambda c: (c != "nocache", c))
+    configs = sorted(runs, key=lambda c: (c != "nocache", "unverified" in c, c))
     per = {c: [run_stats(rows) for _, rows in sorted(runs[c].items())] for c in configs}
     out = ["# Σύνοψη αποτελεσμάτων", "",
            "Τιμές: μέσος όρος ± τυπική απόκλιση (δείγματος) ανάμεσα στα runs κάθε ρύθμισης.", ""]
 
-    def table(title: str, metrics: list[tuple[str, str, str]]):
-        out.extend([f"## {title}", "", "| | " + " | ".join(configs) + " |", "|---|" + "---|" * len(configs)])
-        out.append("| Runs | " + " | ".join(str(len(per[c])) for c in configs) + " |")
+    def table(title: str, metrics: list[tuple[str, str, str]], cols: list[str] | None = None, note: str = ""):
+        cols = configs if cols is None else cols
+        if not cols:
+            return
+        out.extend([f"## {title}", ""] + ([note, ""] if note else []) +
+                   ["| | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)])
+        out.append("| Runs | " + " | ".join(str(len(per[c])) for c in cols) + " |")
         for label, key, fmt in metrics:
-            cells = [mean_sd([s.get(key, 0) for s in per[c]], fmt) for c in configs]
+            cells = [mean_sd([s.get(key, 0) for s in per[c]], fmt) for c in cols]
             out.append(f"| {label} | " + " | ".join(cells) + " |")
         out.append("")
 
@@ -112,6 +133,16 @@ def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
     table("Τύπος απόφασης της cache (πλήθος ερωτήσεων)",
           [(k.removeprefix("match:"), k, "{:.1f}") for k in match_types] +
           [("Exact Match που ήταν σωστά (strict)", "exact_correct_strict", "{:.1f}")])
+    table("Διάδοση λαθών από την cache", [
+        ("SQL που μπήκαν στη cache", "cache_added", "{:.1f}"),
+        ("…από αυτά με λάθος αποτέλεσμα", "cache_added_wrong", "{:.1f}"),
+        ("Ερωτήσεις που πήραν SQL από τη cache (reuse ή hint)", "served", "{:.1f}"),
+        ("…από λάθος καταχώριση της cache", "served_wrong", "{:.1f}"),
+        ("…από λάθος καταχώριση, ως Exact reuse (χωρίς LLM)", "served_wrong_reused", "{:.1f}"),
+        ("Λάθη που διαδόθηκαν (λάθος καταχώριση → λάθος απάντηση)", "propagated", "{:.1f}"),
+        ("Σωστή καταχώριση αλλά λάθος απάντηση", "served_right_but_wrong", "{:.1f}"),
+    ], cols=[c for c in configs if c != "nocache"],
+        note="Με verified cache οι λάθος καταχωρίσεις πρέπει να είναι 0· η unverified δείχνει τι θα γινόταν χωρίς τον έλεγχο.")
     groups = sorted({k.split(":")[1] for c in configs for s in per[c] for k in s if k.startswith("group:")})
     if groups:
         rows = []

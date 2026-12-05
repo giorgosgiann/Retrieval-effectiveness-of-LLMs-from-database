@@ -186,3 +186,30 @@ def test_guarded_threshold_relies_on_guard_only_for_opposites():
     assert tt.guarded_stats(scores, labels, guard_ok, t) == (1.0, 1.0, 0)
     t_reuse, why = tt.choose_exact(scores, labels)
     assert "ΠΡΟΣΟΧΗ" in why               # χωρίς έλεγχο δεν υπάρχει όριο με precision=1
+
+
+def test_summarize_counts_propagated_errors():
+    import summarize
+    base = {"Run": "1", "Group": "A", "Similarity Score": "0", "Cached Question": "", "Guard": "",
+            "T_total (s)": "1", "ReAct Steps": "1", "Hit Step Limit": "No", "Repeated-Query Stop": "No",
+            "Ollama Timeout": "No", "Unverified IDs": "", "Status": "ok", "Final SQL": "SELECT 1",
+            "Format Retries": "0", "Correct (lenient)": "No"}
+    rows = [
+        dict(base, **{"Match Type": "Zero-Shot", "Added To Cache": "Yes", "Correct (strict)": "No",
+                      "Cached Entry Correct": ""}),
+        dict(base, **{"Match Type": "Exact Match", "Added To Cache": "No", "Correct (strict)": "No",
+                      "Cached Entry Correct": "No"}),
+        dict(base, **{"Match Type": "Similar Match", "Added To Cache": "Yes", "Correct (strict)": "Yes",
+                      "Cached Entry Correct": "No"}),
+        dict(base, **{"Match Type": "Similar Match", "Added To Cache": "No", "Correct (strict)": "No",
+                      "Cached Entry Correct": "Yes"}),
+    ]
+    s = summarize.run_stats(rows)
+    assert (s["cache_added"], s["cache_added_wrong"]) == (2, 1)
+    assert (s["served"], s["served_wrong"], s["served_wrong_reused"]) == (3, 2, 1)
+    assert s["propagated"] == 1 and s["served_right_but_wrong"] == 1
+    text = summarize.summarize({"nocache": {1: rows}, "cosine_verified": {1: rows},
+                                "cosine_unverified": {1: rows}})
+    header = next(l for l in text.splitlines() if l.startswith("| | nocache"))
+    assert header == "| | nocache | cosine_verified | cosine_unverified |"
+    assert "Διάδοση λαθών" in text

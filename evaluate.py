@@ -65,7 +65,7 @@ CSV_COLUMNS = [
     "Run", "Question ID", "Group", "Question", "Match Type", "Similarity Score", "Cached Question", "Guard",
     "Cache Size", "T_embed (s)", "T_search (s)", "T_cache (s)", "T_llm (s)", "T_db (s)", "T_total (s)",
     "ReAct Steps", "Hit Step Limit", "Repeated-Query Stop", "Ollama Timeout", "ID Rejections", "Format Retries", "Unverified IDs",
-    "Added To Cache", "Rows", "Status", "Correct (strict)", "Correct (lenient)", "Final SQL",
+    "Added To Cache", "Cached Entry Correct", "Rows", "Status", "Correct (strict)", "Correct (lenient)", "Final SQL",
 ]
 
 _ollama: ollama.Client | None = None
@@ -394,10 +394,10 @@ class CosineCache(_CacheBase):
     def _result(self, score, best, t_embed, t_search, q_emb):
         item = self.items[best] if best is not None else {}
         return {"score": score, "sql": item.get("sql"), "question": item.get("question"),
-                "q_emb": q_emb, "t_embed": t_embed, "t_search": t_search}
+                "correct": item.get("correct", ""), "q_emb": q_emb, "t_embed": t_embed, "t_search": t_search}
 
-    def add(self, question: str, sql: str, q_emb=None):
-        self.items.append({"question": question, "sql": sql})
+    def add(self, question: str, sql: str, q_emb=None, correct: str = ""):
+        self.items.append({"question": question, "sql": sql, "correct": correct})
         row = (q_emb if q_emb is not None else self._encode(question)).unsqueeze(0)
         self.embs = row if self.embs is None else self._torch.cat([self.embs, row], dim=0)
         self._save()
@@ -428,10 +428,10 @@ class BertScoreCache(_CacheBase):
         t_search = time.perf_counter() - t0
         item = self.items[best] if best is not None else {}
         return {"score": score, "sql": item.get("sql"), "question": item.get("question"),
-                "q_emb": None, "t_embed": 0.0, "t_search": t_search}
+                "correct": item.get("correct", ""), "q_emb": None, "t_embed": 0.0, "t_search": t_search}
 
-    def add(self, question: str, sql: str, q_emb=None):
-        self.items.append({"question": question, "sql": sql})
+    def add(self, question: str, sql: str, q_emb=None, correct: str = ""):
+        self.items.append({"question": question, "sql": sql, "correct": correct})
         self._save()
 
 
@@ -457,7 +457,8 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
     if cache is not None:
         lk = cache.lookup(question)
     else:
-        lk = {"score": 0.0, "sql": None, "question": None, "q_emb": None, "t_embed": 0.0, "t_search": 0.0}
+        lk = {"score": 0.0, "sql": None, "question": None, "correct": "", "q_emb": None,
+              "t_embed": 0.0, "t_search": 0.0}
     t_cache = lk["t_embed"] + lk["t_search"]
     score = lk["score"]
 
@@ -514,13 +515,17 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
     verdict = judge(ground_truth_result(idx, ground_truth), res)
 
     # --- Αποθήκευση στην cache ---
-    # Μόνο SQL που έτρεξε με αποτέλεσμα, που ο agent ολοκλήρωσε κανονικά (όχι μετά από όριο βημάτων,
+    # Πάντα: μόνο SQL που έτρεξε με αποτέλεσμα, που ο agent ολοκλήρωσε κανονικά (όχι μετά από όριο βημάτων,
     # βρόχο ή timeout), και που δεν περιέχει IDs τα οποία ο agent δεν είδε ποτέ στη βάση.
+    # --cache-policy verified (προεπιλογή): επιπλέον μόνο αν το αποτέλεσμα είναι σωστό (strict) σε σχέση με
+    # το ground truth, ώστε η cache να μη διαδίδει λάθη. Αντιστοιχεί σε cache όπου αποθηκεύονται μόνο
+    # επιβεβαιωμένες απαντήσεις. --cache-policy unverified: χωρίς αυτόν τον έλεγχο (για σύγκριση).
     added = False
     if cache is not None and (status == "ok" or (status == "empty" and CACHE_EMPTY_RESULTS)):
         if agent["finished"] and not agent["unverified_ids"]:
-            cache.add(question, final_sql, lk["q_emb"])
-            added = True
+            if cfg.cache_policy == "unverified" or verdict["strict"] == "Yes":
+                cache.add(question, final_sql, lk["q_emb"], correct=verdict["strict"])
+                added = True
 
     preview = str(res["rows"])[:200] if res["ok"] else f"Database Error: {res['error']}"
     print(f" [ΑΠΟΤΕΛΕΣΜΑ/{status}]: {preview}")
@@ -549,6 +554,8 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
         "Format Retries": agent["format_retries"],
         "Unverified IDs": " ".join(agent["unverified_ids"]),
         "Added To Cache": yn(added),
+        # Ήταν σωστή (strict) η ερώτηση της cache από την οποία ήρθε το SQL (reuse ή hint);
+        "Cached Entry Correct": lk["correct"] if (reuse or hint) else "",
         "Rows": len(res["rows"]),
         "Status": status,
         "Correct (strict)": verdict["strict"],
@@ -615,6 +622,9 @@ def parse_args(argv=None) -> argparse.Namespace:
                    help="τι γίνεται όταν score >= exact threshold. guarded: επαναχρησιμοποίηση μόνο αν ταιριάζουν "
                         "οντότητες, αριθμοί και συνθήκες, αλλιώς hint. hint: πάντα hint. reuse: όπως στο αρχικό "
                         "πείραμα (επαναχρησιμοποίηση χωρίς έλεγχο).")
+    p.add_argument("--cache-policy", choices=["verified", "unverified"], default="verified",
+                   help="verified: στη cache μπαίνει μόνο SQL με σωστό αποτέλεσμα (strict). "
+                        "unverified: χωρίς αυτόν τον έλεγχο, για να φανεί πόσα λάθη διαδίδονται")
     p.add_argument("--exact-threshold", type=float, default=None)
     p.add_argument("--similar-threshold", type=float, default=None)
     p.add_argument("--thresholds-file", default=None,
@@ -666,6 +676,7 @@ def parse_args(argv=None) -> argparse.Namespace:
         args.config = "nocache"
     else:
         args.config = args.similarity + ("" if args.exact_policy == "guarded" else f"_{args.exact_policy}")
+        args.config += f"_{args.cache_policy}"
     if args.tag:
         args.config += f"_{args.tag}"
     return args
@@ -721,6 +732,7 @@ def main(argv=None):
             "config": args.config, "run": run, "started": dt.datetime.now().isoformat(timespec="seconds"),
             "mode": args.mode, "similarity": args.similarity if args.mode == "cache" else None,
             "exact_policy": args.exact_policy if args.mode == "cache" else None,
+            "cache_policy": args.cache_policy if args.mode == "cache" else None,
             "exact_threshold": args.exact_threshold, "similar_threshold": args.similar_threshold,
             "thresholds_source": args.thresholds_source if args.mode == "cache" else None,
             "ollama_model": MODEL_NAME, "ollama_model_digest": digest, "seed": args.seed,
