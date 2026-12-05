@@ -36,8 +36,11 @@
                 │
                 ▼
         Στη cache μπαίνει μόνο SQL που: έτρεξε με αποτέλεσμα, ο agent
-        ολοκλήρωσε κανονικά, και δεν έχει ανεπιβεβαίωτα IDs
+        ολοκλήρωσε κανονικά, δεν έχει ανεπιβεβαίωτα IDs, και (verified
+        cache, προεπιλογή) δίνει τη σωστή απάντηση
 ```
+
+**Verified και unverified cache (`--cache-policy`).** Ένα SQL μπορεί να τρέξει κανονικά αλλά να δίνει λάθος απάντηση. Αν μπει στη cache, το λάθος περνά και σε επόμενες παρόμοιες ερωτήσεις. Με `--cache-policy verified` (προεπιλογή) στη cache μπαίνει μόνο SQL του οποίου το αποτέλεσμα είναι σωστό (strict) σε σύγκριση με το ground truth. Αντιστοιχεί σε μια cache όπου αποθηκεύονται μόνο επιβεβαιωμένες απαντήσεις. Με `--cache-policy unverified` ο έλεγχος αυτός παραλείπεται, για να φανεί στη διπλωματική πόσα λάθη θα διαδίδονταν χωρίς αυτόν. Ο πίνακας «Διάδοση λαθών από την cache» στο `results/summary.md` το μετρά.
 
 Συγκρίνουμε **δύο τρόπους** μέτρησης ομοιότητας των ερωτήσεων (`--similarity`):
 - **cosine** με embeddings (`all-MiniLM-L6-v2`): γρήγορο, γιατί τα embeddings της cache υπολογίζονται μία φορά.
@@ -84,10 +87,14 @@ export PGPASSWORD=ένας_κωδικός
 python evaluate.py --mode nocache --runs 3            # χωρίς cache (σημείο αναφοράς)
 python tune_thresholds.py --similarity cosine         # όρια → thresholds_cosine.json
 python tune_thresholds.py --similarity bertscore      # όρια → thresholds_bertscore.json
-python evaluate.py --similarity cosine --runs 3       # cache με cosine
-python evaluate.py --similarity bertscore --runs 3    # cache με BERTScore
+python evaluate.py --similarity cosine --runs 3       # cache με cosine (verified)
+python evaluate.py --similarity bertscore --runs 3    # cache με BERTScore (verified)
 python summarize.py                                   # πίνακας με μέσο όρο ± απόκλιση
-# ή όλα μαζί (μαζί με τη βαθμονόμηση):  RUNS=3 ./run_all.sh
+# ή όλα μαζί (μαζί με τη βαθμονόμηση):  ./run_all.sh
+
+# Προαιρετικά, όποτε θέλεις: unverified cache για σύγκριση. Δεν χρειάζεται να ξανατρέξεις τα
+# παραπάνω· το summarize.py προσθέτει αυτόματα τις νέες στήλες.
+./run_all.sh unverified
 ```
 
 Το `evaluate.py` **αρνείται να τρέξει** αν ο χρήστης της βάσης μπορεί να γράψει (π.χ. `postgres`). Για δοκιμές μόνο: `--allow-unsafe-role`.
@@ -97,6 +104,7 @@ python summarize.py                                   # πίνακας με μέ
 | Επιλογή | Τι κάνει |
 |---|---|
 | `--runs N` | N επαναλήψεις, η καθεμία με άδεια cache. Αρχεία `results/<ρύθμιση>_run<k>.csv` |
+| `--cache-policy verified` | (προεπιλογή) Στη cache μπαίνει μόνο SQL με σωστό αποτέλεσμα. `unverified`: χωρίς αυτόν τον έλεγχο. Αρχεία `cosine_verified_run1.csv`, `cosine_unverified_run1.csv` κ.λπ. |
 | `--exact-policy guarded` | (προεπιλογή) Exact μόνο αν περάσει ο έλεγχος, αλλιώς hint |
 | `--exact-policy hint` | Το Exact αντιμετωπίζεται πάντα ως ισχυρό hint (καλείται πάντα το LLM) |
 | `--exact-policy reuse` | Η αρχική συμπεριφορά (επαναχρησιμοποίηση χωρίς έλεγχο), για σύγκριση |
@@ -177,6 +185,7 @@ TEST_PGDATABASE=imdb_test PGUSER=postgres python -m pytest -q
 | `Format Retries` | Πόσες φορές ο agent απάντησε με λόγια αντί για SQL και του ζητήθηκε ξανά το SQL |
 | `Unverified IDs` | IDs που έμειναν στο τελικό SQL χωρίς να εμφανιστούν ποτέ στη βάση |
 | `Added To Cache` | Αν το SQL αποθηκεύτηκε στη cache |
+| `Cached Entry Correct` | Όταν η ερώτηση πήρε SQL από τη cache (reuse ή hint): αν εκείνη η καταχώριση ήταν σωστή |
 | `Rows`, `Status` | Γραμμές αποτελέσματος, `ok` / `empty` / `error` |
 | `Correct (strict)`, `Correct (lenient)` | Ορθότητα (βλ. παραπάνω) |
 
@@ -187,7 +196,7 @@ TEST_PGDATABASE=imdb_test PGUSER=postgres python -m pytest -q
 | Παρατήρηση | Τι άλλαξε |
 |---|---|
 | Το όριο Exact δεν ξεχωρίζει παραφράσεις από αντίθετα | `cache_guard.py`: πριν από Exact ελέγχονται οντότητες, αριθμοί, συνθήκες (before/after, above/below, highest/lowest, …) και ρόλοι (wrote/directed, …). Αν διαφέρουν, το SQL δίνεται μόνο ως hint. Επιλογή `--exact-policy hint` για «ισχυρό hint». Όρια από βαθμονόμηση σε ξεχωριστό σύνολο (`tune_thresholds.py`) |
-| Η cache διαδίδει λάθος SQL | Στη cache μπαίνει μόνο SQL από κανονική ολοκλήρωση του agent και χωρίς ανεπιβεβαίωτα IDs. Το hint προειδοποιεί ότι μπορεί να αφορά άλλη οντότητα/συνθήκη και ότι τα IDs πρέπει να ξαναψαχτούν |
+| Η cache διαδίδει λάθος SQL | Verified cache (προεπιλογή): στη cache μπαίνει μόνο SQL με σωστό αποτέλεσμα, από κανονική ολοκλήρωση του agent και χωρίς ανεπιβεβαίωτα IDs. Η unverified μένει για σύγκριση και το `summarize.py` μετρά πόσα λάθη διαδόθηκαν. Το hint προειδοποιεί ότι μπορεί να αφορά άλλη οντότητα/συνθήκη και ότι τα IDs πρέπει να ξαναψαχτούν |
 | Hard-coded IDs | Το τελικό SQL με tt…/nm… που δεν εμφανίστηκαν σε αποτέλεσμα της βάσης απορρίπτεται (έως 2 φορές) και ο agent καλείται να τα ψάξει. Ό,τι μένει καταγράφεται στη στήλη `Unverified IDs` |
 | Ένα run, χωρίς διασπορά | `--runs N`, `summarize.py` (μέσος όρος ± απόκλιση), digest μοντέλου και εκδόσεις σε κάθε `.meta.json`, `--expected-model-digest`, `requirements.txt` |
 | `check_correct` συγκρίνει σύνολα τιμών | Σύγκριση ανά γραμμή, strict και lenient δίπλα-δίπλα |
@@ -198,13 +207,14 @@ TEST_PGDATABASE=imdb_test PGUSER=postgres python -m pytest -q
 | Το "Hit Step Limit" μπερδεύει 3 αιτίες | Τρεις στήλες: `Hit Step Limit`, `Repeated-Query Stop`, `Ollama Timeout` |
 | Δύο διπλά scripts | Ένα `evaluate.py --similarity cosine\|bertscore`. Το `--mode nocache` δεν φορτώνει κανένα μοντέλο ομοιότητας |
 | Μικρά θέματα | imports στην αρχή, όχι `idx_has_gt`, `requirements.txt`, pinning |
-| Run με και χωρίς cache για σύγκριση | `run_all.sh` τρέχει nocache, cosine και BERTScore με τον ίδιο αριθμό runs |
+| Run με και χωρίς cache για σύγκριση | `run_all.sh` τρέχει nocache, cosine και BERTScore (verified) με τον ίδιο αριθμό runs· `run_all.sh unverified` προαιρετικά |
 | Benchmark 200 ερωτήσεων | Βλ. [Οι 200 ερωτήσεις](#οι-200-ερωτήσεις) |
 
 ## Περιορισμοί
 
 - Ένα μοντέλο (Qwen2.5 7B). Οι επαναλήψεις μετρούν τον θόρυβο του ίδιου μοντέλου, όχι τη γενίκευση σε άλλα.
 - Ο έλεγχος του `cache_guard.py` είναι ευρετικός και για αγγλικά: ένας τίτλος γραμμένος με πεζά δεν αναγνωρίζεται ως οντότητα. Όταν αμφιβάλλει, υποβιβάζει σε hint (ασφαλής κατεύθυνση).
+- Η verified cache χρησιμοποιεί το ground truth για να αποφασίσει τι θα αποθηκευτεί. Σε πραγματική χρήση αυτό θα ήταν επιβεβαίωση από χρήστη. Δείχνει το όφελος μιας cache χωρίς λάθη· η unverified δείχνει τη χειρότερη περίπτωση.
 - Το Ollama τρέχει στον ίδιο υπολογιστή με τα υπόλοιπα, οπότε οι χρόνοι έχουν διακυμάνσεις.
 - Το BERTScore χρησιμοποιεί μεγαλύτερο μοντέλο (`roberta-large`) από το cosine (`MiniLM`), οπότε η σύγκριση ταχύτητας δεν είναι ίδιου μεγέθους μοντέλου.
 - Τα ground-truth SQL των 200 ερωτήσεων ελέγχθηκαν στα πραγματικά δεδομένα του IMDb με το `tools/check_ground_truth.py` (όλα δίνουν αποτέλεσμα).

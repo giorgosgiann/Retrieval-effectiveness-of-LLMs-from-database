@@ -153,10 +153,10 @@ class DictCache:
     def lookup(self, q):
         it = self.items[-1] if self.items else {}
         return {"score": self.score if it else 0.0, "sql": it.get("sql"), "question": it.get("question"),
-                "q_emb": None, "t_embed": 0.0, "t_search": 0.0}
+                "correct": it.get("correct", ""), "q_emb": None, "t_embed": 0.0, "t_search": 0.0}
 
-    def add(self, q, sql, q_emb=None):
-        self.items.append({"question": q, "sql": sql})
+    def add(self, q, sql, q_emb=None, correct=""):
+        self.items.append({"question": q, "sql": sql, "correct": correct})
 
 
 def test_guarded_exact_blocks_opposite(ev, monkeypatch):
@@ -177,6 +177,25 @@ def test_guarded_exact_blocks_opposite(ev, monkeypatch):
     monkeypatch.setattr(ev, "_ollama", FakeOllama([]))
     row = ev.process_question(31, "Can you tell me the name of the director of Pulp Fiction?", cache2, gt, cfg)
     assert row["Match Type"] == "Exact Match" and row["T_llm (s)"] == 0.0 and row["Correct (strict)"] == "Yes"
+
+
+@pytest.mark.parametrize("policy,expect_added", [("verified", "No"), ("unverified", "Yes")])
+def test_cache_policy_keeps_wrong_sql_out(ev, monkeypatch, policy, expect_added):
+    """verified: SQL που τρέχει αλλά δίνει λάθος απάντηση δεν μπαίνει στη cache· unverified: μπαίνει."""
+    _use_role(monkeypatch, ev, "imdb_reader", "test")
+    gt = json.load(open(os.path.join(ROOT, "ground_truth.json"), encoding="utf-8"))
+    cfg = ev.parse_args(["--exact-threshold", "0.92", "--similar-threshold", "0.6", "--cache-policy", policy])
+    assert cfg.config == f"cosine_{policy}"
+    cache = DictCache(score=0.0)
+    wrong = "SELECT n.primaryname FROM imdb.name_basics n WHERE n.primaryname = 'Christopher Nolan'"
+    monkeypatch.setattr(ev, "_ollama", FakeOllama([answer(wrong)]))
+    row = ev.process_question(1, "Who directed the movie Pulp Fiction?", cache, gt, cfg)
+    assert row["Status"] == "ok" and row["Correct (strict)"] == "No"
+    assert row["Added To Cache"] == expect_added
+    # Σωστό SQL μπαίνει και με τις δύο πολιτικές, με σημείωση ότι είναι σωστό
+    monkeypatch.setattr(ev, "_ollama", FakeOllama([answer(gt["1"])]))
+    row = ev.process_question(1, "Who directed the movie Pulp Fiction?", cache, gt, cfg)
+    assert row["Added To Cache"] == "Yes" and cache.items[-1]["correct"] == "Yes"
 
 
 def test_answer_in_words_gets_one_retry(ev, monkeypatch):
