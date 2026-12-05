@@ -1,0 +1,12 @@
+# Εκδόσεις καρφωμένες για αναπαραγωγιμότητα (Python 3.10-3.13).
+# Κάθε run γράφει επίσης τις εκδόσεις που χρησιμοποιήθηκαν στο results/<config>_run<k>.meta.json.
+# Αν ήδη έχεις περιβάλλον που δουλεύει, κράτα το δικό σου: pip freeze > requirements.lock.txt
+psycopg2-binary==2.9.10
+ollama==0.4.7
+torch==2.6.0
+transformers==4.48.3
+sentence-transformers==3.4.1
+bert-score==0.3.13
+
+# μόνο για τα tests
+pytest==8.3.5

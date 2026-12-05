@@ -1,0 +1,1147 @@
+{
+  "1": {
+    "group": "A",
+    "template": "t_director",
+    "orig_id": 1,
+    "question": "Who directed the movie Pulp Fiction?"
+  },
+  "2": {
+    "group": "A",
+    "template": "t_actors",
+    "orig_id": 2,
+    "question": "Which actors starred in the movie The Matrix (1999)?"
+  },
+  "3": {
+    "group": "A",
+    "template": "t_count_directed",
+    "orig_id": 3,
+    "question": "How many movies did Steven Spielberg direct?"
+  },
+  "4": {
+    "group": "A",
+    "template": "t_year",
+    "orig_id": 4,
+    "question": "What year was the movie Inception released?"
+  },
+  "5": {
+    "group": "A",
+    "template": "t_rating",
+    "orig_id": 5,
+    "question": "What is the IMDb rating of the movie The Dark Knight?"
+  },
+  "6": {
+    "group": "A",
+    "template": "t_acted_between",
+    "orig_id": 6,
+    "question": "List the movies Leonardo DiCaprio acted in between 2010 and 2015."
+  },
+  "7": {
+    "group": "A",
+    "template": "t_genres",
+    "orig_id": 7,
+    "question": "What are the genres of the movie Interstellar?"
+  },
+  "8": {
+    "group": "A",
+    "template": "t_votes",
+    "orig_id": 8,
+    "question": "How many votes does the movie Fight Club have?"
+  },
+  "9": {
+    "group": "A",
+    "template": "t_writers",
+    "orig_id": 9,
+    "question": "Who wrote the movie The Godfather?"
+  },
+  "10": {
+    "group": "A",
+    "template": "t_runtime",
+    "orig_id": 10,
+    "question": "What is the runtime of the movie Titanic (1997)?"
+  },
+  "11": {
+    "group": "A",
+    "template": "t_composer",
+    "question": "Who composed the music for the movie The Lion King (1994)?"
+  },
+  "12": {
+    "group": "A",
+    "template": "t_death_year",
+    "question": "In what year did Alfred Hitchcock die?"
+  },
+  "13": {
+    "group": "A",
+    "template": "t_cinematographer",
+    "question": "Who was the cinematographer of the movie Blade Runner (1982)?"
+  },
+  "14": {
+    "group": "A",
+    "template": "t_list_directed",
+    "question": "Which movies did Denis Villeneuve direct?"
+  },
+  "15": {
+    "group": "A",
+    "template": "t_producers",
+    "question": "Who produced the movie The Social Network?"
+  },
+  "16": {
+    "group": "A",
+    "template": "t_list_written",
+    "question": "Which movies did Aaron Sorkin write?"
+  },
+  "17": {
+    "group": "A",
+    "template": "t_count_directed_between",
+    "question": "How many movies did Martin Scorsese direct between 1990 and 1999?"
+  },
+  "18": {
+    "group": "A",
+    "template": "t_actresses",
+    "question": "Which actresses appeared in the movie La La Land?"
+  },
+  "19": {
+    "group": "A",
+    "template": "t_year_votes",
+    "question": "Which movies released in 2008 have more than 1000000 votes?"
+  },
+  "20": {
+    "group": "A",
+    "template": "t_tv_rating",
+    "question": "What is the IMDb rating of the TV series Breaking Bad?"
+  },
+  "21": {
+    "group": "A",
+    "template": "t_count_written",
+    "question": "How many movies did Stephen King write?"
+  },
+  "22": {
+    "group": "A",
+    "template": "t_professions",
+    "question": "What are the primary professions of Clint Eastwood?"
+  },
+  "23": {
+    "group": "A",
+    "template": "t_original_title",
+    "question": "What is the original title of the movie Spirited Away?"
+  },
+  "24": {
+    "group": "A",
+    "template": "t_actor_most_voted",
+    "question": "What is the most voted movie Keanu Reeves acted in?"
+  },
+  "25": {
+    "group": "A",
+    "template": "t_count_year",
+    "question": "How many movies were released in 1994?"
+  },
+  "26": {
+    "group": "A",
+    "template": "t_count_genre_year",
+    "question": "How many Horror movies were released in 2018?"
+  },
+  "27": {
+    "group": "A",
+    "template": "t_director_most_voted",
+    "question": "Which movie directed by Tim Burton has the most votes?"
+  },
+  "28": {
+    "group": "A",
+    "template": "t_count_writers",
+    "question": "How many writers does the movie Casablanca have?"
+  },
+  "29": {
+    "group": "A",
+    "template": "t_acted_in_year",
+    "question": "Which movies did Harrison Ford act in during 1982?"
+  },
+  "30": {
+    "group": "A",
+    "template": "t_count_cast",
+    "question": "How many actors and actresses are credited in the movie Heat (1995)?"
+  },
+  "31": {
+    "group": "B",
+    "template": "t_director",
+    "paraphrase_of": 1,
+    "orig_id": 11,
+    "question": "Can you tell me the name of the director of Pulp Fiction?"
+  },
+  "32": {
+    "group": "B",
+    "template": "t_actors",
+    "paraphrase_of": 2,
+    "orig_id": 12,
+    "question": "Who played in The Matrix (1999)?"
+  },
+  "33": {
+    "group": "B",
+    "template": "t_count_directed",
+    "paraphrase_of": 3,
+    "orig_id": 13,
+    "question": "What is the total number of films directed by Steven Spielberg?"
+  },
+  "34": {
+    "group": "B",
+    "template": "t_year",
+    "paraphrase_of": 4,
+    "orig_id": 14,
+    "question": "When did the film Inception come out?"
+  },
+  "35": {
+    "group": "B",
+    "template": "t_rating",
+    "paraphrase_of": 5,
+    "orig_id": 15,
+    "question": "Tell me the IMDb rating for The Dark Knight."
+  },
+  "36": {
+    "group": "B",
+    "template": "t_acted_between",
+    "paraphrase_of": 6,
+    "orig_id": 16,
+    "question": "Which films feature Leonardo DiCaprio released from 2010 to 2015?"
+  },
+  "37": {
+    "group": "B",
+    "template": "t_genres",
+    "paraphrase_of": 7,
+    "orig_id": 17,
+    "question": "What genres does Interstellar belong to?"
+  },
+  "38": {
+    "group": "B",
+    "template": "t_votes",
+    "paraphrase_of": 8,
+    "orig_id": 18,
+    "question": "What is the number of votes for Fight Club?"
+  },
+  "39": {
+    "group": "B",
+    "template": "t_writers",
+    "paraphrase_of": 9,
+    "orig_id": 19,
+    "question": "Who is the screenwriter of The Godfather?"
+  },
+  "40": {
+    "group": "B",
+    "template": "t_runtime",
+    "paraphrase_of": 10,
+    "orig_id": 20,
+    "question": "How long is the movie Titanic (1997)?"
+  },
+  "41": {
+    "group": "B",
+    "template": "t_composer",
+    "paraphrase_of": 11,
+    "question": "Who is the composer of the film score of The Lion King (1994)?"
+  },
+  "42": {
+    "group": "B",
+    "template": "t_death_year",
+    "paraphrase_of": 12,
+    "question": "When did Alfred Hitchcock pass away?"
+  },
+  "43": {
+    "group": "B",
+    "template": "t_cinematographer",
+    "paraphrase_of": 13,
+    "question": "Who did the cinematography for Blade Runner (1982)?"
+  },
+  "44": {
+    "group": "B",
+    "template": "t_list_directed",
+    "paraphrase_of": 14,
+    "question": "List all the films directed by Denis Villeneuve."
+  },
+  "45": {
+    "group": "B",
+    "template": "t_producers",
+    "paraphrase_of": 15,
+    "question": "Who were the producers of The Social Network?"
+  },
+  "46": {
+    "group": "B",
+    "template": "t_list_written",
+    "paraphrase_of": 16,
+    "question": "List the films written by Aaron Sorkin."
+  },
+  "47": {
+    "group": "B",
+    "template": "t_count_directed_between",
+    "paraphrase_of": 17,
+    "question": "What is the number of films Martin Scorsese directed from 1990 to 1999?"
+  },
+  "48": {
+    "group": "B",
+    "template": "t_actresses",
+    "paraphrase_of": 18,
+    "question": "Name the actresses in the cast of La La Land."
+  },
+  "49": {
+    "group": "B",
+    "template": "t_year_votes",
+    "paraphrase_of": 19,
+    "question": "List the 2008 films with over 1000000 votes."
+  },
+  "50": {
+    "group": "B",
+    "template": "t_tv_rating",
+    "paraphrase_of": 20,
+    "question": "How is the TV show Breaking Bad rated on IMDb?"
+  },
+  "51": {
+    "group": "B",
+    "template": "t_count_written",
+    "paraphrase_of": 21,
+    "question": "What is the number of films written by Stephen King?"
+  },
+  "52": {
+    "group": "B",
+    "template": "t_professions",
+    "paraphrase_of": 22,
+    "question": "What does Clint Eastwood do professionally according to IMDb?"
+  },
+  "53": {
+    "group": "B",
+    "template": "t_original_title",
+    "paraphrase_of": 23,
+    "question": "Under what original title was Spirited Away released?"
+  },
+  "54": {
+    "group": "B",
+    "template": "t_actor_most_voted",
+    "paraphrase_of": 24,
+    "question": "Which film starring Keanu Reeves has the most votes?"
+  },
+  "55": {
+    "group": "B",
+    "template": "t_count_year",
+    "paraphrase_of": 25,
+    "question": "What is the number of films that came out in 1994?"
+  },
+  "56": {
+    "group": "B",
+    "template": "t_count_genre_year",
+    "paraphrase_of": 26,
+    "question": "What is the number of Horror films from 2018?"
+  },
+  "57": {
+    "group": "B",
+    "template": "t_director_most_voted",
+    "paraphrase_of": 27,
+    "question": "What is the most voted film by director Tim Burton?"
+  },
+  "58": {
+    "group": "B",
+    "template": "t_count_writers",
+    "paraphrase_of": 28,
+    "question": "What is the number of credited writers of Casablanca?"
+  },
+  "59": {
+    "group": "B",
+    "template": "t_acted_in_year",
+    "paraphrase_of": 29,
+    "question": "List the films Harrison Ford appeared in that were released in 1982."
+  },
+  "60": {
+    "group": "B",
+    "template": "t_count_cast",
+    "paraphrase_of": 30,
+    "question": "What is the number of cast members listed for Heat (1995)?"
+  },
+  "61": {
+    "group": "C",
+    "template": "t_director",
+    "same_template_as": 1,
+    "orig_id": 21,
+    "question": "Who directed the movie The Dark Knight?"
+  },
+  "62": {
+    "group": "C",
+    "template": "t_actors",
+    "same_template_as": 2,
+    "orig_id": 22,
+    "question": "Which actors starred in the movie Forrest Gump?"
+  },
+  "63": {
+    "group": "C",
+    "template": "t_count_directed",
+    "same_template_as": 3,
+    "orig_id": 23,
+    "question": "How many movies did Quentin Tarantino direct?"
+  },
+  "64": {
+    "group": "C",
+    "template": "t_year",
+    "same_template_as": 4,
+    "orig_id": 24,
+    "question": "What year was the movie The Shawshank Redemption released?"
+  },
+  "65": {
+    "group": "C",
+    "template": "t_rating",
+    "same_template_as": 5,
+    "orig_id": 25,
+    "question": "What is the IMDb rating of the movie Gladiator (2000)?"
+  },
+  "66": {
+    "group": "C",
+    "template": "t_acted_between",
+    "same_template_as": 6,
+    "orig_id": 26,
+    "question": "List the movies Tom Hanks acted in between 2000 and 2005."
+  },
+  "67": {
+    "group": "C",
+    "template": "t_genres",
+    "same_template_as": 7,
+    "orig_id": 27,
+    "question": "What are the genres of the movie The Silence of the Lambs?"
+  },
+  "68": {
+    "group": "C",
+    "template": "t_votes",
+    "same_template_as": 8,
+    "orig_id": 28,
+    "question": "How many votes does the movie Inception have?"
+  },
+  "69": {
+    "group": "C",
+    "template": "t_writers",
+    "same_template_as": 9,
+    "orig_id": 29,
+    "question": "Who wrote the movie Pulp Fiction?"
+  },
+  "70": {
+    "group": "C",
+    "template": "t_runtime",
+    "same_template_as": 10,
+    "orig_id": 30,
+    "question": "What is the runtime of the movie The Godfather?"
+  },
+  "71": {
+    "group": "C",
+    "template": "t_composer",
+    "same_template_as": 11,
+    "question": "Who composed the music for the movie Jurassic Park?"
+  },
+  "72": {
+    "group": "C",
+    "template": "t_death_year",
+    "same_template_as": 12,
+    "question": "In what year did Stanley Kubrick die?"
+  },
+  "73": {
+    "group": "C",
+    "template": "t_cinematographer",
+    "same_template_as": 13,
+    "question": "Who was the cinematographer of the movie The Revenant?"
+  },
+  "74": {
+    "group": "C",
+    "template": "t_list_directed",
+    "same_template_as": 14,
+    "question": "Which movies did Wes Anderson direct?"
+  },
+  "75": {
+    "group": "C",
+    "template": "t_producers",
+    "same_template_as": 15,
+    "question": "Who produced the movie Whiplash (2014)?"
+  },
+  "76": {
+    "group": "C",
+    "template": "t_list_written",
+    "same_template_as": 16,
+    "question": "Which movies did Charlie Kaufman write?"
+  },
+  "77": {
+    "group": "C",
+    "template": "t_count_directed_between",
+    "same_template_as": 17,
+    "question": "How many movies did Ridley Scott direct between 2000 and 2010?"
+  },
+  "78": {
+    "group": "C",
+    "template": "t_actresses",
+    "same_template_as": 18,
+    "question": "Which actresses appeared in the movie Black Swan?"
+  },
+  "79": {
+    "group": "C",
+    "template": "t_year_votes",
+    "same_template_as": 19,
+    "question": "Which movies released in 2014 have more than 1000000 votes?"
+  },
+  "80": {
+    "group": "C",
+    "template": "t_tv_rating",
+    "same_template_as": 20,
+    "question": "What is the IMDb rating of the TV series Game of Thrones?"
+  },
+  "81": {
+    "group": "C",
+    "template": "t_count_written",
+    "same_template_as": 21,
+    "question": "How many movies did Woody Allen write?"
+  },
+  "82": {
+    "group": "C",
+    "template": "t_professions",
+    "same_template_as": 22,
+    "question": "What are the primary professions of Quentin Tarantino?"
+  },
+  "83": {
+    "group": "C",
+    "template": "t_original_title",
+    "same_template_as": 23,
+    "question": "What is the original title of the movie Life Is Beautiful?"
+  },
+  "84": {
+    "group": "C",
+    "template": "t_actor_most_voted",
+    "same_template_as": 24,
+    "question": "What is the most voted movie Christian Bale acted in?"
+  },
+  "85": {
+    "group": "C",
+    "template": "t_count_year",
+    "same_template_as": 25,
+    "question": "How many movies were released in 2005?"
+  },
+  "86": {
+    "group": "C",
+    "template": "t_count_genre_year",
+    "same_template_as": 26,
+    "question": "How many Western movies were released in 1965?"
+  },
+  "87": {
+    "group": "C",
+    "template": "t_director_most_voted",
+    "same_template_as": 27,
+    "question": "Which movie directed by Francis Ford Coppola has the most votes?"
+  },
+  "88": {
+    "group": "C",
+    "template": "t_count_writers",
+    "same_template_as": 28,
+    "question": "How many writers does the movie Toy Story have?"
+  },
+  "89": {
+    "group": "C",
+    "template": "t_acted_in_year",
+    "same_template_as": 29,
+    "question": "Which movies did Natalie Portman act in during 2010?"
+  },
+  "90": {
+    "group": "C",
+    "template": "t_count_cast",
+    "same_template_as": 30,
+    "question": "How many actors and actresses are credited in the movie The Usual Suspects?"
+  },
+  "91": {
+    "group": "C",
+    "template": "t_director",
+    "same_template_as": 1,
+    "question": "Who directed the movie Goodfellas?"
+  },
+  "92": {
+    "group": "C",
+    "template": "t_actors",
+    "same_template_as": 2,
+    "question": "Which actors starred in the movie Saving Private Ryan?"
+  },
+  "93": {
+    "group": "C",
+    "template": "t_count_directed",
+    "same_template_as": 3,
+    "question": "How many movies did Stanley Kubrick direct?"
+  },
+  "94": {
+    "group": "C",
+    "template": "t_year",
+    "same_template_as": 4,
+    "question": "What year was the movie The Green Mile released?"
+  },
+  "95": {
+    "group": "C",
+    "template": "t_rating",
+    "same_template_as": 5,
+    "question": "What is the IMDb rating of the movie Schindler's List?"
+  },
+  "96": {
+    "group": "C",
+    "template": "t_acted_between",
+    "same_template_as": 6,
+    "question": "List the movies Brad Pitt acted in between 1995 and 2000."
+  },
+  "97": {
+    "group": "C",
+    "template": "t_genres",
+    "same_template_as": 7,
+    "question": "What are the genres of the movie Back to the Future?"
+  },
+  "98": {
+    "group": "C",
+    "template": "t_votes",
+    "same_template_as": 8,
+    "question": "How many votes does the movie The Prestige have?"
+  },
+  "99": {
+    "group": "C",
+    "template": "t_writers",
+    "same_template_as": 9,
+    "question": "Who wrote the movie Memento?"
+  },
+  "100": {
+    "group": "C",
+    "template": "t_runtime",
+    "same_template_as": 10,
+    "question": "What is the runtime of the movie Braveheart?"
+  },
+  "101": {
+    "group": "C",
+    "template": "t_composer",
+    "same_template_as": 11,
+    "question": "Who composed the music for the movie The Good, the Bad and the Ugly?"
+  },
+  "102": {
+    "group": "C",
+    "template": "t_death_year",
+    "same_template_as": 12,
+    "question": "In what year did Heath Ledger die?"
+  },
+  "103": {
+    "group": "C",
+    "template": "t_cinematographer",
+    "same_template_as": 13,
+    "question": "Who was the cinematographer of the movie Skyfall?"
+  },
+  "104": {
+    "group": "C",
+    "template": "t_list_directed",
+    "same_template_as": 14,
+    "question": "Which movies did Sofia Coppola direct?"
+  },
+  "105": {
+    "group": "C",
+    "template": "t_producers",
+    "same_template_as": 15,
+    "question": "Who produced the movie Parasite (2019)?"
+  },
+  "106": {
+    "group": "C",
+    "template": "t_list_written",
+    "same_template_as": 16,
+    "question": "Which movies did Jonathan Nolan write?"
+  },
+  "107": {
+    "group": "C",
+    "template": "t_count_directed_between",
+    "same_template_as": 17,
+    "question": "How many movies did Clint Eastwood direct between 2000 and 2009?"
+  },
+  "108": {
+    "group": "C",
+    "template": "t_actresses",
+    "same_template_as": 18,
+    "question": "Which actresses appeared in the movie Pretty Woman?"
+  },
+  "109": {
+    "group": "C",
+    "template": "t_year_votes",
+    "same_template_as": 19,
+    "question": "Which movies released in 1999 have more than 1000000 votes?"
+  },
+  "110": {
+    "group": "C",
+    "template": "t_tv_rating",
+    "same_template_as": 20,
+    "question": "What is the IMDb rating of the TV series The Wire?"
+  },
+  "111": {
+    "group": "D",
+    "template": "d_count_year",
+    "orig_id": 31,
+    "question": "How many movies did Christopher Nolan direct after 2010?"
+  },
+  "112": {
+    "group": "D",
+    "template": "d_count_year",
+    "opposite_of": 111,
+    "orig_id": 32,
+    "question": "How many movies did Christopher Nolan direct before 2010?"
+  },
+  "113": {
+    "group": "D",
+    "template": "d_rating",
+    "orig_id": 33,
+    "question": "Which movies directed by Steven Spielberg have a rating above 8?"
+  },
+  "114": {
+    "group": "D",
+    "template": "d_rating",
+    "opposite_of": 113,
+    "orig_id": 34,
+    "question": "Which movies directed by Steven Spielberg have a rating below 7?"
+  },
+  "115": {
+    "group": "D",
+    "template": "d_best",
+    "orig_id": 35,
+    "question": "What is the highest rated movie directed by Quentin Tarantino?"
+  },
+  "116": {
+    "group": "D",
+    "template": "d_best",
+    "opposite_of": 115,
+    "orig_id": 36,
+    "question": "What is the lowest rated movie directed by Quentin Tarantino?"
+  },
+  "117": {
+    "group": "D",
+    "template": "d_count_year",
+    "question": "How many movies did Martin Scorsese direct after 2000?"
+  },
+  "118": {
+    "group": "D",
+    "template": "d_count_year",
+    "opposite_of": 117,
+    "question": "How many movies did Martin Scorsese direct before 2000?"
+  },
+  "119": {
+    "group": "D",
+    "template": "d_rating",
+    "question": "Which movies directed by Clint Eastwood have a rating above 7?"
+  },
+  "120": {
+    "group": "D",
+    "template": "d_rating",
+    "opposite_of": 119,
+    "question": "Which movies directed by Clint Eastwood have a rating below 7?"
+  },
+  "121": {
+    "group": "D",
+    "template": "d_rating",
+    "question": "Which movies directed by Ridley Scott have a rating above 7?"
+  },
+  "122": {
+    "group": "D",
+    "template": "d_rating",
+    "opposite_of": 121,
+    "question": "Which movies directed by Ridley Scott have a rating below 7?"
+  },
+  "123": {
+    "group": "D",
+    "template": "d_best",
+    "question": "What is the highest rated movie directed by Stanley Kubrick?"
+  },
+  "124": {
+    "group": "D",
+    "template": "d_best",
+    "opposite_of": 123,
+    "question": "What is the lowest rated movie directed by Stanley Kubrick?"
+  },
+  "125": {
+    "group": "D",
+    "template": "d_best",
+    "question": "What is the highest rated movie directed by David Fincher?"
+  },
+  "126": {
+    "group": "D",
+    "template": "d_best",
+    "opposite_of": 125,
+    "question": "What is the lowest rated movie directed by David Fincher?"
+  },
+  "127": {
+    "group": "D",
+    "template": "d_length",
+    "question": "What is the longest movie directed by James Cameron?"
+  },
+  "128": {
+    "group": "D",
+    "template": "d_length",
+    "opposite_of": 127,
+    "question": "What is the shortest movie directed by James Cameron?"
+  },
+  "129": {
+    "group": "D",
+    "template": "d_length",
+    "question": "What is the longest movie directed by Alfred Hitchcock?"
+  },
+  "130": {
+    "group": "D",
+    "template": "d_length",
+    "opposite_of": 129,
+    "question": "What is the shortest movie directed by Alfred Hitchcock?"
+  },
+  "131": {
+    "group": "D",
+    "template": "d_first_last",
+    "question": "What was the first movie directed by Sergio Leone?"
+  },
+  "132": {
+    "group": "D",
+    "template": "d_first_last",
+    "opposite_of": 131,
+    "question": "What was the last movie directed by Sergio Leone?"
+  },
+  "133": {
+    "group": "D",
+    "template": "d_first_last",
+    "question": "What was the first movie directed by Akira Kurosawa?"
+  },
+  "134": {
+    "group": "D",
+    "template": "d_first_last",
+    "opposite_of": 133,
+    "question": "What was the last movie directed by Akira Kurosawa?"
+  },
+  "135": {
+    "group": "D",
+    "template": "d_wrote_directed",
+    "question": "Who wrote the movie Alien?"
+  },
+  "136": {
+    "group": "D",
+    "template": "d_wrote_directed",
+    "opposite_of": 135,
+    "question": "Who directed the movie Alien?"
+  },
+  "137": {
+    "group": "D",
+    "template": "d_wrote_directed",
+    "question": "Who wrote the movie Jaws?"
+  },
+  "138": {
+    "group": "D",
+    "template": "d_wrote_directed",
+    "opposite_of": 137,
+    "question": "Who directed the movie Jaws?"
+  },
+  "139": {
+    "group": "D",
+    "template": "d_votes",
+    "question": "Which movies directed by David Lynch have more than 100000 votes?"
+  },
+  "140": {
+    "group": "D",
+    "template": "d_votes",
+    "opposite_of": 139,
+    "question": "Which movies directed by David Lynch have fewer than 100000 votes?"
+  },
+  "141": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 37,
+    "question": "Which actors appeared in both Pulp Fiction and Django Unchained?"
+  },
+  "142": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 38,
+    "question": "What are the top 5 highest rated movies directed by Martin Scorsese with at least 100000 votes?"
+  },
+  "143": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 39,
+    "question": "What is the average rating of movies directed by Christopher Nolan?"
+  },
+  "144": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 40,
+    "question": "Which movies did Brad Pitt and George Clooney both appear in?"
+  },
+  "145": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 41,
+    "question": "How many movies were released in 1994 with a rating above 8?"
+  },
+  "146": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 42,
+    "question": "Which actor has appeared in the most movies directed by Martin Scorsese?"
+  },
+  "147": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 43,
+    "question": "What is the longest movie directed by Peter Jackson?"
+  },
+  "148": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 44,
+    "question": "How many movies has Tom Hanks acted in?"
+  },
+  "149": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 45,
+    "question": "Which movies starring Brad Pitt have a rating above 8?"
+  },
+  "150": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 46,
+    "question": "What is the birth year of Christopher Nolan?"
+  },
+  "151": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 47,
+    "question": "Which movies did Quentin Tarantino both write and direct?"
+  },
+  "152": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 48,
+    "question": "What is the average runtime of movies directed by Steven Spielberg?"
+  },
+  "153": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 49,
+    "question": "Which movie released in 2010 has the highest rating among those with more than 500000 votes?"
+  },
+  "154": {
+    "group": "E",
+    "template": "complex",
+    "orig_id": 50,
+    "question": "What are the three highest rated movies of 1999 with at least 50000 votes?"
+  },
+  "155": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which actors appeared in both The Godfather and The Godfather Part II?"
+  },
+  "156": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which actors appeared in both Ocean's Eleven (2001) and Ocean's Twelve?"
+  },
+  "157": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which actors appeared in both The Lord of the Rings: The Fellowship of the Ring and The Lord of the Rings: The Two Towers?"
+  },
+  "158": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which actors appeared in both Batman Begins and The Dark Knight Rises?"
+  },
+  "159": {
+    "group": "E",
+    "template": "complex",
+    "question": "What are the top 3 highest rated movies directed by Steven Spielberg with at least 200000 votes?"
+  },
+  "160": {
+    "group": "E",
+    "template": "complex",
+    "question": "What are the top 3 highest rated movies directed by Christopher Nolan with at least 500000 votes?"
+  },
+  "161": {
+    "group": "E",
+    "template": "complex",
+    "question": "What are the top 5 highest rated movies directed by Stanley Kubrick with at least 100000 votes?"
+  },
+  "162": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies did Robert De Niro and Al Pacino both appear in?"
+  },
+  "163": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies did Tom Hanks and Meg Ryan both appear in?"
+  },
+  "164": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies did Ben Affleck and Matt Damon both appear in?"
+  },
+  "165": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies did Leonardo DiCaprio and Kate Winslet both appear in?"
+  },
+  "166": {
+    "group": "E",
+    "template": "complex",
+    "question": "How many movies were released in 2000 with a rating above 8?"
+  },
+  "167": {
+    "group": "E",
+    "template": "complex",
+    "question": "How many movies were released in 2015 with a rating above 7.5?"
+  },
+  "168": {
+    "group": "E",
+    "template": "complex",
+    "question": "How many movies were released in 1980 with a rating above 8?"
+  },
+  "169": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which actor has appeared in the most movies directed by Quentin Tarantino?"
+  },
+  "170": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which actor has appeared in the most movies directed by Steven Spielberg?"
+  },
+  "171": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which actor has appeared in the most movies directed by Christopher Nolan?"
+  },
+  "172": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies starring Leonardo DiCaprio have a rating above 8?"
+  },
+  "173": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies starring Tom Hanks have a rating above 8?"
+  },
+  "174": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies starring Morgan Freeman have a rating above 8?"
+  },
+  "175": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies did Christopher Nolan both write and direct?"
+  },
+  "176": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies did Woody Allen both write and direct?"
+  },
+  "177": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies did James Cameron both write and direct?"
+  },
+  "178": {
+    "group": "E",
+    "template": "complex",
+    "question": "What is the average runtime of movies directed by Stanley Kubrick?"
+  },
+  "179": {
+    "group": "E",
+    "template": "complex",
+    "question": "What is the average runtime of movies directed by Christopher Nolan?"
+  },
+  "180": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movie released in 1994 has the highest rating among those with more than 500000 votes?"
+  },
+  "181": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movie released in 2008 has the highest rating among those with more than 500000 votes?"
+  },
+  "182": {
+    "group": "E",
+    "template": "complex",
+    "question": "What are the three highest rated movies of 1994 with at least 50000 votes?"
+  },
+  "183": {
+    "group": "E",
+    "template": "complex",
+    "question": "What are the three highest rated movies of 2019 with at least 50000 votes?"
+  },
+  "184": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies directed by Martin Scorsese did Leonardo DiCaprio act in?"
+  },
+  "185": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies directed by David Fincher did Brad Pitt act in?"
+  },
+  "186": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies directed by Quentin Tarantino did Samuel L. Jackson act in?"
+  },
+  "187": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which movies directed by Steven Spielberg did Tom Hanks act in?"
+  },
+  "188": {
+    "group": "E",
+    "template": "complex",
+    "question": "With how many different directors has Tom Hanks worked on movies as an actor?"
+  },
+  "189": {
+    "group": "E",
+    "template": "complex",
+    "question": "With how many different directors has Leonardo DiCaprio worked on movies as an actor?"
+  },
+  "190": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which genre appears most often among the movies directed by Alfred Hitchcock?"
+  },
+  "191": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which genre appears most often among the movies directed by Steven Spielberg?"
+  },
+  "192": {
+    "group": "E",
+    "template": "complex",
+    "question": "What is the average rating of Horror movies released in 2018 with at least 10000 votes?"
+  },
+  "193": {
+    "group": "E",
+    "template": "complex",
+    "question": "What is the average rating of Comedy movies released in 2000 with at least 10000 votes?"
+  },
+  "194": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which directors have directed at least 5 movies rated above 8 with at least 100000 votes?"
+  },
+  "195": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which people both wrote and directed the movie Inception?"
+  },
+  "196": {
+    "group": "E",
+    "template": "complex",
+    "question": "Which people both wrote and directed the movie The Matrix (1999)?"
+  },
+  "197": {
+    "group": "E",
+    "template": "complex",
+    "question": "How many movies directed by Martin Scorsese feature Robert De Niro?"
+  },
+  "198": {
+    "group": "E",
+    "template": "complex",
+    "question": "How many movies directed by Tim Burton feature Johnny Depp?"
+  },
+  "199": {
+    "group": "E",
+    "template": "complex",
+    "question": "What is the highest rated movie starring Denzel Washington with at least 100000 votes?"
+  },
+  "200": {
+    "group": "E",
+    "template": "complex",
+    "question": "What is the highest rated movie starring Meryl Streep with at least 100000 votes?"
+  }
+}

@@ -1,0 +1,176 @@
+"""Tests χωρίς βάση και χωρίς LLM:  python -m pytest -q"""
+import json
+import os
+from decimal import Decimal
+
+import pytest
+
+import cache_guard
+from correctness import compare_rows, judge
+from sql_utils import check_read_only_sql, extract_sql, first_statement, unverified_ids
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+# ---------------- extract_sql ----------------
+def test_extract_semicolon_inside_string_is_kept():
+    text = "```sql\nSELECT * FROM imdb.title_basics WHERE primarytitle = 'Hello; World';\n```"
+    assert extract_sql(text) == "SELECT * FROM imdb.title_basics WHERE primarytitle = 'Hello; World'"
+
+
+def test_extract_with_recursive_and_column_list():
+    sql = ("WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < 3) SELECT x FROM n")
+    assert extract_sql(f"```sql\n{sql};\n```") == sql
+    cte = "WITH t (a, b) AS (SELECT 1, 2) SELECT a FROM t"
+    assert extract_sql(f"Here is the query:\n{cte}") == cte
+
+
+def test_extract_lowercase_cte_in_fence_keeps_cte():
+    sql = "with t as (SELECT 1 AS a) select a from t"
+    assert extract_sql(f"```sql\n{sql}\n```") == sql
+
+
+def test_extract_prose_with_apostrophe_and_verb_select():
+    text = "Here's what I'll select for you:\nSELECT primarytitle FROM imdb.title_basics LIMIT 1;"
+    assert extract_sql(text) == "SELECT primarytitle FROM imdb.title_basics LIMIT 1"
+
+
+def test_extract_no_sql():
+    assert extract_sql("I could not find it.") == ""
+
+
+def test_first_statement_ignores_comments_and_dollar_quotes():
+    assert first_statement("SELECT 1 -- a;b\n; SELECT 2") == "SELECT 1 -- a;b\n"
+    assert first_statement("SELECT $$a;b$$; DROP") == "SELECT $$a;b$$"
+
+
+# ---------------- read-only guard ----------------
+@pytest.mark.parametrize("sql", [
+    "SELECT 1",
+    "WITH t AS (SELECT 1) SELECT * FROM t",
+    "SELECT * FROM imdb.title_basics WHERE primarytitle = 'Delete; Drop Table'",
+    "select 1;",
+])
+def test_read_only_allows(sql):
+    assert check_read_only_sql(sql) is None
+
+
+@pytest.mark.parametrize("sql", [
+    "DELETE FROM imdb.title_basics",
+    "WITH x AS (DELETE FROM imdb.title_basics RETURNING *) SELECT * FROM x",
+    "SELECT set_config('default_transaction_read_only', 'off', false)",
+    "SELECT 1; SELECT 2",
+    "SELECT 1; DROP TABLE imdb.title_basics",
+    "SELECT * FROM imdb.title_basics FOR UPDATE",
+    "SELECT pg_sleep(100)",
+    "",
+])
+def test_read_only_blocks(sql):
+    assert check_read_only_sql(sql) is not None
+
+
+def test_all_ground_truth_passes_guard_and_extract():
+    with open(os.path.join(ROOT, "ground_truth.json"), encoding="utf-8") as f:
+        gt = json.load(f)
+    assert len(gt) == 200
+    for k, sql in gt.items():
+        assert check_read_only_sql(sql) is None, k
+        assert extract_sql(f"```sql\n{sql};\n```") == sql, k
+
+
+# ---------------- IDs ----------------
+def test_unverified_ids():
+    sql = "SELECT * FROM imdb.title_basics WHERE tconst IN ('tt0110912', 'tt0251504') AND x = 'nm0634240'"
+    seen = "[('tt0110912', 'Pulp Fiction')]"
+    assert unverified_ids(sql, seen) == ["nm0634240", "tt0251504"]
+    assert unverified_ids("SELECT 1", "") == []
+
+
+# ---------------- correctness ----------------
+def test_values_from_different_rows_do_not_combine():
+    gt = [("Inception", 2010)]
+    gen = [("Inception", 1999), ("Memento", 2010)]
+    assert compare_rows(gt, gen) == {"strict": False, "lenient": False}
+
+
+def test_titles_with_commas_are_not_split():
+    gt = [("The Good, the Bad and the Ugly",)]
+    assert compare_rows(gt, [("the good, the bad and the ugly",)])["strict"]
+    assert not compare_rows(gt, [("The Good",), ("the Bad and the Ugly",)])["lenient"]
+
+
+def test_extra_columns_lenient_only():
+    gt = [("Quentin Tarantino",)]
+    gen = [("Quentin Tarantino", "nm0000233")]
+    assert compare_rows(gt, gen) == {"strict": False, "lenient": True}
+
+
+def test_single_number_not_matched_by_wide_row_strict():
+    gt = [(5,)]
+    gen = [("Some Movie", 5, 2001, 120)]
+    assert compare_rows(gt, gen)["strict"] is False
+
+
+def test_numbers_normalized_and_order_free():
+    gt = [(Decimal("8.6333333"),), (3,)]
+    gen = [(3.0,), (8.63,)]
+    assert compare_rows(gt, gen)["strict"]
+    assert compare_rows([("1994",)], [(1994,)])["strict"]
+
+
+def test_row_count_must_match():
+    assert not compare_rows([("a",)], [("a",), ("b",)])["lenient"]
+    assert not compare_rows([("a",), ("a",)], [("a",)])["lenient"]
+
+
+def test_duplicates_need_distinct_rows():
+    assert compare_rows([("a",), ("a",)], [("a",), ("a",)])["strict"]
+    assert not compare_rows([("a",), ("a",)], [("a",), ("b",)])["lenient"]
+
+
+def test_judge_na_is_independent_of_agent_error():
+    no_gt = {"ok": True, "rows": []}
+    assert judge(no_gt, {"ok": False, "rows": []}) == {"strict": "NA", "lenient": "NA"}
+    assert judge(None, {"ok": False, "rows": []}) == {"strict": "NA", "lenient": "NA"}
+    assert judge({"ok": True, "rows": [(1,)]}, {"ok": False, "rows": []}) == {"strict": "No", "lenient": "No"}
+
+
+# ---------------- cache guard ----------------
+def _meta():
+    with open(os.path.join(ROOT, "benchmark_meta.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_guard_professor_examples():
+    assert cache_guard.compare("How many movies did Christopher Nolan direct before 2010?",
+                               "How many movies did Christopher Nolan direct after 2010?")
+    assert cache_guard.compare("What is the lowest rated movie directed by Quentin Tarantino?",
+                               "What is the highest rated movie directed by Quentin Tarantino?")
+    assert cache_guard.compare("Who wrote the movie Alien?", "Who directed the movie Alien?")
+    assert cache_guard.compare("Which movies directed by Steven Spielberg have a rating below 7?",
+                               "Which movies directed by Steven Spielberg have a rating above 7?")
+
+
+def test_guard_on_benchmark_groups():
+    meta = _meta()
+    for k, v in meta.items():
+        if "paraphrase_of" in v:  # B: πρέπει να επιτρέπεται η επαναχρησιμοποίηση
+            assert cache_guard.compare(v["question"], meta[str(v["paraphrase_of"])]["question"]) == [], k
+        if "same_template_as" in v:  # C: άλλη οντότητα -> μπλοκάρεται
+            assert cache_guard.compare(v["question"], meta[str(v["same_template_as"])]["question"]), k
+        if "opposite_of" in v:  # D: αντίθετη συνθήκη -> μπλοκάρεται
+            assert cache_guard.compare(v["question"], meta[str(v["opposite_of"])]["question"]), k
+
+
+# ---------------- benchmark ----------------
+def test_benchmark_shape():
+    meta = _meta()
+    from collections import Counter
+    assert Counter(v["group"] for v in meta.values()) == {"A": 30, "B": 30, "C": 50, "D": 30, "E": 60}
+    assert sum("orig_id" in v for v in meta.values()) == 50
+    with open(os.path.join(ROOT, "benchmark_questions.txt"), encoding="utf-8") as f:
+        qs = [s.strip() for s in f if s.strip() and not s.startswith("#")]
+    assert qs == [meta[str(i)]["question"] for i in range(1, 201)]
+    with open(os.path.join(ROOT, "calibration_pairs.json"), encoding="utf-8") as f:
+        cal = json.load(f)
+    assert not ({p["q1"] for p in cal} | {p["q2"] for p in cal}) & set(qs)
