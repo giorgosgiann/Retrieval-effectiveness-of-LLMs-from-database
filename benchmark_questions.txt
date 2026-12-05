@@ -1,12 +1,12 @@
 # =====================================================================
-# 50 ερωτήσεις - σχεδιασμένες για να δοκιμάζουν ΚΑΘΕ πολιτική της cache.
-# Οι γραμμές με # αγνοούνται από το script. Η αρίθμηση = Question ID (για το ground_truth.json).
+# 200 ερωτήσεις benchmark. Παράγονται από το tools/build_benchmark.py (μην το αλλάζεις με το χέρι).
+# Οι γραμμές με # αγνοούνται. Η αρίθμηση = Question ID (για ground_truth.json / benchmark_meta.json).
 #
-# A (1-10)  Βασικές ερωτήσεις (νέα templates)      -> αναμένεται Zero-Shot (cold start)
-# B (11-20) Παραφράσεις των A (ίδια οντότητα)       -> αναμένεται Exact Match, ΙΔΙΟ SQL
-# C (21-30) Ίδιο template, ΑΛΛΗ οντότητα            -> αναμένεται Similar (hint), ΟΧΙ Exact
-# D (31-36) Hard negatives: αντίθετος περιορισμός    -> ΟΧΙ Exact (δοκιμάζουν false positives)
-# E (37-50) Νέες/σύνθετες ερωτήσεις (joins, αθροίσεις) -> Zero-Shot ή Similar
+# A (1-30)  Βασικές ερωτήσεις, 30 templates            -> αναμένεται Zero-Shot (cold start)
+# B (31-60)  Παραφράσεις των A (ίδια οντότητα)          -> αναμένεται Exact Match, ΙΔΙΟ SQL
+# C (61-110) Ίδιο template, ΑΛΛΗ οντότητα               -> αναμένεται Similar (hint), ΟΧΙ Exact
+# D (111-140) Hard negatives σε ζεύγη (αντίθετος περιορισμός) -> ΟΧΙ Exact
+# E (141-200) Σύνθετες ερωτήσεις (joins, aggregations)  -> Zero-Shot ή Similar
 # =====================================================================
 
 # --- A: Βασικές ---
@@ -20,8 +20,28 @@ What are the genres of the movie Interstellar?
 How many votes does the movie Fight Club have?
 Who wrote the movie The Godfather?
 What is the runtime of the movie Titanic (1997)?
+Who composed the music for the movie The Lion King (1994)?
+In what year did Alfred Hitchcock die?
+Who was the cinematographer of the movie Blade Runner (1982)?
+Which movies did Denis Villeneuve direct?
+Who produced the movie The Social Network?
+Which movies did Aaron Sorkin write?
+How many movies did Martin Scorsese direct between 1990 and 1999?
+Which actresses appeared in the movie La La Land?
+Which movies released in 2008 have more than 1000000 votes?
+What is the IMDb rating of the TV series Breaking Bad?
+How many movies did Stephen King write?
+What are the primary professions of Clint Eastwood?
+What is the original title of the movie Spirited Away?
+What is the most voted movie Keanu Reeves acted in?
+How many movies were released in 1994?
+How many Horror movies were released in 2018?
+Which movie directed by Tim Burton has the most votes?
+How many writers does the movie Casablanca have?
+Which movies did Harrison Ford act in during 1982?
+How many actors and actresses are credited in the movie Heat (1995)?
 
-# --- B: Παραφράσεις (ίδια οντότητα, αναμένεται Exact Match και ίδιο SQL) ---
+# --- B: Παραφράσεις των A ---
 Can you tell me the name of the director of Pulp Fiction?
 Who played in The Matrix (1999)?
 What is the total number of films directed by Steven Spielberg?
@@ -32,8 +52,28 @@ What genres does Interstellar belong to?
 What is the number of votes for Fight Club?
 Who is the screenwriter of The Godfather?
 How long is the movie Titanic (1997)?
+Who is the composer of the film score of The Lion King (1994)?
+When did Alfred Hitchcock pass away?
+Who did the cinematography for Blade Runner (1982)?
+List all the films directed by Denis Villeneuve.
+Who were the producers of The Social Network?
+List the films written by Aaron Sorkin.
+What is the number of films Martin Scorsese directed from 1990 to 1999?
+Name the actresses in the cast of La La Land.
+List the 2008 films with over 1000000 votes.
+How is the TV show Breaking Bad rated on IMDb?
+What is the number of films written by Stephen King?
+What does Clint Eastwood do professionally according to IMDb?
+Under what original title was Spirited Away released?
+Which film starring Keanu Reeves has the most votes?
+What is the number of films that came out in 1994?
+What is the number of Horror films from 2018?
+What is the most voted film by director Tim Burton?
+What is the number of credited writers of Casablanca?
+List the films Harrison Ford appeared in that were released in 1982.
+What is the number of cast members listed for Heat (1995)?
 
-# --- C: Ίδιο template, άλλη οντότητα (αναμένεται hint, ΟΧΙ Exact: το SQL πρέπει να αλλάξει) ---
+# --- C: Ίδιο template, άλλη οντότητα ---
 Who directed the movie The Dark Knight?
 Which actors starred in the movie Forrest Gump?
 How many movies did Quentin Tarantino direct?
@@ -44,16 +84,80 @@ What are the genres of the movie The Silence of the Lambs?
 How many votes does the movie Inception have?
 Who wrote the movie Pulp Fiction?
 What is the runtime of the movie The Godfather?
+Who composed the music for the movie Jurassic Park?
+In what year did Stanley Kubrick die?
+Who was the cinematographer of the movie The Revenant?
+Which movies did Wes Anderson direct?
+Who produced the movie Whiplash (2014)?
+Which movies did Charlie Kaufman write?
+How many movies did Ridley Scott direct between 2000 and 2010?
+Which actresses appeared in the movie Black Swan?
+Which movies released in 2014 have more than 1000000 votes?
+What is the IMDb rating of the TV series Game of Thrones?
+How many movies did Woody Allen write?
+What are the primary professions of Quentin Tarantino?
+What is the original title of the movie Life Is Beautiful?
+What is the most voted movie Christian Bale acted in?
+How many movies were released in 2005?
+How many Western movies were released in 1965?
+Which movie directed by Francis Ford Coppola has the most votes?
+How many writers does the movie Toy Story have?
+Which movies did Natalie Portman act in during 2010?
+How many actors and actresses are credited in the movie The Usual Suspects?
+Who directed the movie Goodfellas?
+Which actors starred in the movie Saving Private Ryan?
+How many movies did Stanley Kubrick direct?
+What year was the movie The Green Mile released?
+What is the IMDb rating of the movie Schindler's List?
+List the movies Brad Pitt acted in between 1995 and 2000.
+What are the genres of the movie Back to the Future?
+How many votes does the movie The Prestige have?
+Who wrote the movie Memento?
+What is the runtime of the movie Braveheart?
+Who composed the music for the movie The Good, the Bad and the Ugly?
+In what year did Heath Ledger die?
+Who was the cinematographer of the movie Skyfall?
+Which movies did Sofia Coppola direct?
+Who produced the movie Parasite (2019)?
+Which movies did Jonathan Nolan write?
+How many movies did Clint Eastwood direct between 2000 and 2009?
+Which actresses appeared in the movie Pretty Woman?
+Which movies released in 1999 have more than 1000000 votes?
+What is the IMDb rating of the TV series The Wire?
 
-# --- D: Hard negatives (ίδια οντότητα/διατύπωση, αντίθετος περιορισμός: λάθος SQL αν γίνει Exact) ---
+# --- D: Hard negatives (ζεύγη) ---
 How many movies did Christopher Nolan direct after 2010?
 How many movies did Christopher Nolan direct before 2010?
 Which movies directed by Steven Spielberg have a rating above 8?
 Which movies directed by Steven Spielberg have a rating below 7?
 What is the highest rated movie directed by Quentin Tarantino?
 What is the lowest rated movie directed by Quentin Tarantino?
+How many movies did Martin Scorsese direct after 2000?
+How many movies did Martin Scorsese direct before 2000?
+Which movies directed by Clint Eastwood have a rating above 7?
+Which movies directed by Clint Eastwood have a rating below 7?
+Which movies directed by Ridley Scott have a rating above 7?
+Which movies directed by Ridley Scott have a rating below 7?
+What is the highest rated movie directed by Stanley Kubrick?
+What is the lowest rated movie directed by Stanley Kubrick?
+What is the highest rated movie directed by David Fincher?
+What is the lowest rated movie directed by David Fincher?
+What is the longest movie directed by James Cameron?
+What is the shortest movie directed by James Cameron?
+What is the longest movie directed by Alfred Hitchcock?
+What is the shortest movie directed by Alfred Hitchcock?
+What was the first movie directed by Sergio Leone?
+What was the last movie directed by Sergio Leone?
+What was the first movie directed by Akira Kurosawa?
+What was the last movie directed by Akira Kurosawa?
+Who wrote the movie Alien?
+Who directed the movie Alien?
+Who wrote the movie Jaws?
+Who directed the movie Jaws?
+Which movies directed by David Lynch have more than 100000 votes?
+Which movies directed by David Lynch have fewer than 100000 votes?
 
-# --- E: Νέες / σύνθετες (πολλαπλά joins, aggregations) ---
+# --- E: Σύνθετες ---
 Which actors appeared in both Pulp Fiction and Django Unchained?
 What are the top 5 highest rated movies directed by Martin Scorsese with at least 100000 votes?
 What is the average rating of movies directed by Christopher Nolan?
@@ -68,3 +172,49 @@ Which movies did Quentin Tarantino both write and direct?
 What is the average runtime of movies directed by Steven Spielberg?
 Which movie released in 2010 has the highest rating among those with more than 500000 votes?
 What are the three highest rated movies of 1999 with at least 50000 votes?
+Which actors appeared in both The Godfather and The Godfather Part II?
+Which actors appeared in both Ocean's Eleven (2001) and Ocean's Twelve?
+Which actors appeared in both The Lord of the Rings: The Fellowship of the Ring and The Lord of the Rings: The Two Towers?
+Which actors appeared in both Batman Begins and The Dark Knight Rises?
+What are the top 3 highest rated movies directed by Steven Spielberg with at least 200000 votes?
+What are the top 3 highest rated movies directed by Christopher Nolan with at least 500000 votes?
+What are the top 5 highest rated movies directed by Stanley Kubrick with at least 100000 votes?
+Which movies did Robert De Niro and Al Pacino both appear in?
+Which movies did Tom Hanks and Meg Ryan both appear in?
+Which movies did Ben Affleck and Matt Damon both appear in?
+Which movies did Leonardo DiCaprio and Kate Winslet both appear in?
+How many movies were released in 2000 with a rating above 8?
+How many movies were released in 2015 with a rating above 7.5?
+How many movies were released in 1980 with a rating above 8?
+Which actor has appeared in the most movies directed by Quentin Tarantino?
+Which actor has appeared in the most movies directed by Steven Spielberg?
+Which actor has appeared in the most movies directed by Christopher Nolan?
+Which movies starring Leonardo DiCaprio have a rating above 8?
+Which movies starring Tom Hanks have a rating above 8?
+Which movies starring Morgan Freeman have a rating above 8?
+Which movies did Christopher Nolan both write and direct?
+Which movies did Woody Allen both write and direct?
+Which movies did James Cameron both write and direct?
+What is the average runtime of movies directed by Stanley Kubrick?
+What is the average runtime of movies directed by Christopher Nolan?
+Which movie released in 1994 has the highest rating among those with more than 500000 votes?
+Which movie released in 2008 has the highest rating among those with more than 500000 votes?
+What are the three highest rated movies of 1994 with at least 50000 votes?
+What are the three highest rated movies of 2019 with at least 50000 votes?
+Which movies directed by Martin Scorsese did Leonardo DiCaprio act in?
+Which movies directed by David Fincher did Brad Pitt act in?
+Which movies directed by Quentin Tarantino did Samuel L. Jackson act in?
+Which movies directed by Steven Spielberg did Tom Hanks act in?
+With how many different directors has Tom Hanks worked on movies as an actor?
+With how many different directors has Leonardo DiCaprio worked on movies as an actor?
+Which genre appears most often among the movies directed by Alfred Hitchcock?
+Which genre appears most often among the movies directed by Steven Spielberg?
+What is the average rating of Horror movies released in 2018 with at least 10000 votes?
+What is the average rating of Comedy movies released in 2000 with at least 10000 votes?
+Which directors have directed at least 5 movies rated above 8 with at least 100000 votes?
+Which people both wrote and directed the movie Inception?
+Which people both wrote and directed the movie The Matrix (1999)?
+How many movies directed by Martin Scorsese feature Robert De Niro?
+How many movies directed by Tim Burton feature Johnny Depp?
+What is the highest rated movie starring Denzel Washington with at least 100000 votes?
+What is the highest rated movie starring Meryl Streep with at least 100000 votes?

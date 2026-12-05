@@ -1,0 +1,462 @@
+[
+  {
+    "q1": "Who directed the movie The Truman Show?",
+    "q2": "Can you tell me the name of the director of The Truman Show?",
+    "label": "same"
+  },
+  {
+    "q1": "Who directed the movie The Truman Show?",
+    "q2": "Which filmmaker directed The Truman Show?",
+    "label": "same"
+  },
+  {
+    "q1": "Who directed the movie The Truman Show?",
+    "q2": "Who directed the movie Good Will Hunting?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "Who directed the movie The Truman Show?",
+    "q2": "How many votes does the movie The Pianist have?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "Which actors starred in the movie The Big Lebowski?",
+    "q2": "Who played in The Big Lebowski?",
+    "label": "same"
+  },
+  {
+    "q1": "Which actors starred in the movie The Big Lebowski?",
+    "q2": "Who were the main actors in The Big Lebowski?",
+    "label": "same"
+  },
+  {
+    "q1": "Which actors starred in the movie The Big Lebowski?",
+    "q2": "Which actors starred in the movie Fargo (1996)?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "Which actors starred in the movie The Big Lebowski?",
+    "q2": "Who wrote the movie No Country for Old Men?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct?",
+    "q2": "What is the total number of films directed by Billy Wilder?",
+    "label": "same"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct?",
+    "q2": "How many feature films has Billy Wilder directed?",
+    "label": "same"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct?",
+    "q2": "How many movies did Kathryn Bigelow direct?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct?",
+    "q2": "What is the runtime of the movie Apocalypse Now?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "What year was the movie Amadeus released?",
+    "q2": "When did the film Amadeus come out?",
+    "label": "same"
+  },
+  {
+    "q1": "What year was the movie Amadeus released?",
+    "q2": "In which year did Amadeus premiere?",
+    "label": "same"
+  },
+  {
+    "q1": "What year was the movie Amadeus released?",
+    "q2": "What year was the movie Zodiac released?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "What year was the movie Amadeus released?",
+    "q2": "Who composed the music for the movie Psycho?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "What is the IMDb rating of the movie Gone Girl?",
+    "q2": "Tell me the IMDb rating for Gone Girl.",
+    "label": "same"
+  },
+  {
+    "q1": "What is the IMDb rating of the movie Gone Girl?",
+    "q2": "How is Gone Girl rated on IMDb?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the IMDb rating of the movie Gone Girl?",
+    "q2": "What is the IMDb rating of the movie Get Out (2017)?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "What is the IMDb rating of the movie Gone Girl?",
+    "q2": "In what year did Billy Wilder die?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "List the movies Denzel Washington acted in between 1990 and 1999.",
+    "q2": "Which films feature Denzel Washington released from 1990 to 1999?",
+    "label": "same"
+  },
+  {
+    "q1": "List the movies Denzel Washington acted in between 1990 and 1999.",
+    "q2": "Show the movies with Denzel Washington in the cast from 1990 until 1999.",
+    "label": "same"
+  },
+  {
+    "q1": "List the movies Denzel Washington acted in between 1990 and 1999.",
+    "q2": "List the movies Johnny Depp acted in between 2003 and 2007.",
+    "label": "different_entity"
+  },
+  {
+    "q1": "List the movies Denzel Washington acted in between 1990 and 1999.",
+    "q2": "Which movies did Guillermo del Toro direct?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "What are the genres of the movie Mad Max: Fury Road?",
+    "q2": "What genres does Mad Max: Fury Road belong to?",
+    "label": "same"
+  },
+  {
+    "q1": "What are the genres of the movie Mad Max: Fury Road?",
+    "q2": "Which genres is Mad Max: Fury Road classified under?",
+    "label": "same"
+  },
+  {
+    "q1": "What are the genres of the movie Mad Max: Fury Road?",
+    "q2": "What are the genres of the movie Arrival (2016)?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "What are the genres of the movie Mad Max: Fury Road?",
+    "q2": "Who produced the movie Moonlight (2016)?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "How many votes does the movie The Pianist have?",
+    "q2": "What is the number of votes for The Pianist?",
+    "label": "same"
+  },
+  {
+    "q1": "How many votes does the movie The Pianist have?",
+    "q2": "How many IMDb users voted for The Pianist?",
+    "label": "same"
+  },
+  {
+    "q1": "How many votes does the movie The Pianist have?",
+    "q2": "How many votes does the movie Cast Away have?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "How many votes does the movie The Pianist have?",
+    "q2": "How many movies did Billy Wilder direct between 1950 and 1959?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "Who wrote the movie No Country for Old Men?",
+    "q2": "Who is the screenwriter of No Country for Old Men?",
+    "label": "same"
+  },
+  {
+    "q1": "Who wrote the movie No Country for Old Men?",
+    "q2": "Who wrote the screenplay for No Country for Old Men?",
+    "label": "same"
+  },
+  {
+    "q1": "Who wrote the movie No Country for Old Men?",
+    "q2": "Who wrote the movie The Grand Budapest Hotel?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "Who wrote the movie No Country for Old Men?",
+    "q2": "What is the IMDb rating of the TV series The Sopranos?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "What is the runtime of the movie Apocalypse Now?",
+    "q2": "How long is the movie Apocalypse Now?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the runtime of the movie Apocalypse Now?",
+    "q2": "How many minutes does Apocalypse Now last?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the runtime of the movie Apocalypse Now?",
+    "q2": "What is the runtime of the movie Taxi Driver?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "What is the runtime of the movie Apocalypse Now?",
+    "q2": "What is the original title of the movie City of God?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "Who composed the music for the movie Psycho?",
+    "q2": "Who is the composer of the film score of Psycho?",
+    "label": "same"
+  },
+  {
+    "q1": "Who composed the music for the movie Psycho?",
+    "q2": "Who wrote the score for Psycho?",
+    "label": "same"
+  },
+  {
+    "q1": "Who composed the music for the movie Psycho?",
+    "q2": "Who composed the music for the movie Vertigo?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "Who composed the music for the movie Psycho?",
+    "q2": "What is the most voted movie Cate Blanchett acted in?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "In what year did Billy Wilder die?",
+    "q2": "When did Billy Wilder pass away?",
+    "label": "same"
+  },
+  {
+    "q1": "In what year did Billy Wilder die?",
+    "q2": "What year did Billy Wilder die?",
+    "label": "same"
+  },
+  {
+    "q1": "In what year did Billy Wilder die?",
+    "q2": "In what year did Marlon Brando die?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "In what year did Billy Wilder die?",
+    "q2": "How many movies were released in 1977?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "Which movies did Guillermo del Toro direct?",
+    "q2": "List all the films directed by Guillermo del Toro.",
+    "label": "same"
+  },
+  {
+    "q1": "Which movies did Guillermo del Toro direct?",
+    "q2": "Show me every movie that Guillermo del Toro directed.",
+    "label": "same"
+  },
+  {
+    "q1": "Which movies did Guillermo del Toro direct?",
+    "q2": "Which movies did Kathryn Bigelow direct?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "Which movies did Guillermo del Toro direct?",
+    "q2": "How many actors and actresses are credited in the movie Raging Bull?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "Who produced the movie Moonlight (2016)?",
+    "q2": "Who were the producers of Moonlight (2016)?",
+    "label": "same"
+  },
+  {
+    "q1": "Who produced the movie Moonlight (2016)?",
+    "q2": "Which producers worked on Moonlight (2016)?",
+    "label": "same"
+  },
+  {
+    "q1": "Who produced the movie Moonlight (2016)?",
+    "q2": "Who produced the movie Amélie?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "Who produced the movie Moonlight (2016)?",
+    "q2": "Who directed the movie The Truman Show?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct between 1950 and 1959?",
+    "q2": "What is the number of films Billy Wilder directed from 1950 to 1959?",
+    "label": "same"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct between 1950 and 1959?",
+    "q2": "Count the movies Billy Wilder directed from 1950 through 1959.",
+    "label": "same"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct between 1950 and 1959?",
+    "q2": "How many movies did Woody Allen direct between 1980 and 1989?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct between 1950 and 1959?",
+    "q2": "Which actors starred in the movie The Big Lebowski?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "What is the IMDb rating of the TV series The Sopranos?",
+    "q2": "How is the TV show The Sopranos rated on IMDb?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the IMDb rating of the TV series The Sopranos?",
+    "q2": "What IMDb score does the TV series The Sopranos have?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the IMDb rating of the TV series The Sopranos?",
+    "q2": "What is the IMDb rating of the TV series Stranger Things?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "What is the IMDb rating of the TV series The Sopranos?",
+    "q2": "How many movies did Billy Wilder direct?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "What is the original title of the movie City of God?",
+    "q2": "Under what original title was City of God released?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the original title of the movie City of God?",
+    "q2": "What was City of God originally called?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the original title of the movie City of God?",
+    "q2": "What is the original title of the movie Pan's Labyrinth?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "What is the original title of the movie City of God?",
+    "q2": "What year was the movie Amadeus released?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "What is the most voted movie Cate Blanchett acted in?",
+    "q2": "Which film starring Cate Blanchett has the most votes?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the most voted movie Cate Blanchett acted in?",
+    "q2": "Which movie with Cate Blanchett in the cast has received the most votes?",
+    "label": "same"
+  },
+  {
+    "q1": "What is the most voted movie Cate Blanchett acted in?",
+    "q2": "What is the most voted movie Samuel L. Jackson acted in?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "What is the most voted movie Cate Blanchett acted in?",
+    "q2": "What is the IMDb rating of the movie Gone Girl?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "How many movies were released in 1977?",
+    "q2": "What is the number of films that came out in 1977?",
+    "label": "same"
+  },
+  {
+    "q1": "How many movies were released in 1977?",
+    "q2": "How many films came out in 1977?",
+    "label": "same"
+  },
+  {
+    "q1": "How many movies were released in 1977?",
+    "q2": "How many movies were released in 2012?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "How many movies were released in 1977?",
+    "q2": "List the movies Denzel Washington acted in between 1990 and 1999.",
+    "label": "unrelated"
+  },
+  {
+    "q1": "How many actors and actresses are credited in the movie Raging Bull?",
+    "q2": "What is the number of cast members listed for Raging Bull?",
+    "label": "same"
+  },
+  {
+    "q1": "How many actors and actresses are credited in the movie Raging Bull?",
+    "q2": "How many actors are in the cast of Raging Bull?",
+    "label": "same"
+  },
+  {
+    "q1": "How many actors and actresses are credited in the movie Raging Bull?",
+    "q2": "How many actors and actresses are credited in the movie The Terminator?",
+    "label": "different_entity"
+  },
+  {
+    "q1": "How many actors and actresses are credited in the movie Raging Bull?",
+    "q2": "What are the genres of the movie Mad Max: Fury Road?",
+    "label": "unrelated"
+  },
+  {
+    "q1": "How many movies did Billy Wilder direct after 1950?",
+    "q2": "How many movies did Billy Wilder direct before 1950?",
+    "label": "opposite"
+  },
+  {
+    "q1": "How many movies did Woody Allen direct after 1990?",
+    "q2": "How many movies did Woody Allen direct before 1990?",
+    "label": "opposite"
+  },
+  {
+    "q1": "Which movies directed by Guillermo del Toro have a rating above 7?",
+    "q2": "Which movies directed by Guillermo del Toro have a rating below 7?",
+    "label": "opposite"
+  },
+  {
+    "q1": "Which movies directed by Kathryn Bigelow have a rating above 7?",
+    "q2": "Which movies directed by Kathryn Bigelow have a rating below 7?",
+    "label": "opposite"
+  },
+  {
+    "q1": "What is the highest rated movie directed by Billy Wilder?",
+    "q2": "What is the lowest rated movie directed by Billy Wilder?",
+    "label": "opposite"
+  },
+  {
+    "q1": "What is the highest rated movie directed by Wes Anderson?",
+    "q2": "What is the lowest rated movie directed by Wes Anderson?",
+    "label": "opposite"
+  },
+  {
+    "q1": "What is the longest movie directed by Guillermo del Toro?",
+    "q2": "What is the shortest movie directed by Guillermo del Toro?",
+    "label": "opposite"
+  },
+  {
+    "q1": "What was the first movie directed by Billy Wilder?",
+    "q2": "What was the last movie directed by Billy Wilder?",
+    "label": "opposite"
+  },
+  {
+    "q1": "Who wrote the movie Taxi Driver?",
+    "q2": "Who directed the movie Taxi Driver?",
+    "label": "opposite"
+  },
+  {
+    "q1": "Who wrote the movie Amadeus?",
+    "q2": "Who directed the movie Amadeus?",
+    "label": "opposite"
+  },
+  {
+    "q1": "Which movies directed by Wes Anderson have more than 200000 votes?",
+    "q2": "Which movies directed by Wes Anderson have fewer than 200000 votes?",
+    "label": "opposite"
+  },
+  {
+    "q1": "Which movies directed by Billy Wilder have more than 50000 votes?",
+    "q2": "Which movies directed by Billy Wilder have fewer than 50000 votes?",
+    "label": "opposite"
+  }
+]

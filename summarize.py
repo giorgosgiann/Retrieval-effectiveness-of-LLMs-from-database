@@ -1,0 +1,139 @@
+"""Σύνοψη των runs: μέσος όρος και τυπική απόκλιση ανά ρύθμιση (nocache / cosine / bertscore ...).
+
+    python summarize.py                    # διαβάζει results/*_run*.csv, γράφει results/summary.md
+    python summarize.py --results-dir results --out results/summary.md
+
+Μόνο standard library (δεν χρειάζεται pandas).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import glob
+import os
+import re
+import statistics
+from collections import Counter, defaultdict
+
+_RUN_RE = re.compile(r"^(?P<config>.+)_run(?P<run>\d+)\.csv$")
+
+
+def load_runs(results_dir: str) -> dict[str, dict[int, list[dict]]]:
+    runs: dict[str, dict[int, list[dict]]] = defaultdict(dict)
+    for path in sorted(glob.glob(os.path.join(results_dir, "*_run*.csv"))):
+        m = _RUN_RE.match(os.path.basename(path))
+        if not m:
+            continue
+        with open(path, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        if rows:
+            runs[m.group("config")][int(m.group("run"))] = rows
+    return runs
+
+
+def fl(x) -> float:
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def run_stats(rows: list[dict]) -> dict:
+    n = len(rows)
+    s = {
+        "questions": n,
+        "strict": sum(r["Correct (strict)"] == "Yes" for r in rows),
+        "lenient": sum(r["Correct (lenient)"] == "Yes" for r in rows),
+        "scored": sum(r["Correct (strict)"] != "NA" for r in rows),
+        "total_min": sum(fl(r["T_total (s)"]) for r in rows) / 60,
+        "mean_s": statistics.fmean(fl(r["T_total (s)"]) for r in rows) if n else 0.0,
+        "mean_steps": statistics.fmean(fl(r["ReAct Steps"]) for r in rows) if n else 0.0,
+        "step_limit": sum(r["Hit Step Limit"] == "Yes" for r in rows),
+        "repeated": sum(r["Repeated-Query Stop"] == "Yes" for r in rows),
+        "timeout": sum(r["Ollama Timeout"] == "Yes" for r in rows),
+        "unverified_ids": sum(bool(r["Unverified IDs"].strip()) for r in rows),
+        "errors": sum(r["Status"] == "error" for r in rows),
+    }
+    for mt, c in Counter(r["Match Type"] for r in rows).items():
+        s[f"match:{mt}"] = c
+    for g in sorted({r.get("Group", "") for r in rows} - {""}):
+        gr = [r for r in rows if r.get("Group") == g]
+        s[f"group:{g}:strict"] = sum(r["Correct (strict)"] == "Yes" for r in gr)
+        s[f"group:{g}:lenient"] = sum(r["Correct (lenient)"] == "Yes" for r in gr)
+        s[f"group:{g}:n"] = len(gr)
+    exact = [r for r in rows if r["Match Type"] == "Exact Match"]
+    s["exact_correct_strict"] = sum(r["Correct (strict)"] == "Yes" for r in exact)
+    return s
+
+
+def mean_sd(values: list[float], fmt: str = "{:.1f}") -> str:
+    if not values:
+        return "–"
+    m = statistics.fmean(values)
+    if len(values) == 1:
+        return fmt.format(m) + " (1 run)"
+    return f"{fmt.format(m)} ± {fmt.format(statistics.stdev(values))}"
+
+
+def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
+    configs = sorted(runs, key=lambda c: (c != "nocache", c))
+    per = {c: [run_stats(rows) for _, rows in sorted(runs[c].items())] for c in configs}
+    out = ["# Σύνοψη αποτελεσμάτων", "",
+           "Τιμές: μέσος όρος ± τυπική απόκλιση (δείγματος) ανάμεσα στα runs κάθε ρύθμισης.", ""]
+
+    def table(title: str, metrics: list[tuple[str, str, str]]):
+        out.extend([f"## {title}", "", "| | " + " | ".join(configs) + " |", "|---|" + "---|" * len(configs)])
+        out.append("| Runs | " + " | ".join(str(len(per[c])) for c in configs) + " |")
+        for label, key, fmt in metrics:
+            cells = [mean_sd([s.get(key, 0) for s in per[c]], fmt) for c in configs]
+            out.append(f"| {label} | " + " | ".join(cells) + " |")
+        out.append("")
+
+    n_q = per[configs[0]][0]["questions"] if configs else 0
+    table("Ορθότητα και χρόνος", [
+        (f"Σωστές (strict) / {n_q}", "strict", "{:.1f}"),
+        (f"Σωστές (lenient) / {n_q}", "lenient", "{:.1f}"),
+        ("Συνολικός χρόνος (λεπτά)", "total_min", "{:.1f}"),
+        ("Μέσος χρόνος ανά ερώτηση (s)", "mean_s", "{:.1f}"),
+        ("Μέσα βήματα agent", "mean_steps", "{:.1f}"),
+        ("SQL με σφάλμα", "errors", "{:.1f}"),
+    ])
+    table("Γιατί σταμάτησε ο agent", [
+        ("Όριο βημάτων", "step_limit", "{:.1f}"),
+        ("Διακοπή λόγω επανάληψης ερωτήματος", "repeated", "{:.1f}"),
+        ("Timeout του Ollama", "timeout", "{:.1f}"),
+        ("Τελικό SQL με IDs που δεν επαληθεύτηκαν", "unverified_ids", "{:.1f}"),
+    ])
+    match_types = sorted({k for c in configs for s in per[c] for k in s if k.startswith("match:")})
+    table("Τύπος απόφασης της cache (πλήθος ερωτήσεων)",
+          [(k.removeprefix("match:"), k, "{:.1f}") for k in match_types] +
+          [("Exact Match που ήταν σωστά (strict)", "exact_correct_strict", "{:.1f}")])
+    groups = sorted({k.split(":")[1] for c in configs for s in per[c] for k in s if k.startswith("group:")})
+    if groups:
+        rows = []
+        for g in groups:
+            n = per[configs[0]][0].get(f"group:{g}:n", 0)
+            rows.append((f"Ομάδα {g} strict / {n}", f"group:{g}:strict", "{:.1f}"))
+            rows.append((f"Ομάδα {g} lenient / {n}", f"group:{g}:lenient", "{:.1f}"))
+        table("Ορθότητα ανά ομάδα ερωτήσεων", rows)
+    return "\n".join(out)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--results-dir", default="results")
+    p.add_argument("--out", default=None)
+    args = p.parse_args()
+    runs = load_runs(args.results_dir)
+    if not runs:
+        raise SystemExit(f"Δεν βρέθηκαν αρχεία *_run*.csv στο {args.results_dir}")
+    text = summarize(runs)
+    out = args.out or os.path.join(args.results_dir, "summary.md")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+    print(text)
+    print(f"\n(γράφτηκε στο {out})")
+
+
+if __name__ == "__main__":
+    main()
