@@ -53,6 +53,8 @@ def run_stats(rows: list[dict]) -> dict:
         "timeout": sum(r["Ollama Timeout"] == "Yes" for r in rows),
         "unverified_ids": sum(bool(r["Unverified IDs"].strip()) for r in rows),
         "errors": sum(r["Status"] == "error" for r in rows),
+        "no_sql": sum(not r["Final SQL"].strip() for r in rows),
+        "format_retries": sum(fl(r.get("Format Retries", 0)) > 0 for r in rows),
     }
     for mt, c in Counter(r["Match Type"] for r in rows).items():
         s[f"match:{mt}"] = c
@@ -103,6 +105,8 @@ def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
         ("Διακοπή λόγω επανάληψης ερωτήματος", "repeated", "{:.1f}"),
         ("Timeout του Ollama", "timeout", "{:.1f}"),
         ("Τελικό SQL με IDs που δεν επαληθεύτηκαν", "unverified_ids", "{:.1f}"),
+        ("Απάντηση χωρίς SQL (ζητήθηκε ξανά)", "format_retries", "{:.1f}"),
+        ("Καθόλου SQL στο τέλος", "no_sql", "{:.1f}"),
     ])
     match_types = sorted({k for c in configs for s in per[c] for k in s if k.startswith("match:")})
     table("Τύπος απόφασης της cache (πλήθος ερωτήσεων)",

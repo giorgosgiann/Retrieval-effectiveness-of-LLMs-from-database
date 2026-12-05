@@ -177,3 +177,12 @@ def test_guarded_exact_blocks_opposite(ev, monkeypatch):
     monkeypatch.setattr(ev, "_ollama", FakeOllama([]))
     row = ev.process_question(31, "Can you tell me the name of the director of Pulp Fiction?", cache2, gt, cfg)
     assert row["Match Type"] == "Exact Match" and row["T_llm (s)"] == 0.0 and row["Correct (strict)"] == "Yes"
+
+
+def test_answer_in_words_gets_one_retry(ev, monkeypatch):
+    _use_role(monkeypatch, ev, "imdb_reader", "test")
+    q = "SELECT n.primaryname FROM imdb.name_basics n WHERE n.primaryname = 'Quentin Tarantino'"
+    fake = FakeOllama([tool(q), {"content": "The director of Pulp Fiction is Quentin Tarantino."}, answer(q)])
+    monkeypatch.setattr(ev, "_ollama", fake)
+    out = ev.generate_sql_agent("Who directed the movie Pulp Fiction?")
+    assert out["format_retries"] == 1 and out["finished"] and out["sql"] == q

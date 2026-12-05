@@ -170,6 +170,7 @@ TEST_PGDATABASE=imdb_test PGUSER=postgres python -m pytest -q
 | `Repeated-Query Stop` | Σταμάτησε επειδή επαναλάμβανε το ίδιο ερώτημα |
 | `Ollama Timeout` | Μια κλήση στο Ollama έληξε ή απέτυχε |
 | `ID Rejections` | Πόσες φορές απορρίφθηκε τελικό SQL με IDs που ο agent δεν είχε δει |
+| `Format Retries` | Πόσες φορές ο agent απάντησε με λόγια αντί για SQL και του ζητήθηκε ξανά το SQL |
 | `Unverified IDs` | IDs που έμειναν στο τελικό SQL χωρίς να εμφανιστούν ποτέ στη βάση |
 | `Added To Cache` | Αν το SQL αποθηκεύτηκε στη cache |
 | `Rows`, `Status` | Γραμμές αποτελέσματος, `ok` / `empty` / `error` |
