@@ -30,8 +30,13 @@ def lit(s) -> str:
     return "'" + str(s).replace("'", "''") + "'"
 
 
+# Τίτλοι που το IMDb γράφει αλλιώς από την ερώτηση (η ερώτηση κρατά τη συνηθισμένη γραφή).
+SQL_TITLE = {"Goodfellas": "GoodFellas"}
+
+
 def MOV(title: str, year: int | None = None, ttype: str = "movie") -> str:
     """Το tconst του τίτλου με τις περισσότερες ψήφους (λύνει τις συνωνυμίες)."""
+    title = SQL_TITLE.get(title, title)
     y = f" AND b.startyear = {year}" if year else ""
     return (f"(SELECT b.tconst FROM imdb.title_basics b JOIN imdb.title_ratings r ON r.tconst = b.tconst "
             f"WHERE b.titletype = {lit(ttype)} AND b.primarytitle = {lit(title)}{y} ORDER BY r.numvotes DESC LIMIT 1)")
@@ -145,7 +150,8 @@ def t_runtime(e):
 
 
 def _principal_names(e, category):
-    return (f"SELECT n.primaryname FROM imdb.title_principals p JOIN imdb.name_basics n ON n.nconst = p.nconst "
+    # DISTINCT: το title_principals μπορεί να έχει το ίδιο πρόσωπο σε δύο γραμμές (π.χ. δύο ρόλοι)
+    return (f"SELECT DISTINCT n.primaryname FROM imdb.title_principals p JOIN imdb.name_basics n ON n.nconst = p.nconst "
             f"WHERE p.tconst = {mov(e['m'])} AND p.category = {lit(category)}")
 
 
@@ -320,9 +326,10 @@ def d_votes(e, op):
 # ---------------------------------------------------------
 # Σύνθετα (ομάδα E)
 # ---------------------------------------------------------
-def e_shared_cast(m1, m2):
+def e_shared_cast(m1, m2, distinct=True):
+    # distinct=False μόνο για την αρχική ερώτηση (ίδιο ground truth με το προκαταρκτικό πείραμα)
     return (f"Which actors appeared in both {show(m1)} and {show(m2)}?",
-            f"SELECT n.primaryname FROM imdb.title_principals p JOIN imdb.name_basics n ON n.nconst = p.nconst "
+            f"SELECT {'DISTINCT ' if distinct else ''}n.primaryname FROM imdb.title_principals p JOIN imdb.name_basics n ON n.nconst = p.nconst "
             f"WHERE p.tconst = {mov(m1)} AND {CAST} AND p.nconst IN (SELECT p2.nconst FROM imdb.title_principals p2 "
             f"WHERE p2.tconst = {mov(m2)} AND p2.category IN ('actor', 'actress'))")
 
@@ -532,7 +539,7 @@ HARD_NEGATIVES = [
 ]
 
 COMPLEX_ORIG = [
-    e_shared_cast("Pulp Fiction", "Django Unchained"),
+    e_shared_cast("Pulp Fiction", "Django Unchained", distinct=False),
     e_top_director("Martin Scorsese", 5, 100000),
     e_avg_rating_director("Christopher Nolan"),
     e_two_actors("Brad Pitt", "George Clooney"),
