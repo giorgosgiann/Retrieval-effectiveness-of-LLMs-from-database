@@ -2,61 +2,51 @@
   "1": {
     "group": "A",
     "template": "t_director",
-    "orig_id": 1,
     "question": "Who directed the movie Pulp Fiction?"
   },
   "2": {
     "group": "A",
     "template": "t_actors",
-    "orig_id": 2,
     "question": "Which actors starred in the movie The Matrix (1999)?"
   },
   "3": {
     "group": "A",
     "template": "t_count_directed",
-    "orig_id": 3,
     "question": "How many movies did Steven Spielberg direct?"
   },
   "4": {
     "group": "A",
     "template": "t_year",
-    "orig_id": 4,
     "question": "What year was the movie Inception released?"
   },
   "5": {
     "group": "A",
     "template": "t_rating",
-    "orig_id": 5,
     "question": "What is the IMDb rating of the movie The Dark Knight?"
   },
   "6": {
     "group": "A",
     "template": "t_acted_between",
-    "orig_id": 6,
     "question": "List the movies Leonardo DiCaprio acted in between 2010 and 2015."
   },
   "7": {
     "group": "A",
     "template": "t_genres",
-    "orig_id": 7,
     "question": "What are the genres of the movie Interstellar?"
   },
   "8": {
     "group": "A",
     "template": "t_votes",
-    "orig_id": 8,
     "question": "How many votes does the movie Fight Club have?"
   },
   "9": {
     "group": "A",
     "template": "t_writers",
-    "orig_id": 9,
     "question": "Who wrote the movie The Godfather?"
   },
   "10": {
     "group": "A",
     "template": "t_runtime",
-    "orig_id": 10,
     "question": "What is the runtime of the movie Titanic (1997)?"
   },
   "11": {
@@ -163,70 +153,60 @@
     "group": "B",
     "template": "t_director",
     "paraphrase_of": 1,
-    "orig_id": 11,
     "question": "Can you tell me the name of the director of Pulp Fiction?"
   },
   "32": {
     "group": "B",
     "template": "t_actors",
     "paraphrase_of": 2,
-    "orig_id": 12,
     "question": "Who played in The Matrix (1999)?"
   },
   "33": {
     "group": "B",
     "template": "t_count_directed",
     "paraphrase_of": 3,
-    "orig_id": 13,
     "question": "What is the total number of films directed by Steven Spielberg?"
   },
   "34": {
     "group": "B",
     "template": "t_year",
     "paraphrase_of": 4,
-    "orig_id": 14,
     "question": "When did the film Inception come out?"
   },
   "35": {
     "group": "B",
     "template": "t_rating",
     "paraphrase_of": 5,
-    "orig_id": 15,
     "question": "Tell me the IMDb rating for The Dark Knight."
   },
   "36": {
     "group": "B",
     "template": "t_acted_between",
     "paraphrase_of": 6,
-    "orig_id": 16,
     "question": "Which films feature Leonardo DiCaprio released from 2010 to 2015?"
   },
   "37": {
     "group": "B",
     "template": "t_genres",
     "paraphrase_of": 7,
-    "orig_id": 17,
     "question": "What genres does Interstellar belong to?"
   },
   "38": {
     "group": "B",
     "template": "t_votes",
     "paraphrase_of": 8,
-    "orig_id": 18,
     "question": "What is the number of votes for Fight Club?"
   },
   "39": {
     "group": "B",
     "template": "t_writers",
     "paraphrase_of": 9,
-    "orig_id": 19,
     "question": "Who is the screenwriter of The Godfather?"
   },
   "40": {
     "group": "B",
     "template": "t_runtime",
     "paraphrase_of": 10,
-    "orig_id": 20,
     "question": "How long is the movie Titanic (1997)?"
   },
   "41": {
@@ -353,70 +333,60 @@
     "group": "C",
     "template": "t_director",
     "same_template_as": 1,
-    "orig_id": 21,
     "question": "Who directed the movie The Dark Knight?"
   },
   "62": {
     "group": "C",
     "template": "t_actors",
     "same_template_as": 2,
-    "orig_id": 22,
     "question": "Which actors starred in the movie Forrest Gump?"
   },
   "63": {
     "group": "C",
     "template": "t_count_directed",
     "same_template_as": 3,
-    "orig_id": 23,
     "question": "How many movies did Quentin Tarantino direct?"
   },
   "64": {
     "group": "C",
     "template": "t_year",
     "same_template_as": 4,
-    "orig_id": 24,
     "question": "What year was the movie The Shawshank Redemption released?"
   },
   "65": {
     "group": "C",
     "template": "t_rating",
     "same_template_as": 5,
-    "orig_id": 25,
     "question": "What is the IMDb rating of the movie Gladiator (2000)?"
   },
   "66": {
     "group": "C",
     "template": "t_acted_between",
     "same_template_as": 6,
-    "orig_id": 26,
     "question": "List the movies Tom Hanks acted in between 2000 and 2005."
   },
   "67": {
     "group": "C",
     "template": "t_genres",
     "same_template_as": 7,
-    "orig_id": 27,
     "question": "What are the genres of the movie The Silence of the Lambs?"
   },
   "68": {
     "group": "C",
     "template": "t_votes",
     "same_template_as": 8,
-    "orig_id": 28,
     "question": "How many votes does the movie Inception have?"
   },
   "69": {
     "group": "C",
     "template": "t_writers",
     "same_template_as": 9,
-    "orig_id": 29,
     "question": "Who wrote the movie Pulp Fiction?"
   },
   "70": {
     "group": "C",
     "template": "t_runtime",
     "same_template_as": 10,
-    "orig_id": 30,
     "question": "What is the runtime of the movie The Godfather?"
   },
   "71": {
@@ -662,40 +632,34 @@
   "111": {
     "group": "D",
     "template": "d_count_year",
-    "orig_id": 31,
     "question": "How many movies did Christopher Nolan direct after 2010?"
   },
   "112": {
     "group": "D",
     "template": "d_count_year",
     "opposite_of": 111,
-    "orig_id": 32,
     "question": "How many movies did Christopher Nolan direct before 2010?"
   },
   "113": {
     "group": "D",
     "template": "d_rating",
-    "orig_id": 33,
     "question": "Which movies directed by Steven Spielberg have a rating above 8?"
   },
   "114": {
     "group": "D",
     "template": "d_rating",
     "opposite_of": 113,
-    "orig_id": 34,
     "question": "Which movies directed by Steven Spielberg have a rating below 7?"
   },
   "115": {
     "group": "D",
     "template": "d_best",
-    "orig_id": 35,
     "question": "What is the highest rated movie directed by Quentin Tarantino?"
   },
   "116": {
     "group": "D",
     "template": "d_best",
     "opposite_of": 115,
-    "orig_id": 36,
     "question": "What is the lowest rated movie directed by Quentin Tarantino?"
   },
   "117": {
@@ -833,85 +797,71 @@
   "141": {
     "group": "E",
     "template": "complex",
-    "orig_id": 37,
     "question": "Which actors appeared in both Pulp Fiction and Django Unchained?"
   },
   "142": {
     "group": "E",
     "template": "complex",
-    "orig_id": 38,
     "question": "What are the top 5 highest rated movies directed by Martin Scorsese with at least 100000 votes?"
   },
   "143": {
     "group": "E",
     "template": "complex",
-    "orig_id": 39,
     "question": "What is the average rating of movies directed by Christopher Nolan?"
   },
   "144": {
     "group": "E",
     "template": "complex",
-    "orig_id": 40,
     "question": "Which movies did Brad Pitt and George Clooney both appear in?"
   },
   "145": {
     "group": "E",
     "template": "complex",
-    "orig_id": 41,
     "question": "How many movies were released in 1994 with a rating above 8?"
   },
   "146": {
     "group": "E",
     "template": "complex",
-    "orig_id": 42,
     "question": "Which actor has appeared in the most movies directed by Martin Scorsese?"
   },
   "147": {
     "group": "E",
     "template": "complex",
-    "orig_id": 43,
     "question": "What is the longest movie directed by Peter Jackson?"
   },
   "148": {
     "group": "E",
     "template": "complex",
-    "orig_id": 44,
     "question": "How many movies has Tom Hanks acted in?"
   },
   "149": {
     "group": "E",
     "template": "complex",
-    "orig_id": 45,
     "question": "Which movies starring Brad Pitt have a rating above 8?"
   },
   "150": {
     "group": "E",
     "template": "complex",
-    "orig_id": 46,
     "question": "What is the birth year of Christopher Nolan?"
   },
   "151": {
     "group": "E",
     "template": "complex",
-    "orig_id": 47,
     "question": "Which movies did Quentin Tarantino both write and direct?"
   },
   "152": {
     "group": "E",
     "template": "complex",
-    "orig_id": 48,
     "question": "What is the average runtime of movies directed by Steven Spielberg?"
   },
   "153": {
     "group": "E",
     "template": "complex",
-    "orig_id": 49,
     "question": "Which movie released in 2010 has the highest rating among those with more than 500000 votes?"
   },
   "154": {
     "group": "E",
     "template": "complex",
-    "orig_id": 50,
     "question": "What are the three highest rated movies of 1999 with at least 50000 votes?"
   },
   "155": {

@@ -7,8 +7,6 @@
   calibration_pairs.json   - ζεύγη ερωτήσεων με ετικέτα, για tune_thresholds.py.
                              Δεν μοιράζονται οντότητες με το benchmark.
 
-Οι 50 ερωτήσεις του προκαταρκτικού πειράματος περιέχονται αυτούσιες
-(το benchmark_meta.json γράφει το παλιό τους ID στο "orig_id").
 
 Χρήση:  python tools/build_benchmark.py
 """
@@ -327,7 +325,7 @@ def d_votes(e, op):
 # Σύνθετα (ομάδα E)
 # ---------------------------------------------------------
 def e_shared_cast(m1, m2, distinct=True):
-    # distinct=False μόνο για την αρχική ερώτηση (ίδιο ground truth με το προκαταρκτικό πείραμα)
+    # distinct=False μόνο για την ερώτηση Pulp Fiction / Django Unchained (το ground truth της δεν αλλάζει)
     return (f"Which actors appeared in both {show(m1)} and {show(m2)}?",
             f"SELECT {'DISTINCT ' if distinct else ''}n.primaryname FROM imdb.title_principals p JOIN imdb.name_basics n ON n.nconst = p.nconst "
             f"WHERE p.tconst = {mov(m1)} AND {CAST} AND p.nconst IN (SELECT p2.nconst FROM imdb.title_principals p2 "
@@ -652,16 +650,6 @@ def build_benchmark():
     return items
 
 
-ORIG_POSITIONS = {}  # νέο id -> παλιό id (1-50)
-
-
-def attach_orig_ids(items, orig_questions):
-    lookup = {q: i for i, q in enumerate(orig_questions, start=1)}
-    for i, it in enumerate(items, start=1):
-        if it["question"] in lookup:
-            it["orig_id"] = lookup[it["question"]]
-
-
 # =========================================================
 # Σύνολο βαθμονόμησης (οντότητες που ΔΕΝ υπάρχουν στο benchmark)
 # =========================================================
@@ -756,12 +744,6 @@ def main():
         dup = [q for q in questions if questions.count(q) > 1]
         sys.exit(f"Διπλές ερωτήσεις: {sorted(set(dup))}")
 
-    orig_path = os.path.join(ROOT, "results", "preliminary_50q", "benchmark_questions_50.txt")
-    if os.path.exists(orig_path):
-        with open(orig_path, encoding="utf-8") as f:
-            orig = [s.strip() for s in f if s.strip() and not s.strip().startswith("#")]
-        attach_orig_ids(items, orig)
-
     groups = {}
     for i, it in enumerate(items, start=1):
         groups.setdefault(it["group"], []).append(i)
@@ -810,8 +792,7 @@ def main():
         json.dump(cal, f, indent=2, ensure_ascii=False)
 
     counts = {g: len(ids) for g, ids in groups.items()}
-    print(f"OK: {len(items)} ερωτήσεις {counts}, {len(cal)} ζεύγη βαθμονόμησης, "
-          f"{sum(1 for it in items if 'orig_id' in it)} από τις αρχικές 50 διατηρήθηκαν.")
+    print(f"OK: {len(items)} ερωτήσεις {counts}, {len(cal)} ζεύγη βαθμονόμησης.")
 
 
 if __name__ == "__main__":
