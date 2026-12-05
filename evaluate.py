@@ -34,7 +34,7 @@ from sql_utils import check_read_only_sql, extract_sql, strip_trailing_semicolon
 # 1. ΡΥΘΜΙΣΕΙΣ
 # =========================================================
 # Τα όρια διαβάζονται από το thresholds_<similarity>.json (tune_thresholds.py).
-# Οι τιμές εδώ είναι μόνο τα αρχικά όρια του προκαταρκτικού πειράματος, για --exact-threshold/--similar-threshold.
+# Οι τιμές εδώ χρησιμοποιούνται μόνο αν δοθούν ρητά με --exact-threshold / --similar-threshold.
 EXACT_MATCH_LIMIT = 0.92
 SIMILAR_MATCH_LIMIT = 0.60
 

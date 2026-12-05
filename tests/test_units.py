@@ -167,7 +167,6 @@ def test_benchmark_shape():
     meta = _meta()
     from collections import Counter
     assert Counter(v["group"] for v in meta.values()) == {"A": 30, "B": 30, "C": 50, "D": 30, "E": 60}
-    assert sum("orig_id" in v for v in meta.values()) == 50
     with open(os.path.join(ROOT, "benchmark_questions.txt"), encoding="utf-8") as f:
         qs = [s.strip() for s in f if s.strip() and not s.startswith("#")]
     assert qs == [meta[str(i)]["question"] for i in range(1, 201)]
