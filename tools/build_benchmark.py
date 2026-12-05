@@ -653,32 +653,44 @@ def build_benchmark():
 # =========================================================
 # Σύνολο βαθμονόμησης (οντότητες που ΔΕΝ υπάρχουν στο benchmark)
 # =========================================================
+# Ένα στοιχείο για κάθε template του benchmark: (template, e1, e2, e3).
+# e1 δίνει τις παραφράσεις· e2, e3 είναι η «άλλη οντότητα» (δύσκολα αρνητικά για το όριο exact).
 CAL_BASIC = [
-    (t_director, {"m": "The Truman Show"}, {"m": "Good Will Hunting"}),
-    (t_actors, {"m": "The Big Lebowski"}, {"m": ("Fargo", 1996)}),
-    (t_count_directed, {"p": "Billy Wilder"}, {"p": "Kathryn Bigelow"}),
-    (t_year, {"m": "Amadeus"}, {"m": "Zodiac"}),
-    (t_rating, {"m": "Gone Girl"}, {"m": ("Get Out", 2017)}),
-    (t_acted_between, {"p": "Denzel Washington", "y1": 1990, "y2": 1999},
-     {"p": "Johnny Depp", "y1": 2003, "y2": 2007}),
-    (t_genres, {"m": "Mad Max: Fury Road"}, {"m": ("Arrival", 2016)}),
-    (t_votes, {"m": "The Pianist"}, {"m": "Cast Away"}),
-    (t_writers, {"m": "No Country for Old Men"}, {"m": "The Grand Budapest Hotel"}),
-    (t_runtime, {"m": "Apocalypse Now"}, {"m": "Taxi Driver"}),
-    (t_composer, {"m": "Psycho"}, {"m": "Vertigo"}),
-    (t_death_year, {"p": "Billy Wilder"}, {"p": "Marlon Brando"}),
-    (t_list_directed, {"p": "Guillermo del Toro"}, {"p": "Kathryn Bigelow"}),
-    (t_producers, {"m": ("Moonlight", 2016)}, {"m": "Amélie"}),
+    (t_director, {"m": "The Truman Show"}, {"m": "Good Will Hunting"}, {"m": "Rear Window"}),
+    (t_actors, {"m": "The Big Lebowski"}, {"m": ("Fargo", 1996)}, {"m": "Dead Poets Society"}),
+    (t_count_directed, {"p": "Billy Wilder"}, {"p": "Kathryn Bigelow"}, {"p": "Spike Lee"}),
+    (t_year, {"m": "Amadeus"}, {"m": "Zodiac"}, {"m": ("Rocky", 1976)}),
+    (t_rating, {"m": "Gone Girl"}, {"m": ("Get Out", 2017)}, {"m": ("Prisoners", 2013)}),
+    (t_acted_between, {"p": "Tom Cruise", "y1": 1990, "y2": 1999},
+     {"p": "Cate Blanchett", "y1": 2003, "y2": 2007}, {"p": "Matthew McConaughey", "y1": 2010, "y2": 2015}),
+    (t_genres, {"m": "Mad Max: Fury Road"}, {"m": ("Arrival", 2016)}, {"m": ("Inside Out", 2015)}),
+    (t_votes, {"m": "The Pianist"}, {"m": "Cast Away"}, {"m": "Ratatouille"}),
+    (t_writers, {"m": "No Country for Old Men"}, {"m": "The Grand Budapest Hotel"}, {"m": ("Chinatown", 1974)}),
+    (t_runtime, {"m": "Apocalypse Now"}, {"m": "Taxi Driver"}, {"m": "Lawrence of Arabia"}),
+    (t_composer, {"m": ("Psycho", 1960)}, {"m": "Vertigo"}, {"m": "Chariots of Fire"}),
+    (t_death_year, {"p": "Billy Wilder"}, {"p": "Marlon Brando"}, {"p": "Audrey Hepburn"}),
+    (t_cinematographer, {"m": "Barry Lyndon"}, {"m": "Children of Men"}, {"m": "Days of Heaven"}),
+    (t_list_directed, {"p": "Guillermo del Toro"}, {"p": "Kathryn Bigelow"}, {"p": "Bong Joon Ho"}),
+    (t_producers, {"m": ("Moonlight", 2016)}, {"m": "Amélie"}, {"m": "Birdman"}),
+    (t_list_written, {"p": "Nora Ephron"}, {"p": "Paul Thomas Anderson"}, {"p": "Diablo Cody"}),
     (t_count_directed_between, {"p": "Billy Wilder", "y1": 1950, "y2": 1959},
-     {"p": "Woody Allen", "y1": 1980, "y2": 1989}),
-    (t_tv_rating, {"s": "The Sopranos"}, {"s": "Stranger Things"}),
-    (t_original_title, {"m": "City of God"}, {"m": "Pan's Labyrinth"}),
-    (t_actor_most_voted, {"p": "Cate Blanchett"}, {"p": "Samuel L. Jackson"}),
-    (t_count_year, {"y": 1977}, {"y": 2012}),
-    (t_count_cast, {"m": "Raging Bull"}, {"m": "The Terminator"}),
+     {"p": "Spike Lee", "y1": 1980, "y2": 1989}, {"p": "Ang Lee", "y1": 2000, "y2": 2009}),
+    (t_actresses, {"m": "Thelma & Louise"}, {"m": ("Little Women", 2019)}, {"m": "Mamma Mia!"}),
+    (t_year_votes, {"y": 1997, "v": 500000}, {"y": 2003, "v": 500000}, {"y": 2012, "v": 500000}),
+    (t_tv_rating, {"s": "The Sopranos"}, {"s": "Stranger Things"}, {"s": "Friends"}),
+    (t_count_written, {"p": "John Hughes"}, {"p": "Charlie Chaplin"}, {"p": "Ethan Coen"}),
+    (t_professions, {"p": "Orson Welles"}, {"p": "Greta Gerwig"}, {"p": "Mel Gibson"}),
+    (t_original_title, {"m": "City of God"}, {"m": "Pan's Labyrinth"}, {"m": ("Oldboy", 2003)}),
+    (t_actor_most_voted, {"p": "Cate Blanchett"}, {"p": "Hugh Jackman"}, {"p": "Scarlett Johansson"}),
+    (t_count_year, {"y": 1977}, {"y": 2012}, {"y": 1989}),
+    (t_count_genre_year, {"g": "Drama", "y": 1975}, {"g": "Thriller", "y": 2001}, {"g": "Musical", "y": 1964}),
+    (t_director_most_voted, {"p": "Ang Lee"}, {"p": "Danny Boyle"}, {"p": "Sidney Lumet"}),
+    (t_count_writers, {"m": "Network"}, {"m": "Annie Hall"}, {"m": "The Exorcist"}),
+    (t_acted_in_year, {"p": "Tom Cruise", "y": 1996}, {"p": "Julia Roberts", "y": 1990}, {"p": "Will Smith", "y": 2004}),
+    (t_count_cast, {"m": "Raging Bull"}, {"m": "The Terminator"}, {"m": "Rain Man"}),
 ]
 
-# δεύτερη παράφραση ανά template, ώστε το σύνολο να μην ταυτίζεται με τις διατυπώσεις του benchmark
+# Δεύτερη και τρίτη παράφραση ανά template, ώστε οι παραφράσεις να μην είναι μόνο οι διατυπώσεις του benchmark.
 CAL_PARAPHRASE_2 = {
     "t_director": "Which filmmaker directed {m}?",
     "t_actors": "Who were the main actors in {m}?",
@@ -692,47 +704,135 @@ CAL_PARAPHRASE_2 = {
     "t_runtime": "How many minutes does {m} last?",
     "t_composer": "Who wrote the score for {m}?",
     "t_death_year": "What year did {p} die?",
+    "t_cinematographer": "Who was the director of photography on {m}?",
     "t_list_directed": "Show me every movie that {p} directed.",
     "t_producers": "Which producers worked on {m}?",
+    "t_list_written": "Show me the movies that {p} wrote.",
     "t_count_directed_between": "Count the movies {p} directed from {y1} through {y2}.",
+    "t_actresses": "Which women acted in {m}?",
+    "t_year_votes": "Show the movies from {y} that received more than {v} votes.",
     "t_tv_rating": "What IMDb score does the TV series {s} have?",
+    "t_count_written": "How many feature films has {p} written?",
+    "t_professions": "What jobs is {p} known for on IMDb?",
     "t_original_title": "What was {m} originally called?",
     "t_actor_most_voted": "Which movie with {p} in the cast has received the most votes?",
     "t_count_year": "How many films came out in {y}?",
+    "t_count_genre_year": "Count the {g} movies that came out in {y}.",
+    "t_director_most_voted": "Which film by {p} has received the most IMDb votes?",
+    "t_count_writers": "How many people are credited as writers of {m}?",
+    "t_acted_in_year": "Which {y} movies feature {p} in the cast?",
     "t_count_cast": "How many actors are in the cast of {m}?",
+}
+
+CAL_PARAPHRASE_3 = {
+    "t_director": "Who was the director of {m}?",
+    "t_actors": "Name the actors who appeared in {m}.",
+    "t_count_directed": "What is the number of movies {p} has directed?",
+    "t_year": "What was the release year of {m}?",
+    "t_rating": "What rating does {m} have on IMDb?",
+    "t_acted_between": "What movies did {p} star in between {y1} and {y2}?",
+    "t_genres": "What kind of genres is the movie {m}?",
+    "t_votes": "How many IMDb votes has {m} received?",
+    "t_writers": "Who are the writers of the movie {m}?",
+    "t_runtime": "What is the running time of {m}?",
+    "t_composer": "Who created the music of {m}?",
+    "t_death_year": "Which year did {p} die in?",
+    "t_cinematographer": "Who shot the movie {m}?",
+    "t_list_directed": "What films has {p} directed?",
+    "t_producers": "Name the producers of the movie {m}.",
+    "t_list_written": "What movies has {p} written?",
+    "t_count_directed_between": "How many films were directed by {p} between {y1} and {y2}?",
+    "t_actresses": "Who are the actresses in the movie {m}?",
+    "t_year_votes": "What movies from {y} have over {v} votes?",
+    "t_tv_rating": "What rating does the TV series {s} have on IMDb?",
+    "t_count_written": "How many movies has {p} written?",
+    "t_professions": "What professions does {p} have?",
+    "t_original_title": "What is the original name of the movie {m}?",
+    "t_actor_most_voted": "What is the most popular movie by votes that {p} acted in?",
+    "t_count_year": "What is the total number of movies released in {y}?",
+    "t_count_genre_year": "How many {g} films came out in {y}?",
+    "t_director_most_voted": "What movie directed by {p} has the highest number of votes?",
+    "t_count_writers": "How many screenwriters worked on {m}?",
+    "t_acted_in_year": "What movies did {p} appear in in {y}?",
+    "t_count_cast": "How many cast members does {m} have?",
 }
 
 CAL_OPPOSITES = [
     (d_count_year, {"p": "Billy Wilder", "y": 1950}, ">", "<"),
-    (d_count_year, {"p": "Woody Allen", "y": 1990}, ">", "<"),
+    (d_count_year, {"p": "Spike Lee", "y": 1995}, ">", "<"),
+    (d_count_year, {"p": "Ang Lee", "y": 2000}, ">", "<"),
+    (d_count_year, {"p": "Danny Boyle", "y": 2005}, ">", "<"),
+    (d_count_year, {"p": "Kathryn Bigelow", "y": 2000}, ">", "<"),
+    (d_count_year, {"p": "Guillermo del Toro", "y": 2010}, ">", "<"),
     (d_rating, {"p": "Guillermo del Toro", "x": 7}, ">", "<"),
     (d_rating, {"p": "Kathryn Bigelow", "x": 7}, ">", "<"),
+    (d_rating, {"p": "Danny Boyle", "x": 7.5}, ">", "<"),
+    (d_rating, {"p": "Ang Lee", "x": 7}, ">", "<"),
+    (d_rating, {"p": "Spike Lee", "x": 6.5}, ">", "<"),
+    (d_rating, {"p": "Orson Welles", "x": 7.5}, ">", "<"),
     (d_best, {"p": "Billy Wilder"}, "DESC", "ASC"),
-    (d_best, {"p": "Wes Anderson"}, "DESC", "ASC"),
+    (d_best, {"p": "Bong Joon Ho"}, "DESC", "ASC"),
+    (d_best, {"p": "Danny Boyle"}, "DESC", "ASC"),
+    (d_best, {"p": "Ang Lee"}, "DESC", "ASC"),
+    (d_best, {"p": "Sidney Lumet"}, "DESC", "ASC"),
+    (d_best, {"p": "Greta Gerwig"}, "DESC", "ASC"),
     (d_length, {"p": "Guillermo del Toro"}, "DESC", "ASC"),
+    (d_length, {"p": "Sidney Lumet"}, "DESC", "ASC"),
+    (d_length, {"p": "Billy Wilder"}, "DESC", "ASC"),
+    (d_length, {"p": "Spike Lee"}, "DESC", "ASC"),
+    (d_length, {"p": "Ang Lee"}, "DESC", "ASC"),
     (d_first_last, {"p": "Billy Wilder"}, "ASC", "DESC"),
+    (d_first_last, {"p": "Danny Boyle"}, "ASC", "DESC"),
+    (d_first_last, {"p": "Bong Joon Ho"}, "ASC", "DESC"),
+    (d_first_last, {"p": "Sidney Lumet"}, "ASC", "DESC"),
+    (d_first_last, {"p": "Orson Welles"}, "ASC", "DESC"),
     (d_wrote_directed, {"m": "Taxi Driver"}, "writer", "director"),
     (d_wrote_directed, {"m": "Amadeus"}, "writer", "director"),
-    (d_votes, {"p": "Wes Anderson", "v": 200000}, ">", "<"),
+    (d_wrote_directed, {"m": ("Chinatown", 1974)}, "writer", "director"),
+    (d_wrote_directed, {"m": ("Rocky", 1976)}, "writer", "director"),
+    (d_wrote_directed, {"m": "Network"}, "writer", "director"),
+    (d_wrote_directed, {"m": "Annie Hall"}, "writer", "director"),
     (d_votes, {"p": "Billy Wilder", "v": 50000}, ">", "<"),
+    (d_votes, {"p": "Danny Boyle", "v": 300000}, ">", "<"),
+    (d_votes, {"p": "Ang Lee", "v": 100000}, ">", "<"),
+    (d_votes, {"p": "Spike Lee", "v": 50000}, ">", "<"),
+    (d_votes, {"p": "Sidney Lumet", "v": 20000}, ">", "<"),
+    (d_votes, {"p": "Guillermo del Toro", "v": 200000}, ">", "<"),
 ]
 
 
 def build_calibration():
+    """Ανά template: 3 παραφράσεις (same), 3 άλλη οντότητα (different_entity), 1 άσχετη. Και 40 αντίθετα."""
     pairs = []
     n = len(CAL_BASIC)
-    for i, (tmpl, e1, e2) in enumerate(CAL_BASIC):
+    for i, (tmpl, e1, e2, e3) in enumerate(CAL_BASIC):
         base, para, _ = tmpl(e1)
+        name = tmpl.__name__
         q1 = fmt(base, e1)
-        pairs.append({"q1": q1, "q2": fmt(para, e1), "label": "same"})
-        pairs.append({"q1": q1, "q2": fmt(CAL_PARAPHRASE_2[tmpl.__name__], e1), "label": "same"})
+        for q2 in (fmt(para, e1), fmt(CAL_PARAPHRASE_2[name], e1), fmt(CAL_PARAPHRASE_3[name], e1)):
+            pairs.append({"q1": q1, "q2": q2, "label": "same"})
+        # άλλη οντότητα: με την ίδια διατύπωση (το πιο δύσκολο) και με παράφραση
         pairs.append({"q1": q1, "q2": fmt(base, e2), "label": "different_entity"})
-        # άσχετη ερώτηση: άλλο template (το επόμενο στη λίστα)
-        t_next, e_next, _ = CAL_BASIC[(i + 7) % n]
+        pairs.append({"q1": q1, "q2": fmt(base, e3), "label": "different_entity"})
+        pairs.append({"q1": fmt(para, e1), "q2": fmt(para, e2), "label": "different_entity"})
+        # άσχετη ερώτηση: άλλο template
+        t_next, e_next, _, _ = CAL_BASIC[(i + 7) % n]
         pairs.append({"q1": q1, "q2": fmt(t_next(e_next)[0], e_next), "label": "unrelated"})
     for fn, e, first, second in CAL_OPPOSITES:
         pairs.append({"q1": fn(e, first)[0], "q2": fn(e, second)[0], "label": "opposite"})
     return pairs
+
+
+def check_calibration_disjoint(cal: list[dict], bench_questions: list[str]) -> list[str]:
+    """Προβλήματα αν το σύνολο βαθμονόμησης μοιράζεται ερώτηση ή οντότητα με το benchmark."""
+    sys.path.insert(0, ROOT)
+    import cache_guard
+    bench_q = set(bench_questions)
+    bench_ents = set().union(*(cache_guard.extract_entities(q) for q in bench_questions))
+    problems = [f"ίδια ερώτηση: {q}" for p in cal for q in (p["q1"], p["q2"]) if q in bench_q]
+    cal_ents = set().union(*(cache_guard.extract_entities(q) for p in cal for q in (p["q1"], p["q2"])))
+    problems += [f"κοινή οντότητα: {e}" for e in sorted(cal_ents & bench_ents)]
+    return problems
 
 
 def main():
@@ -784,10 +884,9 @@ def main():
         json.dump(meta, f, indent=2, ensure_ascii=False)
 
     cal = build_calibration()
-    bench_q = set(questions)
-    clash = [p for p in cal if p["q1"] in bench_q or p["q2"] in bench_q]
-    if clash:
-        sys.exit(f"Το σύνολο βαθμονόμησης επικαλύπτεται με το benchmark: {clash[:3]}")
+    problems = check_calibration_disjoint(cal, questions)
+    if problems:
+        sys.exit("Το σύνολο βαθμονόμησης επικαλύπτεται με το benchmark:\n  " + "\n  ".join(problems))
     with open(os.path.join(ROOT, "calibration_pairs.json"), "w", encoding="utf-8") as f:
         json.dump(cal, f, indent=2, ensure_ascii=False)
 
