@@ -19,10 +19,10 @@
     ▼
 Ψάχνουμε στη cache την πιο παρόμοια παλιά ερώτηση (score 0-1)
     │
-    ├─ score ≥ exact (0.92)   → έλεγχος: ίδιες οντότητες, αριθμοί, συνθήκες, ρόλοι;
+    ├─ score ≥ exact          → έλεγχος: ίδιες οντότητες, αριθμοί, συνθήκες, ρόλοι;
     │       ├─ ναι → "Exact": ξαναχρησιμοποιούμε το παλιό SQL (χωρίς LLM)
     │       └─ όχι → "Exact→Similar (guard)": το παλιό SQL δίνεται μόνο ως hint
-    ├─ score ≥ similar (0.60) → "Similar": το παλιό SQL δίνεται ως υπόδειγμα (hint)
+    ├─ score ≥ similar        → "Similar": το παλιό SQL δίνεται ως υπόδειγμα (hint)
     └─ score < similar        → "Zero-Shot": ο agent ξεκινά από το μηδέν
                 │
                 ▼
@@ -82,10 +82,12 @@ export PGPASSWORD=ένας_κωδικός
 # προαιρετικά: PGDATABASE (imdb), PGHOST (localhost), PGPORT (5432)
 
 python evaluate.py --mode nocache --runs 3            # χωρίς cache (σημείο αναφοράς)
+python tune_thresholds.py --similarity cosine         # όρια → thresholds_cosine.json
+python tune_thresholds.py --similarity bertscore      # όρια → thresholds_bertscore.json
 python evaluate.py --similarity cosine --runs 3       # cache με cosine
 python evaluate.py --similarity bertscore --runs 3    # cache με BERTScore
 python summarize.py                                   # πίνακας με μέσο όρο ± απόκλιση
-# ή όλα μαζί:  RUNS=3 ./run_all.sh
+# ή όλα μαζί (μαζί με τη βαθμονόμηση):  RUNS=3 ./run_all.sh
 ```
 
 Το `evaluate.py` **αρνείται να τρέξει** αν ο χρήστης της βάσης μπορεί να γράψει (π.χ. `postgres`). Για δοκιμές μόνο: `--allow-unsafe-role`.
@@ -98,7 +100,8 @@ python summarize.py                                   # πίνακας με μέ
 | `--exact-policy guarded` | (προεπιλογή) Exact μόνο αν περάσει ο έλεγχος, αλλιώς hint |
 | `--exact-policy hint` | Το Exact αντιμετωπίζεται πάντα ως ισχυρό hint (καλείται πάντα το LLM) |
 | `--exact-policy reuse` | Η αρχική συμπεριφορά (επαναχρησιμοποίηση χωρίς έλεγχο), για σύγκριση |
-| `--thresholds-file thresholds_cosine.json` | Όρια από το `tune_thresholds.py` (αντί για 0.92 / 0.60) |
+| `--thresholds-file αρχείο.json` | Άλλο αρχείο ορίων (προεπιλογή: `thresholds_<similarity>.json`) |
+| `--exact-threshold`, `--similar-threshold` | Χειροκίνητα όρια, π.χ. 0.92 / 0.60 όπως στο προκαταρκτικό πείραμα |
 | `--expected-model-digest <digest>` | Σταματά αν το μοντέλο του Ollama δεν είναι ακριβώς αυτό |
 | `--seed`, `--embedding-revision` | Επιπλέον pinning |
 | `--limit 10` | Μόνο οι πρώτες 10 ερωτήσεις (γρήγορος έλεγχος) |
@@ -109,12 +112,13 @@ python summarize.py                                   # πίνακας με μέ
 ```bash
 python tune_thresholds.py --similarity cosine        # → thresholds_cosine.json
 python tune_thresholds.py --similarity bertscore     # → thresholds_bertscore.json
-python evaluate.py --similarity cosine --runs 3 --thresholds-file thresholds_cosine.json --tag tuned
 ```
+
+Το `evaluate.py` διαβάζει **αυτόματα** το `thresholds_cosine.json` ή `thresholds_bertscore.json`, ανάλογα με το `--similarity`. Αν το αρχείο λείπει, σταματά και λέει ποια εντολή να τρέξεις. Το `run_all.sh` κάνει τη βαθμονόμηση μόνο του, αν δεν έχει γίνει.
 
 Ένα λάθος Exact δίνει λάθος απάντηση χωρίς LLM, άρα το όριο exact πρέπει να μην αφήνει να περάσει **κανένα** ζεύγος που δεν είναι παράφραση. Μόνο με το score αυτό είναι αδύνατο: τα αντίθετα ζεύγη ("above 7" / "below 7") παίρνουν score ~0.99, πάνω από τις πραγματικές παραφράσεις. Γι' αυτό η βαθμονόμηση γίνεται μαζί με τον έλεγχο του `cache_guard.py`, όπως τρέχει και το `evaluate.py` (προεπιλογή `--exact-policy guarded`). Το exact είναι το μικρότερο όριο όπου (α) κανένα μη-παράφραση ζεύγος δεν περνά score + έλεγχο, και (β) το score μόνο του είναι ήδη πάνω από κάθε ερώτηση με άλλη οντότητα ή άσχετη ερώτηση. Έτσι ο ευρετικός έλεγχος χρειάζεται μόνο για τα αντίθετα. Το script τυπώνει και το όριο χωρίς έλεγχο, για σύγκριση στη διπλωματική. Το όριο similar επιλέγεται με μέγιστο F1 για «ίδιο template» έναντι «άσχετης» ερώτησης. Τα ζεύγη βαθμονόμησης δεν έχουν καμία ερώτηση ή οντότητα κοινή με το benchmark.
 
-Προτεινόμενη χρήση: τα κύρια runs με τα αρχικά όρια (0.92 / 0.60), ώστε να συγκρίνονται με το προκαταρκτικό πείραμα, και επιπλέον runs με `--thresholds-file ... --tag tuned`. Τα βαθμονομημένα όρια ισχύουν **μόνο** με `--exact-policy guarded`: με `reuse` ένα χαμηλό όριο θα έδινε πολλά λάθος Exact.
+Τα βαθμονομημένα όρια ισχύουν για `--exact-policy guarded` (και `hint`). Για `--exact-policy reuse` το `evaluate.py` ζητά το `thresholds_<similarity>_reuse.json` (`python tune_thresholds.py --similarity cosine --exact-policy reuse`). Για σύγκριση με το προκαταρκτικό πείραμα: `--exact-threshold 0.92 --similar-threshold 0.60 --tag orig`.
 
 ### Αναπαραγωγιμότητα
 
