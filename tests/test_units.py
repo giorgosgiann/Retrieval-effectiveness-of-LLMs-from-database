@@ -173,6 +173,12 @@ def test_benchmark_shape():
     with open(os.path.join(ROOT, "calibration_pairs.json"), encoding="utf-8") as f:
         cal = json.load(f)
     assert not ({p["q1"] for p in cal} | {p["q2"] for p in cal}) & set(qs)
+    from collections import Counter as C
+    assert C(p["label"] for p in cal) == {"same": 90, "different_entity": 90, "opposite": 40, "unrelated": 30}
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build_benchmark
+    assert build_benchmark.check_calibration_disjoint(cal, qs) == []
 
 
 # ---------------- tune_thresholds ----------------

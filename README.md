@@ -60,7 +60,7 @@
 | `benchmark_questions.txt` | Οι 200 ερωτήσεις |
 | `ground_truth.json` | Το σωστό SQL κάθε ερώτησης |
 | `benchmark_meta.json` | Ομάδα (A-E) κάθε ερώτησης και ποια ερώτηση παραφράζει / αντιστρέφει |
-| `calibration_pairs.json` | 92 ζεύγη ερωτήσεων με ετικέτα, **χωρίς** κοινές οντότητες με το benchmark |
+| `calibration_pairs.json` | 250 ζεύγη ερωτήσεων με ετικέτα (90 παραφράσεις, 90 άλλη οντότητα, 40 αντίθετα, 30 άσχετα), **χωρίς** κοινές ερωτήσεις ή οντότητες με το benchmark (ελέγχεται αυτόματα) |
 | `tools/build_benchmark.py` | Παράγει τα 4 παραπάνω αρχεία (τα templates και οι οντότητες είναι εκεί) |
 | `tools/check_ground_truth.py` | Τρέχει τα 200 ground-truth SQL στη βάση και δείχνει ποια δίνουν κενό ή σφάλμα |
 | `sql/create_readonly_role.sql` | Δημιουργεί τον ρόλο `imdb_reader` με δικαίωμα μόνο SELECT |
