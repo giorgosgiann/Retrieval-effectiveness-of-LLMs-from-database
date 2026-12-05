@@ -174,3 +174,16 @@ def test_benchmark_shape():
     with open(os.path.join(ROOT, "calibration_pairs.json"), encoding="utf-8") as f:
         cal = json.load(f)
     assert not ({p["q1"] for p in cal} | {p["q2"] for p in cal}) & set(qs)
+
+
+# ---------------- tune_thresholds ----------------
+def test_guarded_threshold_relies_on_guard_only_for_opposites():
+    import tune_thresholds as tt
+    labels = ["same", "same", "different_entity", "opposite", "unrelated"]
+    scores = [0.80, 0.95, 0.72, 0.99, 0.40]
+    guard_ok = [True, True, False, False, False]
+    t, _ = tt.choose_exact_guarded(scores, labels, guard_ok)
+    assert t == 0.80                      # πάνω από το 0.72 της άλλης οντότητας, και κανένα λάθος Exact
+    assert tt.guarded_stats(scores, labels, guard_ok, t) == (1.0, 1.0, 0)
+    t_reuse, why = tt.choose_exact(scores, labels)
+    assert "ΠΡΟΣΟΧΗ" in why               # χωρίς έλεγχο δεν υπάρχει όριο με precision=1

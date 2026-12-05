@@ -620,6 +620,9 @@ def parse_args(argv=None) -> argparse.Namespace:
     if args.thresholds_file:
         with open(args.thresholds_file, encoding="utf-8") as f:
             thr = json.load(f)
+    if thr.get("exact_policy") and thr["exact_policy"] != args.exact_policy:
+        print(f"⚠️ Τα όρια του {args.thresholds_file} βαθμονομήθηκαν για --exact-policy {thr['exact_policy']}, "
+              f"όχι για {args.exact_policy}.")
     if args.exact_threshold is None:
         args.exact_threshold = float(thr.get("exact", EXACT_MATCH_LIMIT))
     if args.similar_threshold is None:
