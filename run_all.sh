@@ -9,6 +9,10 @@
 set -euo pipefail
 RUNS="${RUNS:-3}"
 POLICY="${1:-verified}"
+case "$POLICY" in
+  verified|unverified) ;;
+  *) echo "Χρήση: ./run_all.sh [verified|unverified]" >&2; exit 1 ;;
+esac
 
 for sim in cosine bertscore; do
   if [ ! -f "thresholds_${sim}.json" ]; then
@@ -20,10 +24,8 @@ if [ "$POLICY" = "verified" ]; then
   python evaluate.py --mode nocache --runs "$RUNS"
   python evaluate.py --similarity cosine --cache-policy verified --runs "$RUNS"
   python evaluate.py --similarity bertscore --cache-policy verified --runs "$RUNS"
-elif [ "$POLICY" = "unverified" ]; then
+else
   python evaluate.py --similarity cosine --cache-policy unverified --runs "$RUNS"
   python evaluate.py --similarity bertscore --cache-policy unverified --runs "$RUNS"
-else
-  echo "Χρήση: ./run_all.sh [verified|unverified]" >&2; exit 1
 fi
 python summarize.py
