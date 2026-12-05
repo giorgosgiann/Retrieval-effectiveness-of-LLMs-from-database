@@ -33,7 +33,9 @@ from sql_utils import check_read_only_sql, extract_sql, strip_trailing_semicolon
 # =========================================================
 # 1. ΡΥΘΜΙΣΕΙΣ
 # =========================================================
-EXACT_MATCH_LIMIT = 0.92     # προεπιλογή. Βαθμονόμηση: tune_thresholds.py -> --thresholds-file
+# Τα όρια διαβάζονται από το thresholds_<similarity>.json (tune_thresholds.py).
+# Οι τιμές εδώ είναι μόνο τα αρχικά όρια του προκαταρκτικού πειράματος, για --exact-threshold/--similar-threshold.
+EXACT_MATCH_LIMIT = 0.92
 SIMILAR_MATCH_LIMIT = 0.60
 
 MODEL_NAME = "qwen2.5:latest"
@@ -616,7 +618,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--exact-threshold", type=float, default=None)
     p.add_argument("--similar-threshold", type=float, default=None)
     p.add_argument("--thresholds-file", default=None,
-                   help="JSON από το tune_thresholds.py ({'exact': .., 'similar': ..})")
+                   help="JSON από το tune_thresholds.py. Προεπιλογή: thresholds_<similarity>.json")
     p.add_argument("--runs", type=int, default=1, help="πόσες επαναλήψεις (η καθεμία με άδεια cache)")
     p.add_argument("--first-run", type=int, default=1, help="αριθμός του πρώτου run (για συνέχιση)")
     p.add_argument("--seed", type=int, default=None, help="seed του Ollama (προαιρετικό)")
@@ -636,13 +638,25 @@ def parse_args(argv=None) -> argparse.Namespace:
                    help="συνέχισε ακόμα κι αν ο ρόλος της βάσης έχει δικαιώματα εγγραφής (δεν συνιστάται)")
     args = p.parse_args(argv)
 
+    # Όρια: από το tune_thresholds.py. Αν δεν δοθεί αρχείο, χρησιμοποιείται αυτόματα το
+    # thresholds_<similarity>.json (ή thresholds_<similarity>_reuse.json για --exact-policy reuse).
     thr = {}
-    if args.thresholds_file:
+    args.thresholds_source = "command line"
+    if args.mode == "cache" and (args.exact_threshold is None or args.similar_threshold is None):
+        if not args.thresholds_file:
+            suffix = "_reuse" if args.exact_policy == "reuse" else ""
+            args.thresholds_file = f"thresholds_{args.similarity}{suffix}.json"
+        if not os.path.exists(args.thresholds_file):
+            extra = " --exact-policy reuse" if args.exact_policy == "reuse" else ""
+            sys.exit(f"Δεν βρέθηκε το {args.thresholds_file}. Τρέξε πρώτα: "
+                     f"python tune_thresholds.py --similarity {args.similarity}{extra}")
         with open(args.thresholds_file, encoding="utf-8") as f:
             thr = json.load(f)
-    if thr.get("exact_policy") and thr["exact_policy"] != args.exact_policy:
-        print(f"⚠️ Τα όρια του {args.thresholds_file} βαθμονομήθηκαν για --exact-policy {thr['exact_policy']}, "
-              f"όχι για {args.exact_policy}.")
+        args.thresholds_source = args.thresholds_file
+        tuned_for = thr.get("exact_policy", "guarded")
+        if tuned_for != ("reuse" if args.exact_policy == "reuse" else "guarded"):
+            print(f"⚠️ Τα όρια του {args.thresholds_file} βαθμονομήθηκαν για --exact-policy {tuned_for}, "
+                  f"όχι για {args.exact_policy}.")
     if args.exact_threshold is None:
         args.exact_threshold = float(thr.get("exact", EXACT_MATCH_LIMIT))
     if args.similar_threshold is None:
@@ -708,6 +722,7 @@ def main(argv=None):
             "mode": args.mode, "similarity": args.similarity if args.mode == "cache" else None,
             "exact_policy": args.exact_policy if args.mode == "cache" else None,
             "exact_threshold": args.exact_threshold, "similar_threshold": args.similar_threshold,
+            "thresholds_source": args.thresholds_source if args.mode == "cache" else None,
             "ollama_model": MODEL_NAME, "ollama_model_digest": digest, "seed": args.seed,
             "temperature": 0.0, "num_predict": NUM_PREDICT, "max_agent_steps": MAX_AGENT_STEPS,
             "embedding_revision": args.embedding_revision,
@@ -715,6 +730,9 @@ def main(argv=None):
             "questions_file": args.questions, "n_questions": len(questions),
             "python": platform.python_version(), "packages": package_versions(),
         }
+        if args.mode == "cache":
+            print(f"[INIT] Όρια: exact={args.exact_threshold:.4f} similar={args.similar_threshold:.4f} "
+                  f"({args.thresholds_source})")
         print(f"\n[RUN {run}] {args.config} | {len(questions)} ερωτήσεις | ground truth: {len(ground_truth)} "
               f"| model digest: {digest}")
 

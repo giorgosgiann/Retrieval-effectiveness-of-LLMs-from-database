@@ -162,7 +162,7 @@ class DictCache:
 def test_guarded_exact_blocks_opposite(ev, monkeypatch):
     _use_role(monkeypatch, ev, "imdb_reader", "test")
     gt = json.load(open(os.path.join(ROOT, "ground_truth.json"), encoding="utf-8"))
-    cfg = ev.parse_args([])
+    cfg = ev.parse_args(["--exact-threshold", "0.92", "--similar-threshold", "0.6"])
     cache = DictCache(score=0.99)
     after_sql = gt["111"]
     cache.add("How many movies did Christopher Nolan direct after 2010?", after_sql)
