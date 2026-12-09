@@ -1,0 +1,157 @@
+[
+    {
+        "question": "Who directed the movie Pulp Fiction?",
+        "sql": "SELECT n.primaryname FROM title_directors AS td JOIN title_basics AS tb ON td.tconst = tb.tconst JOIN name_basics AS n ON td.nconst = n.nconst WHERE tb.primarytitle = 'Pulp Fiction' LIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "What year was the movie Inception released?",
+        "sql": "SELECT DISTINCT tb.startyear FROM title_basics AS tb JOIN title_principals AS tp ON tb.tconst = tp.tconst WHERE tb.primarytitle = 'Inception' LIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the runtime of the movie Titanic (1997)?",
+        "sql": "SELECT t1.runtimeminutes \nFROM imdb.title_basics AS t1 \nINNER JOIN imdb.title_ratings AS t2 ON t1.tconst = t2.tconst \nWHERE t1.tconst = 'tt0120338'",
+        "correct": "Yes"
+    },
+    {
+        "question": "In what year did Alfred Hitchcock die?",
+        "sql": "SELECT deathyear \nFROM imdb.name_basics \nWHERE primaryname = 'Alfred Hitchcock' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "How many actors and actresses are credited in the movie Heat (1995)?",
+        "sql": "SELECT COUNT(DISTINCT nconst) FROM title_principals WHERE tconst = 'tt0113277' AND category IN ('actor', 'actress')",
+        "correct": "Yes"
+    },
+    {
+        "question": "Can you tell me the name of the director of Pulp Fiction?",
+        "sql": "SELECT n.primaryname FROM title_directors AS td JOIN title_basics AS tb ON td.tconst = tb.tconst JOIN name_basics AS n ON td.nconst = n.nconst WHERE tb.primarytitle = 'Pulp Fiction' LIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "Who played in The Matrix (1999)?",
+        "sql": "SELECT nb.primaryname\nFROM name_basics nb\nJOIN title_principals tp ON nb.nconst = tp.nconst\nWHERE tp.tconst = 'tt0133093' AND tp.category IN ('actor', 'actress')",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the total number of films directed by Steven Spielberg?",
+        "sql": "SELECT COUNT(*) FROM title_basics AS tb JOIN title_directors AS td ON tb.tconst = td.tconst WHERE td.nconst = (SELECT nconst FROM name_basics WHERE primaryname = 'Steven Spielberg') AND tb.titletype = 'movie'",
+        "correct": "Yes"
+    },
+    {
+        "question": "When did the film Inception come out?",
+        "sql": "SELECT DISTINCT tb.startyear FROM title_basics AS tb JOIN title_principals AS tp ON tb.tconst = tp.tconst WHERE tb.primarytitle = 'Inception' LIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "Tell me the IMDb rating for The Dark Knight.",
+        "sql": "SELECT r.averagerating\nFROM title_basics t\nJOIN title_ratings r ON t.tconst = r.tconst\nWHERE t.originaltitle = 'The Dark Knight'\nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the number of votes for Fight Club?",
+        "sql": "SELECT numvotes FROM imdb.title_ratings WHERE tconst = 'tt0137523'",
+        "correct": "Yes"
+    },
+    {
+        "question": "How long is the movie Titanic (1997)?",
+        "sql": "SELECT t1.runtimeminutes \nFROM imdb.title_basics AS t1 \nINNER JOIN imdb.title_ratings AS t2 ON t1.tconst = t2.tconst \nWHERE t1.tconst = 'tt0120338'",
+        "correct": "Yes"
+    },
+    {
+        "question": "When did Alfred Hitchcock pass away?",
+        "sql": "SELECT deathyear \nFROM imdb.name_basics \nWHERE primaryname = 'Alfred Hitchcock' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "List all the films directed by Denis Villeneuve.",
+        "sql": "SELECT tb.primarytitle \nFROM imdb.title_directors AS td \nJOIN imdb.title_basics AS tb ON td.tconst = tb.tconst \nWHERE td.nconst = 'nm0898288' \nAND tb.titletype = 'movie'",
+        "correct": "Yes"
+    },
+    {
+        "question": "Under what original title was Spirited Away released?",
+        "sql": "SELECT originaltitle FROM imdb.title_basics WHERE primarytitle = 'Spirited Away' LIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "List the films Harrison Ford appeared in that were released in 1982.",
+        "sql": "SELECT tb.primarytitle \nFROM imdb.title_principals AS tp \nJOIN imdb.title_basics AS tb ON tp.tconst = tb.tconst \nWHERE tp.nconst = 'nm0000148' \nAND tb.titletype = 'movie' \nAND tb.startyear = 1982",
+        "correct": "Yes"
+    },
+    {
+        "question": "What year was the movie The Shawshank Redemption released?",
+        "sql": "SELECT DISTINCT tb.startyear \nFROM title_basics AS tb \nJOIN title_principals AS tp ON tb.tconst = tp.tconst \nWHERE tb.primarytitle = 'The Shawshank Redemption' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "In what year did Stanley Kubrick die?",
+        "sql": "SELECT deathyear \nFROM imdb.name_basics \nWHERE primaryname = 'Stanley Kubrick' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "What year was the movie The Green Mile released?",
+        "sql": "SELECT DISTINCT tb.startyear \nFROM title_basics AS tb \nJOIN title_principals AS tp ON tb.tconst = tp.tconst \nWHERE tb.primarytitle = 'The Green Mile' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the IMDb rating of the movie Schindler's List?",
+        "sql": "SELECT tr.averagerating \nFROM imdb.title_basics AS tb \nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE tb.primarytitle = 'Schindler''s List'",
+        "correct": "Yes"
+    },
+    {
+        "question": "In what year did Heath Ledger die?",
+        "sql": "SELECT deathyear \nFROM imdb.name_basics \nWHERE primaryname = 'Heath Ledger' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "Which movies did Sofia Coppola direct?",
+        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_principals AS tp ON tb.tconst = tp.tconst \nJOIN imdb.name_basics AS nb ON tp.nconst = nb.nconst \nWHERE nb.primaryname = 'Sofia Coppola' AND tb.titletype = 'movie' AND tp.category = 'director'",
+        "correct": "Yes"
+    },
+    {
+        "question": "How many movies did Christopher Nolan direct after 2010?",
+        "sql": "SELECT COUNT(*) \nFROM imdb.title_basics AS tb \nJOIN imdb.title_directors AS td ON tb.tconst = td.tconst \nWHERE td.nconst = (SELECT nconst FROM imdb.name_basics WHERE primaryname = 'Christopher Nolan' LIMIT 1) \nAND tb.titletype = 'movie' \nAND tb.startyear > 2010",
+        "correct": "Yes"
+    },
+    {
+        "question": "How many movies did Christopher Nolan direct before 2010?",
+        "sql": "SELECT COUNT(*) \nFROM imdb.title_basics AS tb \nJOIN imdb.title_directors AS td ON tb.tconst = td.tconst \nWHERE td.nconst = (SELECT nconst FROM imdb.name_basics WHERE primaryname = 'Christopher Nolan' LIMIT 1) \nAND tb.titletype = 'movie' \nAND tb.startyear < 2010",
+        "correct": "Yes"
+    },
+    {
+        "question": "How many movies did Martin Scorsese direct before 2000?",
+        "sql": "SELECT COUNT(*) \nFROM imdb.title_basics AS tb \nJOIN imdb.title_directors AS td ON tb.tconst = td.tconst \nWHERE td.nconst = 'nm0000217' \nAND tb.startyear < 2000 \nAND tb.titletype = 'movie'",
+        "correct": "Yes"
+    },
+    {
+        "question": "Who directed the movie Alien?",
+        "sql": "SELECT n.primaryname \nFROM title_directors AS td \nJOIN title_basics AS tb ON td.tconst = tb.tconst \nJOIN name_basics AS n ON td.nconst = n.nconst \nWHERE tb.primarytitle = 'Alien' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "Who directed the movie Jaws?",
+        "sql": "SELECT n.primaryname \nFROM title_directors AS td \nJOIN title_basics AS tb ON td.tconst = tb.tconst \nJOIN name_basics AS n ON td.nconst = n.nconst \nWHERE tb.primarytitle = 'Jaws' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the average rating of movies directed by Christopher Nolan?",
+        "sql": "SELECT AVG(tr.averagerating) AS average_rating\nFROM imdb.title_basics AS tb\nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst\nJOIN imdb.title_directors AS td ON tb.tconst = td.tconst\nWHERE td.nconst = (SELECT nconst FROM imdb.name_basics WHERE primaryname = 'Christopher Nolan' LIMIT 1)\nAND tb.titletype = 'movie'",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the birth year of Christopher Nolan?",
+        "sql": "SELECT nb.birthyear \nFROM imdb.name_basics AS nb \nJOIN imdb.title_directors AS td ON nb.nconst = td.nconst \nWHERE td.nconst = (SELECT nconst FROM imdb.name_basics WHERE primaryname = 'Christopher Nolan' LIMIT 1)\nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the average rating of Horror movies released in 2018 with at least 10000 votes?",
+        "sql": "SELECT AVG(tr.averagerating) AS average_rating\nFROM imdb.title_basics AS tb\nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst\nWHERE tb.startyear = 2018\nAND tb.titletype = 'movie'\nAND tb.genres LIKE '%Horror%'\nAND tr.numvotes >= 10000",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the average rating of Comedy movies released in 2000 with at least 10000 votes?",
+        "sql": "SELECT AVG(tr.averagerating) AS average_rating\nFROM imdb.title_basics AS tb\nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst\nWHERE tb.startyear = 2000\nAND tb.titletype = 'movie'\nAND tb.genres LIKE '%Comedy%'\nAND tr.numvotes >= 10000",
+        "correct": "Yes"
+    }
+]

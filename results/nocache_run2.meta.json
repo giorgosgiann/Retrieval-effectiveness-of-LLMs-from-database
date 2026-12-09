@@ -1,0 +1,33 @@
+{
+  "config": "nocache",
+  "run": 2,
+  "started": "2026-12-06T01:03:22",
+  "mode": "nocache",
+  "similarity": null,
+  "exact_policy": null,
+  "cache_policy": null,
+  "exact_threshold": 0.92,
+  "similar_threshold": 0.6,
+  "thresholds_source": null,
+  "ollama_model": "qwen2.5:latest",
+  "ollama_model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "seed": null,
+  "temperature": 0.0,
+  "num_predict": 1024,
+  "max_agent_steps": 15,
+  "embedding_revision": null,
+  "cache_backend": null,
+  "questions_file": "benchmark_questions.txt",
+  "n_questions": 200,
+  "python": "3.12.7",
+  "packages": {
+    "ollama": "0.4.7",
+    "psycopg2-binary": "2.9.10",
+    "sentence-transformers": "3.4.1",
+    "torch": "2.6.0",
+    "transformers": "4.48.3",
+    "bert-score": "0.3.13"
+  },
+  "finished": "2026-12-06T03:28:13",
+  "wall_time_s": 8691.6
+}

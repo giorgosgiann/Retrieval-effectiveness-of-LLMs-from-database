@@ -1,0 +1,36 @@
+{
+  "config": "bertscore_verified",
+  "run": 3,
+  "started": "2026-12-09T17:55:12",
+  "mode": "cache",
+  "similarity": "bertscore",
+  "exact_policy": "guarded",
+  "cache_policy": "verified",
+  "exact_threshold": 1.0,
+  "similar_threshold": 0.4084,
+  "thresholds_source": "thresholds_bertscore.json",
+  "ollama_model": "qwen2.5:latest",
+  "ollama_model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "seed": null,
+  "temperature": 0.0,
+  "num_predict": 1024,
+  "max_agent_steps": 15,
+  "embedding_revision": null,
+  "cache_backend": {
+    "similarity": "bertscore",
+    "bertscore_hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.48.3)-rescaled"
+  },
+  "questions_file": "benchmark_questions.txt",
+  "n_questions": 200,
+  "python": "3.12.7",
+  "packages": {
+    "ollama": "0.4.7",
+    "psycopg2-binary": "2.9.10",
+    "sentence-transformers": "3.4.1",
+    "torch": "2.6.0",
+    "transformers": "4.48.3",
+    "bert-score": "0.3.13"
+  },
+  "finished": "2026-12-09T19:53:42",
+  "wall_time_s": 7109.2
+}
