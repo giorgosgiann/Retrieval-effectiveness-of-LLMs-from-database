@@ -20,6 +20,7 @@ import statistics
 from collections import Counter, defaultdict
 
 _RUN_RE = re.compile(r"^(?P<config>.+)_run(?P<run>\d+)\.csv$")
+_IMDB_ID_RE = re.compile(r"\b(?:tt|nm)\d{7,9}\b")   # ίδιο με sql_utils.imdb_ids
 
 
 def load_runs(results_dir: str) -> dict[str, dict[int, list[dict]]]:
@@ -56,6 +57,10 @@ def run_stats(rows: list[dict]) -> dict:
         "repeated": sum(r["Repeated-Query Stop"] == "Yes" for r in rows),
         "timeout": sum(r["Ollama Timeout"] == "Yes" for r in rows),
         "unverified_ids": sum(bool(r["Unverified IDs"].strip()) for r in rows),
+        # Τελικά SQL που περιέχουν IDs (tt.../nm...) αντί να φιλτράρουν με τίτλο/όνομα, και πόσα από αυτά σωστά.
+        "final_with_ids": sum(bool(_IMDB_ID_RE.search(r["Final SQL"])) for r in rows),
+        "final_with_ids_correct": sum(bool(_IMDB_ID_RE.search(r["Final SQL"])) and r["Correct (strict)"] == "Yes"
+                                      for r in rows),
         "errors": sum(r["Status"] == "error" for r in rows),
         "no_sql": sum(not r["Final SQL"].strip() for r in rows),
         "format_retries": sum(fl(r.get("Format Retries", 0)) > 0 for r in rows),
@@ -125,10 +130,15 @@ def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
         ("Όριο βημάτων", "step_limit", "{:.1f}"),
         ("Διακοπή λόγω επανάληψης ερωτήματος", "repeated", "{:.1f}"),
         ("Timeout του Ollama", "timeout", "{:.1f}"),
-        ("Τελικό SQL με IDs που δεν επαληθεύτηκαν", "unverified_ids", "{:.1f}"),
+        ("Τελικό SQL με IDs που δεν βρέθηκαν με αναζήτηση τίτλου/ονόματος", "unverified_ids", "{:.1f}"),
         ("Απάντηση χωρίς SQL (ζητήθηκε ξανά)", "format_retries", "{:.1f}"),
         ("Καθόλου SQL στο τέλος", "no_sql", "{:.1f}"),
     ])
+    table(f"IDs στο τελικό SQL (/{n_q})", [
+        ("Τελικό SQL που περιέχει IDs (tt…/nm…)", "final_with_ids", "{:.1f}"),
+        ("…από αυτά σωστά (strict)", "final_with_ids_correct", "{:.1f}"),
+    ], note="Ένα τελικό SQL με σταθερά IDs (π.χ. WHERE tconst = 'tt0110912') αντί για φίλτρο με τίτλο/όνομα. "
+            "Με τον νέο έλεγχο τα IDs πρέπει να έχουν βρεθεί με αναζήτηση τίτλου/ονόματος.")
     match_types = sorted({k for c in configs for s in per[c] for k in s if k.startswith("match:")})
     table("Τύπος απόφασης της cache (πλήθος ερωτήσεων)",
           [(k.removeprefix("match:"), k, "{:.1f}") for k in match_types] +

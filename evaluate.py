@@ -50,7 +50,7 @@ RESULTS_DIR = "results"
 
 MAX_AGENT_STEPS = 15
 MAX_REPEATED_QUERIES = 2      # ίδιο ερώτημα ξανά και ξανά -> διακοπή του βρόχου
-MAX_ID_REJECTIONS = 2         # πόσες φορές απορρίπτουμε τελικό SQL με IDs που ο agent δεν είδε ποτέ
+MAX_ID_REJECTIONS = 2         # πόσες φορές απορρίπτουμε τελικό SQL με IDs που δεν βρέθηκαν με αναζήτηση τίτλου/ονόματος
 MAX_FORMAT_RETRIES = 1        # τελική απάντηση χωρίς SQL (π.χ. "The director is ...") -> ζητάμε ξανά το SQL
 NUM_PREDICT = 1024            # όριο tokens ανά απάντηση
 OLLAMA_TIMEOUT_S = 180        # timeout ανά κλήση στο Ollama
@@ -99,9 +99,11 @@ NO_SQL_MSG = (
 )
 
 ID_REJECTION_MSG = (
-    "Your SQL uses these identifiers, which never appeared in any query_database result in this conversation: "
-    "{ids}. Do NOT write identifiers from memory. Look them up with query_database (for example by title or name), "
-    "or filter by the title/name instead, then output ONLY the final SQL in a ```sql block."
+    "Your SQL uses these identifiers, which you did not find by searching for a title or a name in this "
+    "conversation: {ids}. An identifier is accepted only if it appeared in the result of a query_database call "
+    "that filters by the title or name text (not by the identifier itself). Do NOT write identifiers from memory. "
+    "Look them up by title or name, or filter by the title/name in the final SQL instead, then output ONLY the "
+    "final SQL in a ```sql block."
 )
 
 # =========================================================
@@ -235,7 +237,7 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
     timeout = repeated_stop = False
     steps = 0
     seen: dict = {}
-    seen_text = []          # όλα τα αποτελέσματα εργαλείων: εδώ ψάχνουμε αν ένα ID «το είδε» ο agent
+    searches = []           # (SQL, αποτέλεσμα) κάθε κλήσης: ένα ID δεκτό μόνο αν βρέθηκε με αναζήτηση τίτλου/ονόματος
     repeats = 0
     id_rejections = 0
     format_retries = 0
@@ -259,7 +261,7 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
                 print(f"   ⚠️ [ΑΠΑΝΤΗΣΗ ΧΩΡΙΣ SQL]: {final_text[:150]!r}")
                 messages.append({"role": "user", "content": NO_SQL_MSG})
                 continue
-            bad_ids = unverified_ids(extract_sql(final_text), "\n".join(seen_text))
+            bad_ids = unverified_ids(extract_sql(final_text), searches)
             if bad_ids and id_rejections < MAX_ID_REJECTIONS:
                 id_rejections += 1
                 print(f"   ⚠️ [ID ΧΩΡΙΣ ΕΠΑΛΗΘΕΥΣΗ {id_rejections}]: {bad_ids}")
@@ -283,7 +285,7 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
                     print(f"   🔍 [ΕΞΕΡΕΥΝΗΣΗ]: {args['sql_query']}")
                     result = query_database(args["sql_query"])
                     seen[key] = result
-                    seen_text.append(result)
+                    searches.append((str(args["sql_query"]), result))
             else:
                 result = f"Database Error: unknown tool or missing 'sql_query' argument ({name})."
             messages.append({"role": "tool", "content": result, "name": name})
@@ -324,7 +326,7 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
         "timeout": timeout,
         "id_rejections": id_rejections,
         "format_retries": format_retries,
-        "unverified_ids": unverified_ids(sql, "\n".join(seen_text)),
+        "unverified_ids": unverified_ids(sql, searches),
         "raw": final_text,
     }
 
@@ -516,7 +518,7 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
 
     # --- Αποθήκευση στην cache ---
     # Πάντα: μόνο SQL που έτρεξε με αποτέλεσμα, που ο agent ολοκλήρωσε κανονικά (όχι μετά από όριο βημάτων,
-    # βρόχο ή timeout), και που δεν περιέχει IDs τα οποία ο agent δεν είδε ποτέ στη βάση.
+    # βρόχο ή timeout), και που δεν περιέχει IDs τα οποία ο agent δεν βρήκε με αναζήτηση τίτλου/ονόματος.
     # --cache-policy verified (προεπιλογή): επιπλέον μόνο αν το αποτέλεσμα είναι σωστό (strict) σε σχέση με
     # το ground truth, ώστε η cache να μη διαδίδει λάθη. Αντιστοιχεί σε cache όπου αποθηκεύονται μόνο
     # επιβεβαιωμένες απαντήσεις. --cache-policy unverified: χωρίς αυτόν τον έλεγχο (για σύγκριση).

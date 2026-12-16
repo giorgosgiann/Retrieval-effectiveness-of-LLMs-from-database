@@ -828,9 +828,9 @@ def check_calibration_disjoint(cal: list[dict], bench_questions: list[str]) -> l
     sys.path.insert(0, ROOT)
     import cache_guard
     bench_q = set(bench_questions)
-    bench_ents = set().union(*(cache_guard.extract_entities(q) for q in bench_questions))
+    bench_ents = set().union(*(cache_guard.entity_spans(q) for q in bench_questions))
     problems = [f"ίδια ερώτηση: {q}" for p in cal for q in (p["q1"], p["q2"]) if q in bench_q]
-    cal_ents = set().union(*(cache_guard.extract_entities(q) for p in cal for q in (p["q1"], p["q2"])))
+    cal_ents = set().union(*(cache_guard.entity_spans(q) for p in cal for q in (p["q1"], p["q2"])))
     problems += [f"κοινή οντότητα: {e}" for e in sorted(cal_ents & bench_ents)]
     return problems
 
