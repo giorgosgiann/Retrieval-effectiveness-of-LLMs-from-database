@@ -7,7 +7,7 @@ import pytest
 
 import cache_guard
 from correctness import compare_rows, judge
-from sql_utils import check_read_only_sql, extract_sql, first_statement, unverified_ids
+from sql_utils import check_read_only_sql, extract_sql, first_statement, is_name_search, unverified_ids
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -81,9 +81,46 @@ def test_all_ground_truth_passes_guard_and_extract():
 # ---------------- IDs ----------------
 def test_unverified_ids():
     sql = "SELECT * FROM imdb.title_basics WHERE tconst IN ('tt0110912', 'tt0251504') AND x = 'nm0634240'"
-    seen = "[('tt0110912', 'Pulp Fiction')]"
-    assert unverified_ids(sql, seen) == ["nm0634240", "tt0251504"]
-    assert unverified_ids("SELECT 1", "") == []
+    searches = [("SELECT tconst, primarytitle FROM imdb.title_basics WHERE primarytitle = 'Pulp Fiction' LIMIT 3",
+                 "[('tt0110912', 'Pulp Fiction')]")]
+    assert unverified_ids(sql, searches) == ["nm0634240", "tt0251504"]
+    assert unverified_ids("SELECT 1", []) == []
+
+
+def test_guessed_id_does_not_count_even_if_it_shows_up():
+    """Ο agent μαντεύει ένα ID, το ψάχνει με το ίδιο το ID και αυτό φαίνεται στο αποτέλεσμα: δεν αρκεί."""
+    final = "SELECT averagerating FROM imdb.title_ratings WHERE tconst = 'tt0468569'"
+    guessed = [("SELECT tconst, primarytitle FROM imdb.title_basics WHERE tconst = 'tt0468569'",
+                "[('tt0468569', 'The Dark Knight')]")]
+    assert unverified_ids(final, guessed) == ["tt0468569"]
+    # IDs που φάνηκαν σε ερώτημα χωρίς φίλτρο τίτλου/ονόματος (π.χ. LIMIT 3) επίσης δεν μετράνε
+    browse = [("SELECT * FROM imdb.title_basics WHERE titletype = 'movie' LIMIT 3", "[('tt0468569', 'movie')]")]
+    assert unverified_ids(final, browse) == ["tt0468569"]
+    found = [("SELECT tconst FROM imdb.title_basics WHERE lower(primarytitle) = lower('The Dark Knight')",
+              "[('tt0468569',)]")]
+    assert unverified_ids(final, found) == []
+
+
+@pytest.mark.parametrize("sql", [
+    "SELECT tconst FROM imdb.title_basics WHERE primarytitle = 'Inception'",
+    "SELECT nconst FROM imdb.name_basics nb WHERE nb.primaryname ILIKE '%nolan%' LIMIT 5",
+    "SELECT * FROM imdb.title_basics t WHERE LOWER(t.originaltitle) LIKE 'sen to%'",
+    "SELECT nconst FROM imdb.name_basics WHERE primaryname IN ('Brad Pitt', 'George Clooney')",
+    "SELECT titleid FROM imdb.title_akas WHERE title = 'Le fabuleux destin d''Amélie Poulain'",
+])
+def test_name_search_detected(sql):
+    assert is_name_search(sql)
+
+
+@pytest.mark.parametrize("sql", [
+    "SELECT * FROM imdb.title_basics LIMIT 3",
+    "SELECT * FROM imdb.title_basics WHERE titletype = 'movie' LIMIT 3",
+    "SELECT primarytitle FROM imdb.title_basics WHERE tconst = 'tt0468569'",
+    "SELECT * FROM imdb.name_basics WHERE nconst = 'nm0634240' ORDER BY primaryname",
+    "SELECT * FROM imdb.title_basics WHERE primarytitle = 'tt0468569'",
+])
+def test_not_a_name_search(sql):
+    assert not is_name_search(sql)
 
 
 # ---------------- correctness ----------------
@@ -149,6 +186,39 @@ def test_guard_professor_examples():
     assert cache_guard.compare("Who wrote the movie Alien?", "Who directed the movie Alien?")
     assert cache_guard.compare("Which movies directed by Steven Spielberg have a rating below 7?",
                                "Which movies directed by Steven Spielberg have a rating above 7?")
+
+
+def test_guard_compares_the_asked_field():
+    """Q179: το "average runtime" δεν πρέπει να ξαναχρησιμοποιεί το SQL του "average rating"."""
+    r = cache_guard.compare("What is the average runtime of movies directed by Christopher Nolan?",
+                            "What is the average rating of movies directed by Christopher Nolan?")
+    assert r and "attributes" in r[0]
+    assert cache_guard.compare("How many votes does the movie Inception have?",
+                               "What is the IMDb rating of the movie Inception?")
+    assert cache_guard.compare("In what year was Stanley Kubrick born?", "In what year did Stanley Kubrick die?")
+    assert cache_guard.compare("Which actors starred in the movie Heat (1995)?",
+                               "Which actresses starred in the movie Heat (1995)?")
+    # παραφράσεις με το ίδιο πεδίο περνούν
+    assert cache_guard.compare("What is the runtime of the movie Titanic (1997)?",
+                               "How long is the movie Titanic (1997)?") == []
+
+
+def test_guard_entities_do_not_need_capitals():
+    assert cache_guard.compare("who directed pulp fiction?", "who directed the dark knight?")
+    assert cache_guard.compare("how many movies did christopher nolan direct?",
+                               "how many movies did steven spielberg direct?")
+    assert cache_guard.compare("what is the average rating of horror movies released in 2018?",
+                               "what is the average rating of comedy movies released in 2018?")
+    assert cache_guard.compare("who directed pulp fiction?", "Who directed the movie Pulp Fiction?") == []
+
+
+def test_guard_on_calibration_pairs():
+    with open(os.path.join(ROOT, "calibration_pairs.json"), encoding="utf-8") as f:
+        cal = json.load(f)
+    for p in cal:
+        for q1, q2 in ((p["q1"], p["q2"]), (p["q1"].lower(), p["q2"].lower())):
+            blocked = bool(cache_guard.compare(q2, q1))
+            assert blocked == (p["label"] != "same"), (p, q1, q2)
 
 
 def test_guard_on_benchmark_groups():

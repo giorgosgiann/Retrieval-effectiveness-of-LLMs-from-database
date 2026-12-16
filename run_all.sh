@@ -4,14 +4,16 @@
 #   ./run_all.sh
 #   RUNS=5 ./run_all.sh
 #
-# Προαιρετικό, όποτε θέλεις (δεν ξανατρέχει τα παραπάνω· το summarize.py τα βάζει όλα μαζί):
+# Μόνο unverified cache (δεν ξανατρέχει τα παραπάνω· το summarize.py τα βάζει όλα μαζί):
 #   ./run_all.sh unverified
+# Και τα τρία (χωρίς cache, verified, unverified):
+#   ./run_all.sh all
 set -euo pipefail
 RUNS="${RUNS:-3}"
 POLICY="${1:-verified}"
 case "$POLICY" in
-  verified|unverified) ;;
-  *) echo "Χρήση: ./run_all.sh [verified|unverified]" >&2; exit 1 ;;
+  verified|unverified|all) ;;
+  *) echo "Χρήση: ./run_all.sh [verified|unverified|all]" >&2; exit 1 ;;
 esac
 
 for sim in cosine bertscore; do
@@ -20,11 +22,12 @@ for sim in cosine bertscore; do
   fi
 done
 
-if [ "$POLICY" = "verified" ]; then
+if [ "$POLICY" != "unverified" ]; then
   python evaluate.py --mode nocache --runs "$RUNS"
   python evaluate.py --similarity cosine --cache-policy verified --runs "$RUNS"
   python evaluate.py --similarity bertscore --cache-policy verified --runs "$RUNS"
-else
+fi
+if [ "$POLICY" != "verified" ]; then
   python evaluate.py --similarity cosine --cache-policy unverified --runs "$RUNS"
   python evaluate.py --similarity bertscore --cache-policy unverified --runs "$RUNS"
 fi

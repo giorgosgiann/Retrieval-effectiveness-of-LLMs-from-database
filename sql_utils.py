@@ -160,7 +160,47 @@ def imdb_ids(text: str) -> set[str]:
     return set(_IMDB_ID_RE.findall(text or ""))
 
 
-def unverified_ids(final_sql: str, seen_text: str) -> list[str]:
-    """IDs που εμφανίζονται στο τελικό SQL αλλά ΠΟΤΕ σε αποτέλεσμα εργαλείου αυτού του run."""
-    seen = imdb_ids(seen_text)
-    return sorted(i for i in imdb_ids(final_sql) if i not in seen)
+# Μια αναζήτηση «με τίτλο ή όνομα»: ερώτημα με WHERE που συγκρίνει στήλη τίτλου/ονόματος
+# (primarytitle, originaltitle, title, primaryname, name, π.χ. και ως lower(t.primarytitle))
+# με κείμενο. Το "titletype" ή το "title_basics" ΔΕΝ μετράνε.
+_NAME_FILTER_RE = re.compile(
+    r"\b(?:\w+\.)?(?:primary|original)?(?:title|name)\b\s*\)*\s*"
+    r"(?:=|<>|!=|~~\*?|~\*?|(?:not\s+)?i?like\b|similar\s+to\b|in\s*\(|%)",
+    re.IGNORECASE,
+)
+_LITERAL_RE = re.compile(r"'((?:[^']|'')*)'")
+
+
+def is_name_search(sql: str) -> bool:
+    """True αν το ερώτημα ψάχνει με τίτλο ή όνομα (WHERE <στήλη τίτλου/ονόματος> =/LIKE/ILIKE '<κείμενο>')."""
+    code = code_only(sql or "")
+    m = re.search(r"\bwhere\b", code, re.IGNORECASE)
+    if not m or not _NAME_FILTER_RE.search(code, m.end()):
+        return False
+    # Χρειάζεται και ένα κείμενο που δεν είναι απλώς ένα ID.
+    for lit in _LITERAL_RE.findall(sql):
+        text = lit.replace("''", "'").strip("% ")
+        if re.search(r"[^\W\d_]", text) and not _IMDB_ID_RE.fullmatch(text):
+            return True
+    return False
+
+
+def ids_found_by_search(queries: list[tuple[str, str]]) -> set[str]:
+    """IDs που βρήκε ο agent ψάχνοντας τίτλο ή όνομα.
+
+    queries: (SQL, αποτέλεσμα) για κάθε κλήση του εργαλείου. Ένα ID μετράει μόνο αν εμφανίστηκε
+    στο αποτέλεσμα αναζήτησης με τίτλο/όνομα ΚΑΙ δεν υπήρχε ήδη μέσα στο ίδιο το SQL. Έτσι ένα ID
+    που ο agent μάντεψε και μετά έψαξε (WHERE tconst = 'tt...') δεν «επαληθεύεται» επειδή φάνηκε
+    στο αποτέλεσμα.
+    """
+    found: set[str] = set()
+    for sql, result in queries:
+        if is_name_search(sql):
+            found |= imdb_ids(result) - imdb_ids(sql)
+    return found
+
+
+def unverified_ids(final_sql: str, queries: list[tuple[str, str]]) -> list[str]:
+    """IDs του τελικού SQL που ο agent ΔΕΝ βρήκε με αναζήτηση τίτλου/ονόματος σε αυτό το run."""
+    found = ids_found_by_search(queries)
+    return sorted(i for i in imdb_ids(final_sql) if i not in found)

@@ -128,6 +128,22 @@ def test_agent_rejects_unseen_ids(ev, monkeypatch):
     assert out["sql"] == good
 
 
+def test_agent_rejects_guessed_id_that_was_queried_by_id(ev, monkeypatch):
+    """Ο agent μαντεύει ID και το «επιβεβαιώνει» με WHERE tconst = ...: δεν αρκεί, απορρίπτεται."""
+    _use_role(monkeypatch, ev, "imdb_reader", "test")
+    guessed = "SELECT n.primaryname FROM imdb.title_directors d JOIN imdb.name_basics n ON n.nconst = d.nconst " \
+              "WHERE d.tconst = 'tt0000001'"
+    fake = FakeOllama([
+        tool("SELECT primarytitle FROM imdb.title_basics WHERE tconst = 'tt0000001'"),   # ID από μνήμης
+        answer(guessed),
+        tool("SELECT tconst FROM imdb.title_basics WHERE primarytitle ILIKE 'pulp fiction' LIMIT 3"),
+        answer(guessed),
+    ])
+    monkeypatch.setattr(ev, "_ollama", fake)
+    out = ev.generate_sql_agent("Who directed the movie Pulp Fiction?")
+    assert out["id_rejections"] == 1 and out["finished"] and out["unverified_ids"] == []
+
+
 def test_stop_reasons_are_separate(ev, monkeypatch):
     _use_role(monkeypatch, ev, "imdb_reader", "test")
     q = "SELECT 1"
