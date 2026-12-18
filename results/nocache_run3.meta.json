@@ -1,7 +1,7 @@
 {
   "config": "nocache",
   "run": 3,
-  "started": "2026-12-06T03:28:13",
+  "started": "2026-12-16T18:24:17",
   "mode": "nocache",
   "similarity": null,
   "exact_policy": null,
@@ -28,6 +28,6 @@
     "transformers": "4.48.3",
     "bert-score": "0.3.13"
   },
-  "finished": "2026-12-06T05:49:08",
-  "wall_time_s": 8454.6
+  "finished": "2026-12-16T20:53:32",
+  "wall_time_s": 8954.9
 }

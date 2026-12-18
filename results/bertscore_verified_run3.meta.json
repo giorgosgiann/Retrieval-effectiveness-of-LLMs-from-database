@@ -1,7 +1,7 @@
 {
   "config": "bertscore_verified",
   "run": 3,
-  "started": "2026-12-09T17:55:12",
+  "started": "2026-12-17T12:04:25",
   "mode": "cache",
   "similarity": "bertscore",
   "exact_policy": "guarded",
@@ -31,6 +31,6 @@
     "transformers": "4.48.3",
     "bert-score": "0.3.13"
   },
-  "finished": "2026-12-09T19:53:42",
-  "wall_time_s": 7109.2
+  "finished": "2026-12-17T13:50:42",
+  "wall_time_s": 5962.8
 }

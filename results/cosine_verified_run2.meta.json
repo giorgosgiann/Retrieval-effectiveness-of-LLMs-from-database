@@ -1,7 +1,7 @@
 {
   "config": "cosine_verified",
   "run": 2,
-  "started": "2026-12-07T06:57:34",
+  "started": "2026-12-16T22:41:23",
   "mode": "cache",
   "similarity": "cosine",
   "exact_policy": "guarded",
@@ -31,6 +31,6 @@
     "transformers": "4.48.3",
     "bert-score": "0.3.13"
   },
-  "finished": "2026-12-07T08:47:17",
-  "wall_time_s": 6583.2
+  "finished": "2026-12-17T03:05:46",
+  "wall_time_s": 10486.7
 }

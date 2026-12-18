@@ -11,7 +11,7 @@
     },
     {
         "question": "What is the runtime of the movie Titanic (1997)?",
-        "sql": "SELECT runtimeminutes FROM imdb.title_basics WHERE tconst = 'tt0120338' LIMIT 1",
+        "sql": "SELECT t1.runtimeminutes \nFROM imdb.title_basics AS t1 \nJOIN imdb.title_ratings AS t2 ON t1.tconst = t2.tconst \nWHERE t1.tconst = 'tt0120338'",
         "correct": "Yes"
     },
     {
@@ -25,11 +25,6 @@
         "correct": "Yes"
     },
     {
-        "question": "Who played in The Matrix (1999)?",
-        "sql": "SELECT nb.primaryname\nFROM name_basics nb\nJOIN title_principals tp ON nb.nconst = tp.nconst\nWHERE tp.tconst = 'tt0133093' AND tp.category IN ('actor', 'actress')",
-        "correct": "Yes"
-    },
-    {
         "question": "What is the total number of films directed by Steven Spielberg?",
         "sql": "SELECT COUNT(*) FROM title_basics AS tb JOIN title_directors AS td ON tb.tconst = td.tconst WHERE td.nconst = (SELECT nconst FROM name_basics WHERE primaryname = 'Steven Spielberg') AND tb.titletype = 'movie'",
         "correct": "Yes"
@@ -40,18 +35,23 @@
         "correct": "Yes"
     },
     {
+        "question": "Tell me the IMDb rating for The Dark Knight.",
+        "sql": "SELECT tr.averageRating \nFROM title_basics AS tb \nJOIN title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE tb.titleType = 'movie' AND tb.originalTitle = 'The Dark Knight'\nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
         "question": "What is the number of votes for Fight Club?",
         "sql": "SELECT numvotes FROM imdb.title_ratings WHERE tconst = 'tt0137523'",
         "correct": "Yes"
     },
     {
         "question": "How long is the movie Titanic (1997)?",
-        "sql": "SELECT runtimeminutes FROM imdb.title_basics WHERE tconst = 'tt0120338' LIMIT 1",
+        "sql": "SELECT t1.runtimeminutes \nFROM imdb.title_basics AS t1 \nJOIN imdb.title_ratings AS t2 ON t1.tconst = t2.tconst \nWHERE t1.tconst = 'tt0120338'",
         "correct": "Yes"
     },
     {
         "question": "List the films Harrison Ford appeared in that were released in 1982.",
-        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_principals AS tp ON tb.tconst = tp.tconst \nWHERE tp.nconst = 'nm0000148' AND tp.category = 'actor' AND tb.startyear = 1982 AND tb.titletype = 'movie'",
+        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_principals AS tp ON tb.tconst = tp.tconst \nWHERE tb.startyear = 1982 AND tb.titletype = 'movie' AND tp.nconst = 'nm0000148' AND tp.category = 'actor'\nLIMIT 100",
         "correct": "Yes"
     },
     {
@@ -60,18 +60,18 @@
         "correct": "Yes"
     },
     {
-        "question": "What is the runtime of the movie The Godfather?",
-        "sql": "SELECT runtimeminutes FROM imdb.title_basics WHERE primarytitle = 'The Godfather' LIMIT 1",
+        "question": "What is the IMDb rating of the movie Gladiator (2000)?",
+        "sql": "SELECT tr.averageRating \nFROM title_basics AS tb \nJOIN title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE tb.titleType = 'movie' AND tb.originalTitle = 'Gladiator' AND tb.startYear = 2000 \nLIMIT 1",
         "correct": "Yes"
     },
     {
-        "question": "In what year did Stanley Kubrick die?",
-        "sql": "SELECT deathyear FROM imdb.name_basics WHERE primaryname ILIKE 'Stanley Kubrick' LIMIT 1",
+        "question": "What is the IMDb rating of the TV series Game of Thrones?",
+        "sql": "SELECT tr.averageRating \nFROM title_basics AS tb \nJOIN title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE tb.titleType = 'tvSeries' AND tb.originalTitle = 'Game of Thrones' \nLIMIT 1",
         "correct": "Yes"
     },
     {
-        "question": "Which movie directed by Francis Ford Coppola has the most votes?",
-        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_directors AS td ON tb.tconst = td.tconst \nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE td.nconst = (SELECT nconst FROM imdb.name_basics WHERE primaryname = 'Francis Ford Coppola' LIMIT 1) \nAND tr.numvotes = (SELECT MAX(numvotes) FROM imdb.title_ratings WHERE tconst IN (SELECT tconst FROM imdb.title_directors WHERE nconst = (SELECT nconst FROM imdb.name_basics WHERE primaryname = 'Francis Ford Coppola' LIMIT 1)))",
+        "question": "Which actors starred in the movie Saving Private Ryan?",
+        "sql": "SELECT tbn.primaryname \nFROM imdb.title_basics AS tb \nJOIN imdb.title_principals AS tp ON tb.tconst = tp.tconst \nJOIN imdb.name_basics AS tbn ON tp.nconst = tbn.nconst \nWHERE tb.tconst = 'tt0120815' AND tp.category IN ('actor', 'actress')",
         "correct": "Yes"
     },
     {
@@ -85,18 +85,13 @@
         "correct": "Yes"
     },
     {
-        "question": "How many votes does the movie The Prestige have?",
-        "sql": "SELECT tr.numvotes \nFROM imdb.title_basics AS tb \nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE tb.primarytitle = 'The Prestige'\nLIMIT 1",
-        "correct": "Yes"
-    },
-    {
         "question": "In what year did Heath Ledger die?",
-        "sql": "SELECT deathyear FROM imdb.name_basics WHERE primaryname ILIKE 'Heath Ledger' LIMIT 1",
+        "sql": "SELECT deathyear \nFROM imdb.name_basics \nWHERE primaryname = 'Heath Ledger'",
         "correct": "Yes"
     },
     {
-        "question": "Which movies released in 1999 have more than 1000000 votes?",
-        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE tb.startyear = 1999 AND tr.numvotes > 1000000",
+        "question": "Which movies did Sofia Coppola direct?",
+        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_principals AS tp ON tb.tconst = tp.tconst \nJOIN imdb.name_basics AS nb ON tp.nconst = nb.nconst \nWHERE nb.primaryname = 'Sofia Coppola' AND tb.titletype = 'movie' AND tp.category = 'director'",
         "correct": "Yes"
     },
     {
@@ -130,23 +125,28 @@
         "correct": "Yes"
     },
     {
+        "question": "Which movies did Brad Pitt and George Clooney both appear in?",
+        "sql": "SELECT DISTINCT tb1.primarytitle \nFROM imdb.title_basics AS tb1 \nJOIN imdb.title_principals AS tp1 ON tb1.tconst = tp1.tconst \nJOIN imdb.title_principals AS tp2 ON tb1.tconst = tp2.tconst \nWHERE tp1.nconst = 'nm0000093' \nAND tp2.nconst = 'nm0000123' \nAND tb1.titletype = 'movie'\nLIMIT 10",
+        "correct": "Yes"
+    },
+    {
         "question": "What is the birth year of Christopher Nolan?",
         "sql": "SELECT nb.birthyear \nFROM imdb.name_basics AS nb \nJOIN imdb.title_directors AS td ON nb.nconst = td.nconst \nWHERE td.nconst = (SELECT nconst FROM imdb.name_basics WHERE primaryname = 'Christopher Nolan' LIMIT 1)\nLIMIT 1",
         "correct": "Yes"
     },
     {
-        "question": "Which movie released in 1994 has the highest rating among those with more than 500000 votes?",
-        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE tb.startyear = 1994 AND tr.numvotes > 500000 \nORDER BY tr.averageRating DESC \nLIMIT 1",
+        "question": "Which movies did Robert De Niro and Al Pacino both appear in?",
+        "sql": "SELECT DISTINCT tb1.primarytitle \nFROM imdb.title_basics AS tb1 \nJOIN imdb.title_principals AS tp1 ON tb1.tconst = tp1.tconst \nJOIN imdb.title_principals AS tp2 ON tb1.tconst = tp2.tconst \nWHERE tp1.nconst = 'nm0000134' \nAND tp2.nconst = 'nm0000199' \nAND tb1.titletype = 'movie'\nLIMIT 10",
         "correct": "Yes"
     },
     {
-        "question": "What are the three highest rated movies of 1994 with at least 50000 votes?",
-        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE tb.startyear = 1994 AND tr.numvotes >= 50000 \nORDER BY tr.averageRating DESC \nLIMIT 3",
+        "question": "What is the average runtime of movies directed by Christopher Nolan?",
+        "sql": "SELECT AVG(tb.runtimeminutes) AS average_runtime\nFROM imdb.title_basics AS tb\nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst\nJOIN imdb.title_directors AS td ON tb.tconst = td.tconst\nWHERE td.nconst = 'nm0634240'\nAND tb.titletype = 'movie'\nLIMIT 1",
         "correct": "Yes"
     },
     {
-        "question": "What is the highest rated movie starring Meryl Streep with at least 100000 votes?",
-        "sql": "SELECT tb.primarytitle \nFROM imdb.title_basics AS tb \nJOIN imdb.title_principals AS tp ON tb.tconst = tp.tconst \nJOIN imdb.name_basics AS nb ON tp.nconst = nb.nconst \nJOIN imdb.title_ratings AS tr ON tb.tconst = tr.tconst \nWHERE nb.primaryname = 'Meryl Streep' AND tr.numvotes >= 100000 \nORDER BY tr.averageRating DESC \nLIMIT 1",
+        "question": "Which movies directed by David Fincher did Brad Pitt act in?",
+        "sql": "SELECT DISTINCT tb1.primarytitle \nFROM imdb.title_basics AS tb1 \nJOIN imdb.title_principals AS tp1 ON tb1.tconst = tp1.tconst \nJOIN imdb.title_principals AS tp2 ON tb1.tconst = tp2.tconst \nWHERE tp1.nconst = 'nm0000399' \nAND tp2.nconst = 'nm0000093' \nAND tb1.titletype = 'movie'\nLIMIT 10",
         "correct": "Yes"
     }
 ]
