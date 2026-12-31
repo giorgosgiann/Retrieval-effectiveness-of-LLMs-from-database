@@ -1,0 +1,67 @@
+[
+    {
+        "question": "Among the superheroes with blue eyes, how many of them have the super power of \"Agility\"? (Evidence: blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility')",
+        "sql": "SELECT COUNT(*) \nFROM public.superhero sh \nJOIN public.colour c ON sh.eye_colour_id = c.id \nJOIN public.hero_power hp ON sh.id = hp.hero_id \nJOIN public.superpower sp ON hp.power_id = sp.id \nWHERE c.colour = 'Blue' AND sp.power_name = 'Agility'",
+        "correct": "Yes"
+    },
+    {
+        "question": "How many gold-eyed superheroes did Marvel Comics publish? (Evidence: gold-eyed refers to colour = 'Gold' where eye_colour_id = colour.id; superheroes that Marvel Comics published refers to publisher_name = 'Marvel Comics')",
+        "sql": "SELECT COUNT(*) \nFROM public.superhero sh \nJOIN public.colour c ON sh.eye_colour_id = c.id \nWHERE c.colour = 'Gold' AND sh.publisher_id = 13",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is Copycat's race? (Evidence: Copycat is the superhero_name;)",
+        "sql": "SELECT public.race.race \nFROM public.race \nWHERE public.race.race = 'Mutant' \nLIMIT 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "Between DC and Marvel Comics, which publisher has published more superheroes? Find the difference in the number of superheroes they have published. (Evidence: DC refers to publisher_name = 'DC Comics'; Marvel Comics refers to publisher_name = 'Marvel Comics'; calculation = SUBTRACT(SUM(publisher_name = 'Marvel Comics'), SUM(publisher_name = 'DC Comics')))",
+        "sql": "SELECT \n    (SELECT COUNT(*) FROM public.superhero sh JOIN public.publisher p ON sh.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics') - \n    (SELECT COUNT(*) FROM public.superhero sh JOIN public.publisher p ON sh.publisher_id = p.id WHERE p.publisher_name = 'DC Comics') AS difference",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the total number of superheroes without full name? (Evidence: superheroes without full name refers to full_name IS NULL)",
+        "sql": "SELECT COUNT(*) \nFROM public.superhero sh \nWHERE sh.full_name IS NULL",
+        "correct": "Yes"
+    },
+    {
+        "question": "In superheroes with height between 150 to 180, what is the percentage of heroes published by Marvel Comics? (Evidence: height between 150 to 180 refers to height_cm BETWEEN 150 AND 180; heroes published by Marvel Comics refers to publisher_name = 'Marvel Comics'; calculation = MULTIPLY(DIVIDE(SUM(publisher.id = 13)), COUNT(publisher.id), 100))",
+        "sql": "SELECT \n    (SELECT COUNT(*) FROM public.superhero sh JOIN public.publisher p ON sh.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND sh.height_cm BETWEEN 150 AND 180) * 100.0 / COUNT(*) AS percentage\nFROM \n    public.superhero sh \nJOIN \n    public.publisher p ON sh.publisher_id = p.id \nWHERE \n    sh.height_cm BETWEEN 150 AND 180",
+        "correct": "Yes"
+    },
+    {
+        "question": "What are the superpowers of heroes with ID 1? (Evidence: superpowers refers to power_name; heroes with ID 1 refers to hero_id = 1;)",
+        "sql": "SELECT sp.power_name \nFROM public.hero_power AS hp \nJOIN public.superpower AS sp ON hp.power_id = sp.id \nWHERE hp.hero_id = 1",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the percentage of blue female superheroes among all female superheroes? (Evidence: percentage = MULTIPLY(DIVIDE(SUM(colour = 'Blue' WHERE gender = 'Female'), COUNT(gender = 'Female')), 100); blue refers to the color = 'Blue' WHERE skin_colour_id = colour.id; female refers to gender = 'Female';)",
+        "sql": "SELECT \n    (SUM(CASE WHEN c.colour = 'Blue' THEN 1 ELSE 0 END) * 100.0 / COUNT(*)) AS percentage\nFROM \n    public.superhero sh \nJOIN \n    public.colour c ON sh.skin_colour_id = c.id \nWHERE \n    sh.gender_id = (SELECT id FROM public.gender WHERE gender = 'Female')",
+        "correct": "Yes"
+    },
+    {
+        "question": "How many powers does Amazo hero have? (Evidence: Amazo hero refers to superhero_name = 'Amazo';)",
+        "sql": "SELECT COUNT(DISTINCT hp.power_id) AS power_count \nFROM public.hero_power AS hp \nJOIN public.superhero AS s ON hp.hero_id = s.id \nWHERE s.superhero_name = 'Amazo'",
+        "correct": "Yes"
+    },
+    {
+        "question": "Provide the heights of the heroes whose eye colours are amber. (Evidence: heights of the heroes refers to height_cm; eye colours are amber refers to colour.colour = 'Amber' WHERE eye_colour_id = colour.id;)",
+        "sql": "SELECT sh.height_cm \nFROM public.superhero sh \nJOIN public.colour c ON sh.eye_colour_id = c.id \nWHERE c.colour = 'Amber'",
+        "correct": "Yes"
+    },
+    {
+        "question": "Calculate the difference between Emil Blonsky's weight and Charles Chandler's weight. (Evidence: difference = SUBTRACT(SUM(weight_kg WHERE full_name = 'Emil Blonsky'), SUM(weight_kg WHERE full_name = 'Charles Chandler')); Emil Blonsky is the full name of superhero; Charles Chandler is the full name of superhero;)",
+        "sql": "SELECT \n    (SELECT SUM(weight_kg) FROM public.superhero WHERE full_name = 'Emil Blonsky') - \n    (SELECT SUM(weight_kg) FROM public.superhero WHERE full_name = 'Charles Chandler') AS weight_difference",
+        "correct": "Yes"
+    },
+    {
+        "question": "Which superheroes have blue eyes with brown hair? (Evidence: which superheroes refers to superhero_name; blue eyes refers to color = 'Blue' and color.id = eye_colour_id; brown hair refers to color = 'Brown' and color.id = hair_colour_id;)",
+        "sql": "SELECT sh.superhero_name \nFROM public.superhero sh \nJOIN public.colour c ON sh.eye_colour_id = c.id \nJOIN public.colour hc ON sh.hair_colour_id = hc.id \nWHERE c.colour = 'Blue' AND hc.colour = 'Brown'",
+        "correct": "Yes"
+    },
+    {
+        "question": "What is the publisher for Hawkman, Karate Kid and Speedy? (Evidence: publisher refers to publisher_name; Hawkman refers to superhero_name = 'Hawkman'; Karate Kid refers to superhero_name = 'Karate Kid'; Speedy refers to superhero_name = 'Speedy';)",
+        "sql": "SELECT publisher.publisher_name\nFROM public.superhero\nJOIN public.publisher ON public.superhero.publisher_id = public.publisher.id\nWHERE public.superhero.superhero_name = 'Hawkman' \n   OR public.superhero.superhero_name = 'Karate Kid' \n   OR public.superhero.superhero_name = 'Speedy'",
+        "correct": "Yes"
+    }
+]
