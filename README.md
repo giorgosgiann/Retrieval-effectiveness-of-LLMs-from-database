@@ -246,6 +246,8 @@ TEST_PGDATABASE=imdb_test PGUSER=postgres python -m pytest -q
 | `Unverified IDs` | IDs που έμειναν στο τελικό SQL χωρίς να έχουν βρεθεί με αναζήτηση τίτλου/ονόματος |
 | `Added To Cache` | Αν το SQL αποθηκεύτηκε στη cache |
 | `Cached Entry Correct` | Όταν η ερώτηση πήρε SQL από τη cache (reuse ή hint): αν εκείνη η καταχώριση ήταν σωστή |
+| `Peak Context Tokens` | Τα περισσότερα tokens (prompt + απάντηση) που μέτρησε το Ollama σε μία κλήση της ερώτησης. Κενό στα παλιά CSV και στο Exact Match |
+| `Output Tokens`, `Conversation Chars` | Tokens που έγραψε το LLM, και χαρακτήρες όλης της συζήτησης |
 | `Rows`, `Status` | Γραμμές αποτελέσματος, `ok` / `empty` / `error` |
 | `Correct (strict)`, `Correct (lenient)` | Ορθότητα (βλ. παραπάνω) |
 

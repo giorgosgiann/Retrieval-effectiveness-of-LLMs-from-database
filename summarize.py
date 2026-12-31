@@ -75,6 +75,13 @@ def run_stats(rows: list[dict]) -> dict:
     exact = [r for r in rows if r["Match Type"] == "Exact Match"]
     s["exact_correct_strict"] = sum(r["Correct (strict)"] == "Yes" for r in exact)
 
+    # Χρήση context: μόνο σε runs που την κατέγραψαν (τα παλιά CSV δεν έχουν τη στήλη).
+    peaks = [fl(r["Peak Context Tokens"]) for r in rows if r.get("Peak Context Tokens")]
+    if peaks:
+        s["ctx_mean"], s["ctx_max"] = statistics.fmean(peaks), max(peaks)
+        s["ctx_over_4k"] = sum(p > 4096 for p in peaks)
+        s["ctx_chars"] = statistics.fmean(fl(r["Conversation Chars"]) for r in rows if r.get("Peak Context Tokens"))
+
     # Διάδοση λαθών: λάθος SQL που μπήκε στη cache και μετά δόθηκε σε άλλη ερώτηση (reuse ή hint).
     added = [r for r in rows if r["Added To Cache"] == "Yes"]
     s["cache_added"] = len(added)
@@ -134,6 +141,14 @@ def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
         ("Απάντηση χωρίς SQL (ζητήθηκε ξανά)", "format_retries", "{:.1f}"),
         ("Καθόλου SQL στο τέλος", "no_sql", "{:.1f}"),
     ])
+    table("Χρήση context window (tokens)", [
+        ("Μέσο μέγιστο ανά ερώτηση", "ctx_mean", "{:.0f}"),
+        ("Μεγαλύτερο σε όλο το run", "ctx_max", "{:.0f}"),
+        ("Ερωτήσεις πάνω από 4096", "ctx_over_4k", "{:.1f}"),
+        ("Μέσο μήκος συζήτησης (χαρακτήρες)", "ctx_chars", "{:.0f}"),
+    ], cols=[c for c in configs if all("ctx_mean" in s for s in per[c])],
+        note="Όταν το context είναι 4096, το Ollama κόβει την αρχή της συζήτησης και τα tokens δεν δείχνουν το πραγματικό "
+             "μέγεθος. Το πόσες ερωτήσεις ξεπερνούν τα 4096 φαίνεται σε run με μεγαλύτερο context.")
     table(f"IDs στο τελικό SQL (/{n_q})", [
         ("Τελικό SQL που περιέχει IDs (tt…/nm…)", "final_with_ids", "{:.1f}"),
         ("…από αυτά σωστά (strict)", "final_with_ids_correct", "{:.1f}"),

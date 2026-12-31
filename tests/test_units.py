@@ -359,3 +359,26 @@ def test_summary_without_cache_configs():
                                 "nocache": runs["nocache"], "nocache_llama3.1-8b": runs["nocache"]})
     assert "| | nocache | fixed_examples | cosine_verified | nocache_llama3.1-8b |" in text
     assert "| | cosine_verified |\n" in text
+
+
+def test_context_usage_is_logged_and_old_csvs_still_work():
+    pytest.importorskip("ollama")
+    pytest.importorskip("psycopg2")
+    import evaluate
+    import summarize
+    usage = {"peak": 0, "output": 0}
+    for r in ({"prompt_eval_count": 900, "eval_count": 50}, {"prompt_eval_count": 5000, "eval_count": 20}, {}):
+        evaluate._count_tokens(usage, r)
+    assert usage == {"peak": 5020, "output": 70}
+    call = {"content": "", "tool_calls": [{"function": {"name": "query_database", "arguments": {"sql_query": "SELECT 1"}}}]}
+    assert evaluate._conversation_chars([{"content": "abc"}, call]) == 3 + len(str({"sql_query": "SELECT 1"}))
+
+    old = summarize.load_runs(os.path.join(ROOT, "results"))["nocache"]
+    assert "ctx_mean" not in summarize.run_stats(old[1])
+    assert "context window" not in summarize.summarize({"nocache": old})
+    new = [dict(r, **{"Peak Context Tokens": p, "Conversation Chars": "9000"})
+           for r, p in zip(old[1], ["4000", "5000", ""])]
+    st = summarize.run_stats(new)
+    assert (st["ctx_mean"], st["ctx_max"], st["ctx_over_4k"]) == (4500, 5000, 1)
+    text = summarize.summarize({"nocache": old, "nocache_qwen2.5-16k": {1: new}})
+    assert "| | nocache_qwen2.5-16k |" in text

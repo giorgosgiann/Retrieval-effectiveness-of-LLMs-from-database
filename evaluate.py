@@ -69,7 +69,8 @@ CSV_COLUMNS = [
     "Run", "Question ID", "Group", "Question", "Match Type", "Similarity Score", "Cached Question", "Guard",
     "Cache Size", "T_embed (s)", "T_search (s)", "T_cache (s)", "T_llm (s)", "T_db (s)", "T_total (s)",
     "ReAct Steps", "Hit Step Limit", "Repeated-Query Stop", "Ollama Timeout", "ID Rejections", "Format Retries", "Unverified IDs",
-    "Added To Cache", "Cached Entry Correct", "Rows", "Status", "Correct (strict)", "Correct (lenient)", "Final SQL",
+    "Added To Cache", "Cached Entry Correct", "Rows", "Status", "Correct (strict)", "Correct (lenient)",
+    "Peak Context Tokens", "Output Tokens", "Conversation Chars", "Final SQL",
 ]
 
 _ollama: ollama.Client | None = None
@@ -213,6 +214,19 @@ def _chat(messages, options, tools=None):
     return _ollama.chat(**kwargs)
 
 
+def _count_tokens(usage: dict, response) -> None:
+    """Κρατά πόσα tokens μέτρησε το Ollama. Μόνο καταγραφή: δεν επηρεάζει τον agent."""
+    prompt, output = response.get("prompt_eval_count") or 0, response.get("eval_count") or 0
+    usage["peak"] = max(usage["peak"], prompt + output)
+    usage["output"] += output
+
+
+def _conversation_chars(messages) -> int:
+    """Χαρακτήρες όλης της συζήτησης. Αντίθετα με τα tokens, δεν επηρεάζεται αν το Ollama έκοψε την αρχή της."""
+    return sum(len(m.get("content") or "") + sum(len(str(tc["function"]["arguments"]))
+                                                 for tc in m.get("tool_calls") or []) for m in messages)
+
+
 def examples_prompt(user_question: str, examples: list[dict]) -> str:
     """Ερώτηση + σταθερά παραδείγματα (--mode fixed). Οι οδηγίες είναι ίδιες με του hint της cache,
     ώστε η διαφορά από την cache να είναι ποια παραδείγματα δίνονται και όχι πώς δίνονται."""
@@ -263,6 +277,7 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
     repeats = 0
     id_rejections = 0
     format_retries = 0
+    usage = {"peak": 0, "output": 0}
 
     for _ in range(MAX_AGENT_STEPS):
         steps += 1
@@ -272,6 +287,7 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
             print(f"   ⚠️ [OLLAMA ΣΦΑΛΜΑ/TIMEOUT]: {e}")
             timeout = True
             break
+        _count_tokens(usage, response)
         msg = response["message"]
         messages.append(msg)
 
@@ -326,12 +342,14 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
         })
         try:
             response = _chat(messages, options)
+            _count_tokens(usage, response)
             final_text = response["message"].get("content") or ""
             if not extract_sql(final_text) and format_retries < MAX_FORMAT_RETRIES:
                 format_retries += 1
                 messages.append({"role": "assistant", "content": final_text})
                 messages.append({"role": "user", "content": NO_SQL_MSG})
                 response = _chat(messages, options)
+                _count_tokens(usage, response)
                 final_text = response["message"].get("content") or ""
         except Exception as e:  # noqa: BLE001
             print(f"   ⚠️ [OLLAMA ΣΦΑΛΜΑ/TIMEOUT στο τελικό κάλεσμα]: {e}")
@@ -349,6 +367,9 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
         "id_rejections": id_rejections,
         "format_retries": format_retries,
         "unverified_ids": unverified_ids(sql, searches),
+        "peak_context_tokens": usage["peak"] or "",
+        "output_tokens": usage["output"] or "",
+        "conversation_chars": _conversation_chars(messages),
         "raw": final_text,
     }
 
@@ -514,7 +535,8 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
     # --- T_llm ---
     t_llm = 0.0
     agent = {"steps": 0, "finished": True, "hit_step_limit": False, "repeated_stop": False, "timeout": False,
-             "id_rejections": 0, "format_retries": 0, "unverified_ids": []}
+             "id_rejections": 0, "format_retries": 0, "unverified_ids": [],
+             "peak_context_tokens": "", "output_tokens": "", "conversation_chars": ""}
     if reuse:
         final_sql = lk["sql"]
     else:
@@ -554,7 +576,7 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
     preview = str(res["rows"])[:200] if res["ok"] else f"Database Error: {res['error']}"
     print(f" [ΑΠΟΤΕΛΕΣΜΑ/{status}]: {preview}")
     print(f" Χρόνοι: Cache={t_cache:.4f}s | LLM={t_llm:.3f}s | DB={t_db:.4f}s | steps={agent['steps']} "
-          f"| strict={verdict['strict']} lenient={verdict['lenient']}")
+          f"| strict={verdict['strict']} lenient={verdict['lenient']} | context={agent['peak_context_tokens']} tokens")
 
     yn = lambda b: "Yes" if b else "No"  # noqa: E731
     return {
@@ -584,6 +606,9 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
         "Status": status,
         "Correct (strict)": verdict["strict"],
         "Correct (lenient)": verdict["lenient"],
+        "Peak Context Tokens": agent["peak_context_tokens"],
+        "Output Tokens": agent["output_tokens"],
+        "Conversation Chars": agent["conversation_chars"],
         "Final SQL": " ".join((final_sql or "").split()),
     }
 
@@ -619,6 +644,20 @@ def ollama_model_digest(model: str) -> str | None:
         if name in (model, wanted):
             return digest
     return None
+
+
+def ollama_runtime(model: str) -> dict:
+    """Έκδοση του Ollama και μέγεθος context (num_ctx) με το οποίο είναι φορτωμένο το μοντέλο, αν διαβάζονται."""
+    out = {"ollama_version": None, "context_length": None}
+    try:
+        out["ollama_version"] = _ollama._client.get("/api/version").json().get("version")
+        wanted = model if ":" in model else f"{model}:latest"
+        for m in _ollama._client.get("/api/ps").json().get("models") or []:
+            if m.get("name") == wanted:
+                out["context_length"] = m.get("context_length")
+    except Exception:  # noqa: BLE001  μόνο πληροφοριακό: δεν πρέπει να χαλάσει ένα run
+        pass
+    return out
 
 
 # =========================================================
@@ -808,6 +847,7 @@ def main(argv=None):
             time.sleep(args.sleep)
 
         run_meta["finished"] = dt.datetime.now().isoformat(timespec="seconds")
+        run_meta.update(ollama_runtime(MODEL_NAME))   # στο τέλος, που το μοντέλο είναι φορτωμένο
         run_meta["wall_time_s"] = round(time.perf_counter() - t_start, 1)
         with open(stem + ".meta.json", "w", encoding="utf-8") as f:
             json.dump(run_meta, f, indent=2, ensure_ascii=False)
