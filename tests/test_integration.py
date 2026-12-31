@@ -7,6 +7,8 @@ tests/fixtures/mini_imdb.sql και δημιουργεί τον ρόλο imdb_re
 """
 import json
 import os
+import shutil
+import subprocess
 
 import pytest
 
@@ -221,3 +223,43 @@ def test_answer_in_words_gets_one_retry(ev, monkeypatch):
     monkeypatch.setattr(ev, "_ollama", fake)
     out = ev.generate_sql_agent("Who directed the movie Pulp Fiction?")
     assert out["format_retries"] == 1 and out["finished"] and out["sql"] == q
+
+
+def test_fixed_examples_reach_the_llm_and_nocache_is_unchanged(ev, monkeypatch):
+    _use_role(monkeypatch, ev, "imdb_reader", "test")
+    monkeypatch.chdir(ROOT)
+    gt = json.load(open(os.path.join(ROOT, "ground_truth.json"), encoding="utf-8"))
+    question = "Who directed the movie Pulp Fiction?"
+    seen = []
+
+    class Recorder(FakeOllama):
+        def chat(self, model, messages, options, tools=None):
+            seen.append(messages[1]["content"])
+            return super().chat(model, messages, options, tools)
+
+    for mode, match_type in (("nocache", "No-Cache"), ("fixed", "Fixed Examples")):
+        monkeypatch.setattr(ev, "_ollama", Recorder([answer(gt["1"])]))
+        row = ev.process_question(1, question, None, gt, ev.parse_args(["--mode", mode]))
+        assert row["Match Type"] == match_type and row["Correct (strict)"] == "Yes"
+        assert row["Added To Cache"] == "No"
+    assert seen[0] == question
+    examples = json.load(open(os.path.join(ROOT, "fixed_examples.json"), encoding="utf-8"))
+    assert question in seen[1] and all(e["sql"] in seen[1] for e in examples)
+    for e in examples:
+        assert ev.execute_sql(e["sql"], 10)["ok"]
+
+
+def test_superhero_loads_and_all_ground_truth_runs(ev, monkeypatch):
+    """Χρειάζεται psql, γιατί το αρχείο έχει δεδομένα σε μορφή COPY."""
+    if not shutil.which("psql"):
+        pytest.skip("δεν βρέθηκε το psql")
+    with _admin_conn().cursor() as cur:
+        cur.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public")
+    subprocess.run(["psql", "-q", "-X", "-U", ADMIN_USER, "-h", os.environ.get("PGHOST", "localhost"), "-d", DB,
+                    "-f", os.path.join(ROOT, "bird_superhero", "superhero.sql")], check=True)
+    _use_role(monkeypatch, ev, "imdb_reader", "test")
+    assert ev.verify_read_only_role() == []
+    with open(os.path.join(ROOT, "bird_superhero", "ground_truth.json"), encoding="utf-8") as f:
+        for k, q in json.load(f).items():
+            res = ev.execute_sql(q, 1000)
+            assert res["ok"] and res["rows"], (k, res)

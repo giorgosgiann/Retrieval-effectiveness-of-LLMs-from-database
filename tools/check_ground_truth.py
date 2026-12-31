@@ -1,10 +1,13 @@
 """Τρέχει όλα τα ground-truth SQL στην πραγματική βάση και δείχνει ποια δίνουν κενό ή σφάλμα.
 
     PGUSER=imdb_reader PGPASSWORD=... python tools/check_ground_truth.py
+    PGUSER=imdb_reader PGPASSWORD=... python tools/check_ground_truth.py --examples fixed_examples.json
 
 Μια ερώτηση με κενό ground truth βαθμολογείται NA, άρα αξίζει να διορθωθεί (π.χ. ο τίτλος
 γράφεται αλλιώς στο IMDb) στο tools/build_benchmark.py πριν από το πείραμα.
 """
+import argparse
+import json
 import os
 import sys
 import time
@@ -14,8 +17,18 @@ from evaluate import FINAL_MAX_ROWS, execute_sql, load_json  # noqa: E402
 
 
 def main():
-    gt = load_json("ground_truth.json")
-    meta = load_json("benchmark_meta.json")
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--ground-truth", default="ground_truth.json")
+    p.add_argument("--meta", default="benchmark_meta.json")
+    p.add_argument("--examples", help="έλεγχος των σταθερών παραδειγμάτων (fixed_examples.json) αντί για το benchmark")
+    args = p.parse_args()
+    if args.examples:
+        with open(args.examples, encoding="utf-8") as f:
+            meta = {str(i): e for i, e in enumerate(json.load(f), start=1)}
+        gt = {k: e["sql"] for k, e in meta.items()}
+    else:
+        gt = load_json(args.ground_truth)
+        meta = load_json(args.meta)
     bad = 0
     for k in sorted(gt, key=int):
         t0 = time.perf_counter()

@@ -289,3 +289,73 @@ def test_summarize_counts_propagated_errors():
     header = next(l for l in text.splitlines() if l.startswith("| | nocache"))
     assert header == "| | nocache | cosine_verified | cosine_unverified |"
     assert "Διάδοση λαθών" in text
+
+
+# ---------------- νέα πειράματα: σταθερά παραδείγματα, άλλο μοντέλο, δεύτερη βάση ----------------
+def test_config_names_do_not_collide():
+    pytest.importorskip("ollama")
+    pytest.importorskip("psycopg2")
+    import evaluate
+    name = lambda *a: evaluate.parse_args(list(a)).config  # noqa: E731
+    assert name("--mode", "nocache") == "nocache"
+    assert name("--mode", "nocache", "--model", "qwen2.5") == "nocache"
+    assert name("--similarity", "cosine") == "cosine_verified"
+    assert name("--mode", "nocache", "--model", "llama3.1:8b") == "nocache_llama3.1-8b"
+    assert name("--similarity", "cosine", "--model", "llama3.1:8b") == "cosine_verified_llama3.1-8b"
+    assert name("--mode", "fixed") == "fixed_examples"
+
+
+def test_fixed_examples_are_not_in_the_benchmark():
+    with open(os.path.join(ROOT, "fixed_examples.json"), encoding="utf-8") as f:
+        examples = json.load(f)
+    assert 3 <= len(examples) <= 5
+    questions = " ".join(v["question"] for v in _meta().values())
+    for e in examples:
+        assert check_read_only_sql(e["sql"]) is None
+        assert e["question"] not in questions
+    for entity in ("Good Will Hunting", "The Big Lebowski", "Sandra Bullock", "Nora Ephron", "Romance", "1987"):
+        assert any(entity in e["question"] for e in examples)
+        assert entity not in questions
+
+
+def test_superhero_files():
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from build_bird_superhero import TABLES, convert_questions
+    from collections import Counter
+    d = os.path.join(ROOT, "bird_superhero")
+    with open(os.path.join(d, "meta.json"), encoding="utf-8") as f:
+        meta = json.load(f)
+    with open(os.path.join(d, "ground_truth.json"), encoding="utf-8") as f:
+        gold = json.load(f)
+    with open(os.path.join(d, "questions.txt"), encoding="utf-8") as f:
+        assert [s.strip() for s in f if s.strip() and not s.startswith("#")] == \
+            [meta[str(i)]["question"] for i in range(1, 53)]
+    assert set(gold) == set(meta)
+    assert Counter(v["group"] for v in meta.values()) == {"simple": 14, "moderate": 26, "challenging": 12}
+    assert all(check_read_only_sql(sql) is None for sql in gold.values())
+    # Μόνο οι πίνακες της Superhero, κανένας από τις άλλες 10 βάσεις του BIRD
+    with open(os.path.join(d, "superhero.sql"), encoding="utf-8") as f:
+        assert {line.split("public.")[1].split()[0] for line in f if line.startswith("CREATE TABLE")} == TABLES
+    q, g, m = convert_questions([
+        {"db_id": "other", "question": "x", "evidence": "", "SQL": "SELECT 1", "difficulty": "simple", "question_id": 1},
+        {"db_id": "superhero", "question": "Who?", "evidence": "a\nb", "SQL": "SELECT 2", "difficulty": "simple",
+         "question_id": 7}])
+    assert (q, g, m["1"]["bird_question_id"]) == (["Who? (Evidence: a b)"], {"1": "SELECT 2"}, 7)
+
+
+def test_guard_allows_no_reuse_between_superhero_questions():
+    """Οι 52 ερωτήσεις είναι όλες διαφορετικές: ο έλεγχος δεν πρέπει να επιτρέψει κανένα Exact."""
+    with open(os.path.join(ROOT, "bird_superhero", "meta.json"), encoding="utf-8") as f:
+        qs = [v["question"] for v in json.load(f).values()]
+    assert [(a, b) for a in qs for b in qs if a != b and not cache_guard.compare(a, b)] == []
+
+
+def test_summary_without_cache_configs():
+    """Η ρύθμιση με σταθερά παραδείγματα μπαίνει δίπλα στο nocache και όχι στον πίνακα διάδοσης λαθών."""
+    import summarize
+    runs = summarize.load_runs(os.path.join(ROOT, "results"))
+    text = summarize.summarize({"cosine_verified": runs["cosine_verified"], "fixed_examples": runs["nocache"],
+                                "nocache": runs["nocache"], "nocache_llama3.1-8b": runs["nocache"]})
+    assert "| | nocache | fixed_examples | cosine_verified | nocache_llama3.1-8b |" in text
+    assert "| | cosine_verified |\n" in text

@@ -2,6 +2,8 @@
 
 Παραδείγματα:
     python evaluate.py --mode nocache --runs 3              # χωρίς cache (σημείο αναφοράς)
+    python evaluate.py --mode fixed --runs 3                # χωρίς cache, ίδια σταθερά παραδείγματα σε κάθε ερώτηση
+    python evaluate.py --mode nocache --model llama3.1:8b   # άλλο LLM (αρχεία nocache_llama3.1-8b_run*.csv)
     python evaluate.py --similarity cosine --runs 3         # cache με cosine (all-MiniLM-L6-v2)
     python evaluate.py --similarity bertscore --runs 3      # cache με BERTScore (roberta-large)
     python summarize.py                                     # μέσος όρος και διασπορά ανά ρύθμιση
@@ -20,6 +22,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import re
 import sys
 import time
 
@@ -46,6 +49,7 @@ BERT_RESCALE_WITH_BASELINE = True  # τιμές F1 σε κλίμακα ~0-1
 QUESTIONS_FILE = "benchmark_questions.txt"
 GROUND_TRUTH_FILE = "ground_truth.json"
 META_FILE = "benchmark_meta.json"
+EXAMPLES_FILE = "fixed_examples.json"   # μόνο για --mode fixed
 RESULTS_DIR = "results"
 
 MAX_AGENT_STEPS = 15
@@ -209,7 +213,23 @@ def _chat(messages, options, tools=None):
     return _ollama.chat(**kwargs)
 
 
-def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: int | None = None) -> dict:
+def examples_prompt(user_question: str, examples: list[dict]) -> str:
+    """Ερώτηση + σταθερά παραδείγματα (--mode fixed). Οι οδηγίες είναι ίδιες με του hint της cache,
+    ώστε η διαφορά από την cache να είναι ποια παραδείγματα δίνονται και όχι πώς δίνονται."""
+    shown = "\n\n".join(f"Example question: {e['question']}\n```sql\n{e['sql']}\n```" for e in examples)
+    return (
+        f"Question: {user_question}\n\n"
+        f"[EXAMPLES: These are other questions about the same database, each with its correct SQL:\n{shown}\n"
+        f"The table and column names in these examples are real and exist in this database: reuse those exact names "
+        f"instead of inventing new ones, and verify only what you still need. The examples are about different "
+        f"titles, persons, numbers or conditions: check that every filter matches THIS question, and look up any "
+        f"identifier instead of guessing it. "
+        f"You can use them as templates, but output ONLY your final SQL in ```sql ``` blocks.]"
+    )
+
+
+def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: int | None = None,
+                       examples: list[dict] | None = None) -> dict:
     """Τρέχει τον agent. Επιστρέφει sql, steps, τους λόγους διακοπής και τα IDs που δεν επαληθεύτηκαν."""
     if hint_sql:
         prompt_content = (
@@ -221,6 +241,8 @@ def generate_sql_agent(user_question: str, hint_sql: str | None = None, seed: in
             f"identifier again instead of copying it. "
             f"You can use it as a template, but output ONLY your final SQL in ```sql ``` blocks.]"
         )
+    elif examples:
+        prompt_content = examples_prompt(user_question, examples)
     else:
         prompt_content = user_question
 
@@ -469,7 +491,7 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
     hint = None
     reuse = False
     if cache is None:
-        match_type = "No-Cache"
+        match_type = "Fixed Examples" if cfg.examples else "No-Cache"
     elif score >= cfg.exact_threshold:
         if cfg.exact_policy == "reuse":
             match_type, reuse = "Exact Match", True
@@ -497,7 +519,7 @@ def process_question(idx: int, question: str, cache, ground_truth: dict, cfg: ar
         final_sql = lk["sql"]
     else:
         t0 = time.perf_counter()
-        agent = generate_sql_agent(question, hint_sql=hint, seed=cfg.seed)
+        agent = generate_sql_agent(question, hint_sql=hint, seed=cfg.seed, examples=cfg.examples)
         t_llm = time.perf_counter() - t0
         final_sql = agent["sql"]
 
@@ -616,8 +638,11 @@ def load_json(path: str) -> dict:
 
 def parse_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--mode", choices=["cache", "nocache"], default="cache",
-                   help="cache: semantic cache (cold start). nocache: zero-shot σε κάθε ερώτηση (baseline).")
+    p.add_argument("--mode", choices=["cache", "nocache", "fixed"], default="cache",
+                   help="cache: semantic cache (cold start). nocache: zero-shot σε κάθε ερώτηση (baseline). "
+                        "fixed: χωρίς cache, με τα ίδια σταθερά σωστά παραδείγματα SQL σε κάθε ερώτηση (baseline).")
+    p.add_argument("--examples", dest="examples_file", default=EXAMPLES_FILE,
+                   help="αρχείο με τα παραδείγματα του --mode fixed")
     p.add_argument("--similarity", choices=["cosine", "bertscore"], default="cosine",
                    help="μέτρο ομοιότητας της cache (αγνοείται στο nocache)")
     p.add_argument("--exact-policy", choices=["guarded", "hint", "reuse"], default="guarded",
@@ -634,7 +659,10 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--runs", type=int, default=1, help="πόσες επαναλήψεις (η καθεμία με άδεια cache)")
     p.add_argument("--first-run", type=int, default=1, help="αριθμός του πρώτου run (για συνέχιση)")
     p.add_argument("--seed", type=int, default=None, help="seed του Ollama (προαιρετικό)")
-    p.add_argument("--model", default=MODEL_NAME, help="μοντέλο Ollama")
+    p.add_argument("--model", default=MODEL_NAME,
+                   help="μοντέλο Ollama. Αν δεν είναι το προεπιλεγμένο, το όνομά του μπαίνει στα αρχεία του run")
+    p.add_argument("--db-label", default="IMDb",
+                   help="πώς περιγράφεται η βάση στο LLM (η βάση επιλέγεται με το PGDATABASE)")
     p.add_argument("--expected-model-digest", default=None,
                    help="αν δοθεί, το run σταματά όταν το digest του μοντέλου στο Ollama είναι διαφορετικό")
     p.add_argument("--embedding-revision", default=None, help="git revision του embedding model (pinning)")
@@ -674,11 +702,23 @@ def parse_args(argv=None) -> argparse.Namespace:
     if args.similar_threshold is None:
         args.similar_threshold = float(thr.get("similar", SIMILAR_MATCH_LIMIT))
 
+    args.examples = None
+    if args.mode == "fixed":
+        with open(args.examples_file, encoding="utf-8") as f:
+            args.examples = json.load(f)
+        if not args.examples:
+            sys.exit(f"Το {args.examples_file} δεν έχει παραδείγματα.")
+
     if args.mode == "nocache":
         args.config = "nocache"
+    elif args.mode == "fixed":
+        args.config = "fixed_examples"
     else:
         args.config = args.similarity + ("" if args.exact_policy == "guarded" else f"_{args.exact_policy}")
         args.config += f"_{args.cache_policy}"
+    # Άλλο μοντέλο: δικά του αρχεία, ώστε να μη γραφτούν πάνω στα αποτελέσματα του Qwen.
+    if args.model not in (MODEL_NAME, MODEL_NAME.removesuffix(":latest")):
+        args.config += "_" + re.sub(r"[^\w.]+", "-", args.model.removesuffix(":latest"))
     if args.tag:
         args.config += f"_{args.tag}"
     return args
@@ -688,6 +728,8 @@ def main(argv=None):
     global _ollama, MODEL_NAME
     args = parse_args(argv)
     MODEL_NAME = args.model
+    # Η περιγραφή του εργαλείου στέλνεται στο LLM: σε άλλη βάση δεν πρέπει να λέει IMDb.
+    query_database.__doc__ = query_database.__doc__.replace("IMDb", args.db_label)
 
     if "PGUSER" not in os.environ:
         sys.exit("Όρισε τα PGUSER και PGPASSWORD ως environment variables (προαιρετικά PGDATABASE, PGHOST, PGPORT).")
@@ -702,6 +744,9 @@ def main(argv=None):
 
     _ollama = ollama.Client(timeout=OLLAMA_TIMEOUT_S)
     digest = ollama_model_digest(MODEL_NAME)
+    if digest is None:
+        sys.exit(f"Το μοντέλο {MODEL_NAME} δεν βρέθηκε στο Ollama. Έλεγξε ότι το Ollama τρέχει και κάνε: "
+                 f"ollama pull {MODEL_NAME}")
     if args.expected_model_digest and (digest or "").removeprefix("sha256:") != \
             args.expected_model_digest.removeprefix("sha256:"):
         sys.exit(f"Το digest του μοντέλου {MODEL_NAME} είναι {digest}, αναμενόταν {args.expected_model_digest}.")
@@ -741,6 +786,8 @@ def main(argv=None):
             "temperature": 0.0, "num_predict": NUM_PREDICT, "max_agent_steps": MAX_AGENT_STEPS,
             "embedding_revision": args.embedding_revision,
             "cache_backend": cache.describe() if cache is not None else None,
+            "database": os.environ.get("PGDATABASE", "imdb"),
+            "fixed_examples": args.examples,
             "questions_file": args.questions, "n_questions": len(questions),
             "python": platform.python_version(), "packages": package_versions(),
         }
