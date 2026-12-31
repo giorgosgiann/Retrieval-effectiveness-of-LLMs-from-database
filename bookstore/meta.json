@@ -1,0 +1,162 @@
+{
+  "1": {
+    "question": "Who wrote the book The Burning Orchard?",
+    "group": "A"
+  },
+  "2": {
+    "question": "What year was the book The Paper Clockmaker published?",
+    "group": "A"
+  },
+  "3": {
+    "question": "What is the price of the book The Silent Archive?",
+    "group": "A"
+  },
+  "4": {
+    "question": "How many pages does the book The Golden Clockmaker have?",
+    "group": "A"
+  },
+  "5": {
+    "question": "What is the genre of the book The Silent Letter?",
+    "group": "A"
+  },
+  "6": {
+    "question": "Which publisher published the book The Crimson Garden?",
+    "group": "A"
+  },
+  "7": {
+    "question": "Which books did Eleni Marou write?",
+    "group": "A"
+  },
+  "8": {
+    "question": "How many books did Matteo Bellandi write?",
+    "group": "A"
+  },
+  "9": {
+    "question": "In what year was Isla Pemberton born?",
+    "group": "A"
+  },
+  "10": {
+    "question": "Which country is Yuki Tanemura from?",
+    "group": "A"
+  },
+  "11": {
+    "question": "How many books were published in 2010?",
+    "group": "A"
+  },
+  "12": {
+    "question": "How many Mystery books were published after 2010?",
+    "group": "A"
+  },
+  "13": {
+    "question": "Which books published in 2015 have more than 300 pages?",
+    "group": "A"
+  },
+  "14": {
+    "question": "In which city does the customer Anna Dorsey live?",
+    "group": "A"
+  },
+  "15": {
+    "question": "How many customers live in Paris?",
+    "group": "A"
+  },
+  "16": {
+    "question": "How many orders has the customer Felix Abbott placed?",
+    "group": "A"
+  },
+  "17": {
+    "question": "How many reviews does the book The Distant Harbor have?",
+    "group": "A"
+  },
+  "18": {
+    "question": "What is the average review rating of the book The Hidden Lighthouse?",
+    "group": "A"
+  },
+  "19": {
+    "question": "List the books Haruto Minase wrote between 2000 and 2012.",
+    "group": "A"
+  },
+  "20": {
+    "question": "Which authors are from Greece?",
+    "group": "A"
+  },
+  "21": {
+    "question": "What are the titles of the 5 most expensive Fantasy books?",
+    "group": "E"
+  },
+  "22": {
+    "question": "What is the average price of the books written by Marcus Delaney?",
+    "group": "E"
+  },
+  "23": {
+    "question": "Which author has written the most books?",
+    "group": "E"
+  },
+  "24": {
+    "question": "What is the longest book written by Lucien Moreau?",
+    "group": "E"
+  },
+  "25": {
+    "question": "What is the average number of pages of History books published after 2005?",
+    "group": "E"
+  },
+  "26": {
+    "question": "Which publisher has published the most books?",
+    "group": "E"
+  },
+  "27": {
+    "question": "Which customers bought the book The Hollow Orchard?",
+    "group": "E"
+  },
+  "28": {
+    "question": "Which book has sold the most copies?",
+    "group": "E"
+  },
+  "29": {
+    "question": "How many copies of books written by Edmund Farrow have been sold in total?",
+    "group": "E"
+  },
+  "30": {
+    "question": "Which books written by Clara Whitmore cost more than 25?",
+    "group": "E"
+  },
+  "31": {
+    "question": "Which genre has the most books?",
+    "group": "E"
+  },
+  "32": {
+    "question": "How many different customers have bought a book written by Joan Hartwell?",
+    "group": "E"
+  },
+  "33": {
+    "question": "Which authors have written both Mystery and Fantasy books?",
+    "group": "E"
+  },
+  "34": {
+    "question": "Which customers have bought both The Hollow Orchard and The Crimson Archive?",
+    "group": "E"
+  },
+  "35": {
+    "question": "Which customer has placed the most orders?",
+    "group": "E"
+  },
+  "36": {
+    "question": "What is the total revenue (price times quantity) from sales of books written by Greta Baumann?",
+    "group": "E"
+  },
+  "37": {
+    "question": "Which book has the highest average review rating among the books with at least 6 reviews?",
+    "group": "E"
+  },
+  "38": {
+    "question": "Which authors from the United Kingdom have written a book with more than 600 pages?",
+    "group": "E"
+  },
+  "39": {
+    "question": "Which customer has spent the most money in total?",
+    "group": "E"
+  },
+  "40": {
+    "question": "Which authors have written at least 8 books?",
+    "group": "E"
+  }
+}

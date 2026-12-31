@@ -78,6 +78,9 @@
 | `summarize.py` | Μέσος όρος ± τυπική απόκλιση όλων των runs ανά ρύθμιση → `results/summary.md` |
 | `tune_thresholds.py` | Βαθμονόμηση των ορίων exact/similar στο ξεχωριστό σύνολο `calibration_pairs.json` |
 | `run_all.sh` | Όλο το πείραμα: χωρίς cache, cosine, BERTScore (verified), N φορές το καθένα, και σύνοψη. `./run_all.sh unverified`: μόνο unverified· `./run_all.sh all`: και τα τρία |
+| `run_extra.sh` | Τα νέα πειράματα: σταθερά παραδείγματα, Llama, δεύτερη βάση (βλ. [Νέα πειράματα](#νέα-πειράματα)) |
+| `fixed_examples.json` | Τα 5 σταθερά παραδείγματα (ερώτηση + σωστό SQL) του `--mode fixed` |
+| `bookstore/` | Η μικρή δεύτερη βάση, οι 40 ερωτήσεις της και τα σωστά SQL (από το `tools/build_bookstore.py`) |
 | `cache_guard.py` | Ο έλεγχος πριν από την επαναχρησιμοποίηση SQL σε Exact Match |
 | `correctness.py` | Ο έλεγχος ορθότητας ανά γραμμή (strict και lenient) |
 | `sql_utils.py` | Εξαγωγή SQL από την απάντηση του LLM, έλεγχος read-only, εύρεση IDs |
@@ -142,6 +145,34 @@ python summarize.py                                   # πίνακας με μέ
 | `--seed`, `--embedding-revision` | Επιπλέον pinning |
 | `--limit 10` | Μόνο οι πρώτες 10 ερωτήσεις (γρήγορος έλεγχος) |
 | `--tag όνομα` | Επίθημα στο όνομα της ρύθμισης, π.χ. `cosine_tuned` |
+
+### Νέα πειράματα
+
+Απαντούν στα σχόλια του επιβλέποντα. Χρησιμοποιούν δικά τους αρχεία και δεν αλλάζουν τις υπάρχουσες ρυθμίσεις.
+
+| Εντολή | Τι τρέχει | Τι ερώτημα απαντά |
+|---|---|---|
+| `./run_extra.sh fixed` | Χωρίς cache, με τα ίδια 5 σωστά παραδείγματα σε κάθε ερώτηση | Βοηθά η cache επειδή βρίσκει *παρόμοια* ερώτηση, ή αρκεί οποιοδήποτε σωστό παράδειγμα; |
+| `./run_extra.sh bookstore` | Χωρίς cache, σε μικρή βάση με 7 πίνακες και 40 ερωτήσεις (→ `results_bookstore/`) | Φταίει το IMDb για το χαμηλό ποσοστό; |
+| `./run_extra.sh llama` | Llama 3.1 8B χωρίς cache | Φταίει το μοντέλο; |
+| `./run_extra.sh llama-cache` | Llama 3.1 8B με cosine verified cache | Βοηθά η cache και σε άλλο μοντέλο; |
+
+Αν ένα πείραμα διακοπεί, η ίδια εντολή συνεχίζει από το πρώτο run που δεν τελείωσε. Γρήγορη δοκιμή: `LIMIT=5 ./run_extra.sh fixed` (→ `results_smoke/`).
+
+```bash
+# Μία φορά, ως διαχειριστής της βάσης και όχι ως imdb_reader:
+createdb bookstore
+psql -d bookstore -f bookstore/bookstore.sql
+# Μία φορά, ως imdb_reader: και τα 5 παραδείγματα πρέπει να δίνουν αποτέλεσμα
+python tools/check_ground_truth.py --examples fixed_examples.json
+ollama pull llama3.1:8b
+```
+
+Τι να προσεχθεί στην ερμηνεία:
+
+- Τα παραδείγματα δεν έχουν καμία ερώτηση, ταινία ή πρόσωπο κοινό με το benchmark. Είναι όμως γραμμένα στο ύφος του ground truth (π.χ. επιλογή της ταινίας με τις περισσότερες ψήφους), ενώ τα hints της cache είναι SQL που έγραψε ο ίδιος ο agent. Δύο από τα πέντε έχουν ίδιο τύπο με ερωτήσεις του benchmark («Who directed…», «Which actors starred…»).
+- Η βάση bookstore είναι επινοημένη και σκόπιμα εύκολη (λίγες γραμμές, καθαρά ονόματα, κανένας διπλός τίτλος). Είναι proof of concept: δείχνει αν ο agent τα καταφέρνει σε απλό σχήμα, όχι πόσο γενικεύει σε άλλες πραγματικές βάσεις. Συγκρίνεται με τις ομάδες A και E του IMDb, στη ρύθμιση χωρίς cache.
+- Τα όρια της cache αφορούν μόνο την ομοιότητα των ερωτήσεων, άρα ισχύουν τα ίδια και με άλλο LLM.
 
 ### Βαθμονόμηση των ορίων
 

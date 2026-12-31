@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Νέα πειράματα, 3 runs το καθένα. Δεν αγγίζουν τα υπάρχοντα αποτελέσματα.
+#   ./run_extra.sh fixed         χωρίς cache, 5 σταθερά σωστά παραδείγματα σε κάθε ερώτηση
+#   ./run_extra.sh bookstore     μικρή δεύτερη βάση (40 ερωτήσεις), χωρίς cache  -> results_bookstore/
+#   ./run_extra.sh llama         Llama χωρίς cache
+#   ./run_extra.sh llama-cache   Llama με cosine verified cache
+#   LIMIT=5 ./run_extra.sh fixed    γρήγορη δοκιμή, 1 run με 5 ερωτήσεις -> results_smoke/
+#
+# Αν διακοπεί, ξαναδίνεις την ίδια εντολή: τα runs που έχουν τελειώσει δεν ξανατρέχουν
+# (όποιο έμεινε στη μέση ξεκινά από την αρχή).
+set -euo pipefail
+cd "$(dirname "$0")"
+RUNS="${RUNS:-3}"
+LIMIT="${LIMIT:-}"
+LLAMA="${LLAMA:-llama3.1:8b}"
+SLUG="$(printf '%s' "${LLAMA%:latest}" | tr -cs 'A-Za-z0-9_.' '-')"
+DIR=results
+
+case "${1:-}" in
+  fixed)       CONFIG=fixed_examples;            set -- --mode fixed ;;
+  llama)       CONFIG="nocache_$SLUG";           set -- --mode nocache --model "$LLAMA" ;;
+  llama-cache) CONFIG="cosine_verified_$SLUG";   set -- --similarity cosine --model "$LLAMA" ;;
+  bookstore)   CONFIG=nocache; DIR=results_bookstore
+               export PGDATABASE=bookstore
+               set -- --mode nocache --db-label bookstore --questions bookstore/questions.txt \
+                      --ground-truth bookstore/ground_truth.json --meta bookstore/meta.json ;;
+  *) echo "Χρήση: ./run_extra.sh fixed|bookstore|llama|llama-cache" >&2; exit 1 ;;
+esac
+
+if [ -n "$LIMIT" ]; then
+  DIR="results_smoke/$DIR"; RUNS=1
+  set -- "$@" --limit "$LIMIT"
+fi
+
+# Στο Mac: να μην κοιμηθεί ο υπολογιστής όσο τρέχει.
+if command -v caffeinate >/dev/null; then caffeinate -i -w $$ & fi
+
+for run in $(seq 1 "$RUNS"); do
+  if [ -z "$LIMIT" ] && [ -f "$DIR/${CONFIG}_run${run}.meta.json" ]; then
+    echo "Το run $run ($CONFIG) έχει ήδη τελειώσει, το προσπερνώ."
+    continue
+  fi
+  python evaluate.py "$@" --runs 1 --first-run "$run" --results-dir "$DIR"
+done
+python summarize.py --results-dir "$DIR"

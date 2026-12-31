@@ -100,7 +100,7 @@ def mean_sd(values: list[float], fmt: str = "{:.1f}") -> str:
 
 
 def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
-    configs = sorted(runs, key=lambda c: (c != "nocache", "unverified" in c, c))
+    configs = sorted(runs, key=lambda c: (c != "nocache", c != "fixed_examples", "unverified" in c, c))
     per = {c: [run_stats(rows) for _, rows in sorted(runs[c].items())] for c in configs}
     out = ["# Σύνοψη αποτελεσμάτων", "",
            "Τιμές: μέσος όρος ± τυπική απόκλιση (δείγματος) ανάμεσα στα runs κάθε ρύθμισης.", ""]
@@ -151,7 +151,7 @@ def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
         ("…από λάθος καταχώριση, ως Exact reuse (χωρίς LLM)", "served_wrong_reused", "{:.1f}"),
         ("Λάθη που διαδόθηκαν (λάθος καταχώριση → λάθος απάντηση)", "propagated", "{:.1f}"),
         ("Σωστή καταχώριση αλλά λάθος απάντηση", "served_right_but_wrong", "{:.1f}"),
-    ], cols=[c for c in configs if c != "nocache"],
+    ], cols=[c for c in configs if not c.startswith(("nocache", "fixed_examples"))],
         note="Με verified cache οι λάθος καταχωρίσεις πρέπει να είναι 0· η unverified δείχνει τι θα γινόταν χωρίς τον έλεγχο.")
     groups = sorted({k.split(":")[1] for c in configs for s in per[c] for k in s if k.startswith("group:")})
     if groups:

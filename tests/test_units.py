@@ -289,3 +289,53 @@ def test_summarize_counts_propagated_errors():
     header = next(l for l in text.splitlines() if l.startswith("| | nocache"))
     assert header == "| | nocache | cosine_verified | cosine_unverified |"
     assert "Διάδοση λαθών" in text
+
+
+# ---------------- νέα πειράματα: σταθερά παραδείγματα, άλλο μοντέλο, δεύτερη βάση ----------------
+def test_config_names_do_not_collide():
+    pytest.importorskip("ollama")
+    pytest.importorskip("psycopg2")
+    import evaluate
+    name = lambda *a: evaluate.parse_args(list(a)).config  # noqa: E731
+    assert name("--mode", "nocache") == "nocache"
+    assert name("--mode", "nocache", "--model", "qwen2.5") == "nocache"
+    assert name("--similarity", "cosine") == "cosine_verified"
+    assert name("--mode", "nocache", "--model", "llama3.1:8b") == "nocache_llama3.1-8b"
+    assert name("--similarity", "cosine", "--model", "llama3.1:8b") == "cosine_verified_llama3.1-8b"
+    assert name("--mode", "fixed") == "fixed_examples"
+
+
+def test_fixed_examples_are_not_in_the_benchmark():
+    with open(os.path.join(ROOT, "fixed_examples.json"), encoding="utf-8") as f:
+        examples = json.load(f)
+    assert 3 <= len(examples) <= 5
+    questions = " ".join(v["question"] for v in _meta().values())
+    for e in examples:
+        assert check_read_only_sql(e["sql"]) is None
+        assert e["question"] not in questions
+    for entity in ("Good Will Hunting", "The Big Lebowski", "Sandra Bullock", "Nora Ephron", "Romance", "1987"):
+        assert any(entity in e["question"] for e in examples)
+        assert entity not in questions
+
+
+def test_bookstore_files_match_the_generator():
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import build_bookstore as bb
+    data = bb.generate()
+    assert bb.no_ties(data)
+    qs = bb.questions(data)
+    with open(os.path.join(ROOT, "bookstore", "ground_truth.json"), encoding="utf-8") as f:
+        assert json.load(f) == {str(i): sql for i, (_, _, sql) in enumerate(qs, 1)}
+    with open(os.path.join(ROOT, "bookstore", "questions.txt"), encoding="utf-8") as f:
+        assert [s.strip() for s in f if s.strip() and not s.startswith("#")] == [q for _, q, _ in qs]
+
+
+def test_summary_without_cache_configs():
+    """Η ρύθμιση με σταθερά παραδείγματα μπαίνει δίπλα στο nocache και όχι στον πίνακα διάδοσης λαθών."""
+    import summarize
+    runs = summarize.load_runs(os.path.join(ROOT, "results"))
+    text = summarize.summarize({"cosine_verified": runs["cosine_verified"], "fixed_examples": runs["nocache"],
+                                "nocache": runs["nocache"], "nocache_llama3.1-8b": runs["nocache"]})
+    assert "| | nocache | fixed_examples | cosine_verified | nocache_llama3.1-8b |" in text
+    assert "| | cosine_verified |\n" in text

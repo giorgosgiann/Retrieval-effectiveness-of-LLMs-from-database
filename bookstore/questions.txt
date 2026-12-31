@@ -1,0 +1,41 @@
+# 40 ερωτήσεις για τη βάση bookstore (tools/build_bookstore.py). A: 1-20 βασικές, E: 21-40 σύνθετες
+Who wrote the book The Burning Orchard?
+What year was the book The Paper Clockmaker published?
+What is the price of the book The Silent Archive?
+How many pages does the book The Golden Clockmaker have?
+What is the genre of the book The Silent Letter?
+Which publisher published the book The Crimson Garden?
+Which books did Eleni Marou write?
+How many books did Matteo Bellandi write?
+In what year was Isla Pemberton born?
+Which country is Yuki Tanemura from?
+How many books were published in 2010?
+How many Mystery books were published after 2010?
+Which books published in 2015 have more than 300 pages?
+In which city does the customer Anna Dorsey live?
+How many customers live in Paris?
+How many orders has the customer Felix Abbott placed?
+How many reviews does the book The Distant Harbor have?
+What is the average review rating of the book The Hidden Lighthouse?
+List the books Haruto Minase wrote between 2000 and 2012.
+Which authors are from Greece?
+What are the titles of the 5 most expensive Fantasy books?
+What is the average price of the books written by Marcus Delaney?
+Which author has written the most books?
+What is the longest book written by Lucien Moreau?
+What is the average number of pages of History books published after 2005?
+Which publisher has published the most books?
+Which customers bought the book The Hollow Orchard?
+Which book has sold the most copies?
+How many copies of books written by Edmund Farrow have been sold in total?
+Which books written by Clara Whitmore cost more than 25?
+Which genre has the most books?
+How many different customers have bought a book written by Joan Hartwell?
+Which authors have written both Mystery and Fantasy books?
+Which customers have bought both The Hollow Orchard and The Crimson Archive?
+Which customer has placed the most orders?
+What is the total revenue (price times quantity) from sales of books written by Greta Baumann?
+Which book has the highest average review rating among the books with at least 6 reviews?
+Which authors from the United Kingdom have written a book with more than 600 pages?
+Which customer has spent the most money in total?
+Which authors have written at least 8 books?
