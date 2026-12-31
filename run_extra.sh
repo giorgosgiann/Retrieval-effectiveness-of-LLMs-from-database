@@ -4,6 +4,8 @@
 #   ./run_extra.sh superhero     δεύτερη βάση: Superhero του BIRD (52 ερωτήσεις), χωρίς cache -> results_superhero/
 #   ./run_extra.sh superhero-cache   Superhero με verified cache: πρώτα cosine, μετά BERTScore
 #                                (ή ένα από τα δύο: superhero-cosine, superhero-bertscore)
+#   ./run_extra.sh superhero-fixed   Superhero χωρίς cache, 5 σταθερά παραδείγματα (bird_superhero/fixed_examples.json)
+#   ./run_extra.sh superhero-unverified   Superhero με unverified cache: πρώτα cosine, μετά BERTScore
 #   ./run_extra.sh llama         Llama χωρίς cache
 #   ./run_extra.sh llama-cache   Llama με cosine verified cache
 #   LIMIT=5 ./run_extra.sh fixed    γρήγορη δοκιμή, 1 run με 5 ερωτήσεις -> results_smoke/
@@ -22,23 +24,30 @@ if [ "${1:-}" = superhero-cache ]; then
   ./run_extra.sh superhero-cosine
   exec ./run_extra.sh superhero-bertscore
 fi
+if [ "${1:-}" = superhero-unverified ]; then
+  ./run_extra.sh superhero-cosine-unverified
+  exec ./run_extra.sh superhero-bertscore-unverified
+fi
 
 case "${1:-}" in
   fixed)       CONFIG=fixed_examples;            set -- --mode fixed ;;
   llama)       CONFIG="nocache_$SLUG";           set -- --mode nocache --model "$LLAMA" ;;
   llama-cache) CONFIG="cosine_verified_$SLUG";   set -- --similarity cosine --model "$LLAMA" ;;
-  superhero|superhero-cosine|superhero-bertscore)
+  superhero|superhero-fixed|superhero-cosine|superhero-bertscore|superhero-cosine-unverified|superhero-bertscore-unverified)
                # Η cache κάθε run είναι δικό της αρχείο στο results_superhero/cache/ και ξεκινά άδεια:
                # δεν ανακατεύεται με την cache του IMDb. Όρια και guard είναι ίδια με του IMDb.
                DIR=results_superhero
                export PGDATABASE=superhero
                case "$1" in
                  superhero) CONFIG=nocache; set -- --mode nocache ;;
-                 *) SIM="${1#superhero-}"; CONFIG="${SIM}_verified"; set -- --similarity "$SIM" --cache-policy verified ;;
+                 superhero-fixed) CONFIG=fixed_examples; set -- --mode fixed --examples bird_superhero/fixed_examples.json ;;
+                 *) SIM="${1#superhero-}"; POLICY=verified
+                    case "$SIM" in *-unverified) SIM="${SIM%-unverified}"; POLICY=unverified ;; esac
+                    CONFIG="${SIM}_${POLICY}"; set -- --similarity "$SIM" --cache-policy "$POLICY" ;;
                esac
                set -- "$@" --db-label superhero --questions bird_superhero/questions.txt \
                       --ground-truth bird_superhero/ground_truth.json --meta bird_superhero/meta.json ;;
-  *) echo "Χρήση: ./run_extra.sh fixed|superhero|superhero-cache|llama|llama-cache" >&2; exit 1 ;;
+  *) echo "Χρήση: ./run_extra.sh fixed|superhero|superhero-cache|superhero-fixed|superhero-unverified|llama|llama-cache" >&2; exit 1 ;;
 esac
 
 if [ -n "$LIMIT" ]; then

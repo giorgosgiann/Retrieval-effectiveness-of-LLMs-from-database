@@ -264,9 +264,9 @@ def test_guarded_threshold_relies_on_guard_only_for_opposites():
     assert "ΠΡΟΣΟΧΗ" in why               # χωρίς έλεγχο δεν υπάρχει όριο με precision=1
 
 
-def test_summarize_counts_propagated_errors():
+def test_summarize_counts_wrong_cached_sql():
     import summarize
-    base = {"Run": "1", "Group": "A", "Similarity Score": "0", "Cached Question": "", "Guard": "",
+    base = {"Run": "1", "Question ID": "1", "Group": "A", "Similarity Score": "0", "Cached Question": "", "Guard": "",
             "T_total (s)": "1", "ReAct Steps": "1", "Hit Step Limit": "No", "Repeated-Query Stop": "No",
             "Ollama Timeout": "No", "Unverified IDs": "", "Status": "ok", "Final SQL": "SELECT 1",
             "Format Retries": "0", "Correct (lenient)": "No"}
@@ -283,12 +283,32 @@ def test_summarize_counts_propagated_errors():
     s = summarize.run_stats(rows)
     assert (s["cache_added"], s["cache_added_wrong"]) == (2, 1)
     assert (s["served"], s["served_wrong"], s["served_wrong_reused"]) == (3, 2, 1)
-    assert s["propagated"] == 1 and s["served_right_but_wrong"] == 1
+    assert s["wrong_after_wrong"] == 1 and s["served_right_but_wrong"] == 1
     text = summarize.summarize({"nocache": {1: rows}, "cosine_verified": {1: rows},
                                 "cosine_unverified": {1: rows}})
     header = next(l for l in text.splitlines() if l.startswith("| | nocache"))
     assert header == "| | nocache | cosine_verified | cosine_unverified |"
-    assert "Διάδοση λαθών" in text
+    assert "Λάθος SQL στη cache" in text
+
+
+def test_summarize_compares_with_nocache_run():
+    import summarize
+    assert summarize.baseline_config("cosine_unverified") == "nocache"
+    assert summarize.baseline_config("cosine_reuse_verified_llama3.1-8b") == "nocache_llama3.1-8b"
+    assert summarize.baseline_config("nocache") is None and summarize.baseline_config("fixed_examples") is None
+
+    def row(qid, ok, match="Similar Match", cached="No"):
+        return {"Question ID": qid, "Correct (strict)": ok, "Match Type": match, "Cached Entry Correct": cached}
+    nocache = [row(q, ok, "Zero-Shot", "") for q, ok in
+               [("1", "Yes"), ("2", "Yes"), ("3", "Yes"), ("4", "No"), ("5", "Yes"), ("6", "Yes")]]
+    rows = [row("1", "No", "Exact Match"),            # διαδόθηκε αυτούσιο
+            row("2", "No"),                           # λάθος μετά από λάθος hint
+            row("3", "No", "Exact→Similar (guard)"),  # και αυτό είναι hint
+            row("4", "No"),                           # λάθος και χωρίς cache: δεν μετρά
+            row("5", "No", cached="Yes"),             # η καταχώριση ήταν σωστή: δεν μετρά
+            row("6", "Yes")]                          # σωστό παρά το λάθος hint
+    assert summarize.cache_harm(rows, nocache) == {"harm": 3, "harm_exact": 1, "harm_hint": 2}
+    assert summarize.cache_harm(rows, None) == {} == summarize.cache_harm(rows, nocache[:3])
 
 
 # ---------------- νέα πειράματα: σταθερά παραδείγματα, άλλο μοντέλο, δεύτερη βάση ----------------
@@ -316,6 +336,26 @@ def test_fixed_examples_are_not_in_the_benchmark():
     for entity in ("Good Will Hunting", "The Big Lebowski", "Sandra Bullock", "Nora Ephron", "Romance", "1987"):
         assert any(entity in e["question"] for e in examples)
         assert entity not in questions
+
+
+def test_superhero_fixed_examples_are_not_in_the_questions():
+    d = os.path.join(ROOT, "bird_superhero")
+    with open(os.path.join(d, "fixed_examples.json"), encoding="utf-8") as f:
+        examples = json.load(f)
+    with open(os.path.join(d, "questions.txt"), encoding="utf-8") as f:
+        questions = f.read().lower()
+    with open(os.path.join(d, "ground_truth.json"), encoding="utf-8") as f:
+        gold = f.read().lower()
+    assert len(examples) == 5
+    for e in examples:
+        assert check_read_only_sql(e["sql"]) is None and "(Evidence: " in e["question"]
+    for entity in ("Hellboy", "Yellow", "George Lucas", "Android", "Combat", "Telepathy", "'Good'", "Alien"):
+        assert any(entity in e["sql"] for e in examples)
+        assert entity.lower() not in questions and entity.lower() not in gold
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from build_bird_superhero import TABLES
+    assert all(any(f"public.{t} " in e["sql"] for e in examples) for t in TABLES)
 
 
 def test_superhero_files():
