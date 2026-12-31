@@ -1,0 +1,56 @@
+{
+  "config": "fixed_examples",
+  "run": 3,
+  "started": "2026-12-31T18:40:35",
+  "mode": "fixed",
+  "similarity": null,
+  "exact_policy": null,
+  "cache_policy": null,
+  "exact_threshold": 0.92,
+  "similar_threshold": 0.6,
+  "thresholds_source": null,
+  "ollama_model": "qwen2.5:latest",
+  "ollama_model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "seed": null,
+  "temperature": 0.0,
+  "num_predict": 1024,
+  "max_agent_steps": 15,
+  "embedding_revision": null,
+  "cache_backend": null,
+  "database": "imdb",
+  "fixed_examples": [
+    {
+      "question": "Who directed the movie Good Will Hunting?",
+      "sql": "SELECT n.primaryname FROM imdb.title_directors d JOIN imdb.name_basics n ON n.nconst = d.nconst WHERE d.tconst = (SELECT b.tconst FROM imdb.title_basics b JOIN imdb.title_ratings r ON r.tconst = b.tconst WHERE b.titletype = 'movie' AND b.primarytitle = 'Good Will Hunting' ORDER BY r.numvotes DESC LIMIT 1)"
+    },
+    {
+      "question": "Which actors starred in the movie The Big Lebowski?",
+      "sql": "SELECT n.primaryname FROM imdb.title_principals p JOIN imdb.name_basics n ON n.nconst = p.nconst WHERE p.tconst = (SELECT b.tconst FROM imdb.title_basics b JOIN imdb.title_ratings r ON r.tconst = b.tconst WHERE b.titletype = 'movie' AND b.primarytitle = 'The Big Lebowski' ORDER BY r.numvotes DESC LIMIT 1) AND p.category IN ('actor', 'actress')"
+    },
+    {
+      "question": "Which movies did Sandra Bullock act in between 1994 and 2000?",
+      "sql": "SELECT DISTINCT b.primarytitle FROM imdb.title_principals p JOIN imdb.title_basics b ON b.tconst = p.tconst WHERE p.nconst = (SELECT nb.nconst FROM imdb.name_basics nb WHERE nb.primaryname = 'Sandra Bullock' ORDER BY (SELECT COALESCE(SUM(r.numvotes), 0) FROM imdb.title_principals p JOIN imdb.title_ratings r ON r.tconst = p.tconst WHERE p.nconst = nb.nconst) DESC LIMIT 1) AND p.category IN ('actor', 'actress') AND b.titletype = 'movie' AND b.startyear BETWEEN 1994 AND 2000"
+    },
+    {
+      "question": "What is the average rating of movies written by Nora Ephron?",
+      "sql": "SELECT AVG(r.averagerating) FROM imdb.title_writers w JOIN imdb.title_basics b ON b.tconst = w.tconst JOIN imdb.title_ratings r ON r.tconst = b.tconst WHERE w.nconst = (SELECT nb.nconst FROM imdb.name_basics nb WHERE nb.primaryname = 'Nora Ephron' ORDER BY (SELECT COALESCE(SUM(r.numvotes), 0) FROM imdb.title_writers w JOIN imdb.title_ratings r ON r.tconst = w.tconst WHERE w.nconst = nb.nconst) DESC LIMIT 1) AND b.titletype = 'movie'"
+    },
+    {
+      "question": "What are the top 5 highest rated Romance movies released in 1987 with at least 10000 votes?",
+      "sql": "SELECT b.primarytitle FROM imdb.title_basics b JOIN imdb.title_genres g ON g.tconst = b.tconst JOIN imdb.title_ratings r ON r.tconst = b.tconst WHERE b.titletype = 'movie' AND g.genre = 'Romance' AND b.startyear = 1987 AND r.numvotes >= 10000 ORDER BY r.averagerating DESC, r.numvotes DESC LIMIT 5"
+    }
+  ],
+  "questions_file": "benchmark_questions.txt",
+  "n_questions": 200,
+  "python": "3.12.7",
+  "packages": {
+    "ollama": "0.4.7",
+    "psycopg2-binary": "2.9.10",
+    "sentence-transformers": "3.4.1",
+    "torch": "2.6.0",
+    "transformers": "4.48.3",
+    "bert-score": "0.3.13"
+  },
+  "finished": "2026-12-31T20:28:34",
+  "wall_time_s": 6479.0
+}
