@@ -7,6 +7,8 @@ tests/fixtures/mini_imdb.sql και δημιουργεί τον ρόλο imdb_re
 """
 import json
 import os
+import shutil
+import subprocess
 
 import pytest
 
@@ -247,14 +249,17 @@ def test_fixed_examples_reach_the_llm_and_nocache_is_unchanged(ev, monkeypatch):
         assert ev.execute_sql(e["sql"], 10)["ok"]
 
 
-def test_bookstore_loads_and_all_ground_truth_answers(ev, monkeypatch):
-    with open(os.path.join(ROOT, "bookstore", "bookstore.sql"), encoding="utf-8") as f:
-        sql = "".join(line for line in f if not line.startswith("\\"))   # χωρίς τις εντολές του psql
+def test_superhero_loads_and_all_ground_truth_runs(ev, monkeypatch):
+    """Χρειάζεται psql, γιατί το αρχείο έχει δεδομένα σε μορφή COPY."""
+    if not shutil.which("psql"):
+        pytest.skip("δεν βρέθηκε το psql")
     with _admin_conn().cursor() as cur:
-        cur.execute(sql.replace("ANALYZE;", ""))
+        cur.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public")
+    subprocess.run(["psql", "-q", "-X", "-U", ADMIN_USER, "-h", os.environ.get("PGHOST", "localhost"), "-d", DB,
+                    "-f", os.path.join(ROOT, "bird_superhero", "superhero.sql")], check=True)
     _use_role(monkeypatch, ev, "imdb_reader", "test")
     assert ev.verify_read_only_role() == []
-    with open(os.path.join(ROOT, "bookstore", "ground_truth.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "bird_superhero", "ground_truth.json"), encoding="utf-8") as f:
         for k, q in json.load(f).items():
             res = ev.execute_sql(q, 1000)
-            assert res["ok"] and res["rows"] and res["rows"] != [(None,)], (k, res)
+            assert res["ok"] and res["rows"], (k, res)

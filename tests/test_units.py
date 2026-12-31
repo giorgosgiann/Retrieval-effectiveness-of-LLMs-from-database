@@ -318,17 +318,30 @@ def test_fixed_examples_are_not_in_the_benchmark():
         assert entity not in questions
 
 
-def test_bookstore_files_match_the_generator():
+def test_superhero_files():
     import sys
     sys.path.insert(0, os.path.join(ROOT, "tools"))
-    import build_bookstore as bb
-    data = bb.generate()
-    assert bb.no_ties(data)
-    qs = bb.questions(data)
-    with open(os.path.join(ROOT, "bookstore", "ground_truth.json"), encoding="utf-8") as f:
-        assert json.load(f) == {str(i): sql for i, (_, _, sql) in enumerate(qs, 1)}
-    with open(os.path.join(ROOT, "bookstore", "questions.txt"), encoding="utf-8") as f:
-        assert [s.strip() for s in f if s.strip() and not s.startswith("#")] == [q for _, q, _ in qs]
+    from build_bird_superhero import TABLES, convert_questions
+    from collections import Counter
+    d = os.path.join(ROOT, "bird_superhero")
+    with open(os.path.join(d, "meta.json"), encoding="utf-8") as f:
+        meta = json.load(f)
+    with open(os.path.join(d, "ground_truth.json"), encoding="utf-8") as f:
+        gold = json.load(f)
+    with open(os.path.join(d, "questions.txt"), encoding="utf-8") as f:
+        assert [s.strip() for s in f if s.strip() and not s.startswith("#")] == \
+            [meta[str(i)]["question"] for i in range(1, 53)]
+    assert set(gold) == set(meta)
+    assert Counter(v["group"] for v in meta.values()) == {"simple": 14, "moderate": 26, "challenging": 12}
+    assert all(check_read_only_sql(sql) is None for sql in gold.values())
+    # Μόνο οι πίνακες της Superhero, κανένας από τις άλλες 10 βάσεις του BIRD
+    with open(os.path.join(d, "superhero.sql"), encoding="utf-8") as f:
+        assert {line.split("public.")[1].split()[0] for line in f if line.startswith("CREATE TABLE")} == TABLES
+    q, g, m = convert_questions([
+        {"db_id": "other", "question": "x", "evidence": "", "SQL": "SELECT 1", "difficulty": "simple", "question_id": 1},
+        {"db_id": "superhero", "question": "Who?", "evidence": "a\nb", "SQL": "SELECT 2", "difficulty": "simple",
+         "question_id": 7}])
+    assert (q, g, m["1"]["bird_question_id"]) == (["Who? (Evidence: a b)"], {"1": "SELECT 2"}, 7)
 
 
 def test_summary_without_cache_configs():

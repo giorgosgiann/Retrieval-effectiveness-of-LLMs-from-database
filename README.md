@@ -80,7 +80,7 @@
 | `run_all.sh` | Όλο το πείραμα: χωρίς cache, cosine, BERTScore (verified), N φορές το καθένα, και σύνοψη. `./run_all.sh unverified`: μόνο unverified· `./run_all.sh all`: και τα τρία |
 | `run_extra.sh` | Τα νέα πειράματα: σταθερά παραδείγματα, Llama, δεύτερη βάση (βλ. [Νέα πειράματα](#νέα-πειράματα)) |
 | `fixed_examples.json` | Τα 5 σταθερά παραδείγματα (ερώτηση + σωστό SQL) του `--mode fixed` |
-| `bookstore/` | Η μικρή δεύτερη βάση, οι 40 ερωτήσεις της και τα σωστά SQL (από το `tools/build_bookstore.py`) |
+| `bird_superhero/` | Η δεύτερη βάση: Superhero από το BIRD Mini-Dev, 52 ερωτήσεις και σωστά SQL (βλ. `bird_superhero/README.md`) |
 | `cache_guard.py` | Ο έλεγχος πριν από την επαναχρησιμοποίηση SQL σε Exact Match |
 | `correctness.py` | Ο έλεγχος ορθότητας ανά γραμμή (strict και lenient) |
 | `sql_utils.py` | Εξαγωγή SQL από την απάντηση του LLM, έλεγχος read-only, εύρεση IDs |
@@ -153,7 +153,7 @@ python summarize.py                                   # πίνακας με μέ
 | Εντολή | Τι τρέχει | Τι ερώτημα απαντά |
 |---|---|---|
 | `./run_extra.sh fixed` | Χωρίς cache, με τα ίδια 5 σωστά παραδείγματα σε κάθε ερώτηση | Βοηθά η cache επειδή βρίσκει *παρόμοια* ερώτηση, ή αρκεί οποιοδήποτε σωστό παράδειγμα; |
-| `./run_extra.sh bookstore` | Χωρίς cache, σε μικρή βάση με 7 πίνακες και 40 ερωτήσεις (→ `results_bookstore/`) | Φταίει το IMDb για το χαμηλό ποσοστό; |
+| `./run_extra.sh superhero` | Χωρίς cache, στη βάση Superhero του BIRD Mini-Dev, 10 πίνακες και 52 ερωτήσεις (→ `results_superhero/`) | Φταίει το IMDb για το χαμηλό ποσοστό; |
 | `./run_extra.sh llama` | Llama 3.1 8B χωρίς cache | Φταίει το μοντέλο; |
 | `./run_extra.sh llama-cache` | Llama 3.1 8B με cosine verified cache | Βοηθά η cache και σε άλλο μοντέλο; |
 
@@ -161,8 +161,8 @@ python summarize.py                                   # πίνακας με μέ
 
 ```bash
 # Μία φορά, ως διαχειριστής της βάσης και όχι ως imdb_reader:
-createdb bookstore
-psql -d bookstore -f bookstore/bookstore.sql
+createdb superhero
+psql -d superhero -f bird_superhero/superhero.sql
 # Μία φορά, ως imdb_reader: και τα 5 παραδείγματα πρέπει να δίνουν αποτέλεσμα
 python tools/check_ground_truth.py --examples fixed_examples.json
 ollama pull llama3.1:8b
@@ -171,7 +171,7 @@ ollama pull llama3.1:8b
 Τι να προσεχθεί στην ερμηνεία:
 
 - Τα παραδείγματα δεν έχουν καμία ερώτηση, ταινία ή πρόσωπο κοινό με το benchmark. Είναι όμως γραμμένα στο ύφος του ground truth (π.χ. επιλογή της ταινίας με τις περισσότερες ψήφους), ενώ τα hints της cache είναι SQL που έγραψε ο ίδιος ο agent. Δύο από τα πέντε έχουν ίδιο τύπο με ερωτήσεις του benchmark («Who directed…», «Which actors starred…»).
-- Η βάση bookstore είναι επινοημένη και σκόπιμα εύκολη (λίγες γραμμές, καθαρά ονόματα, κανένας διπλός τίτλος). Είναι proof of concept: δείχνει αν ο agent τα καταφέρνει σε απλό σχήμα, όχι πόσο γενικεύει σε άλλες πραγματικές βάσεις. Συγκρίνεται με τις ομάδες A και E του IMDb, στη ρύθμιση χωρίς cache.
+- Η Superhero είναι έτοιμη βάση με ερωτήσεις και σωστά SQL γραμμένα από άλλους, και πολύ μικρότερη από το IMDb (750 ήρωες). Οι ερωτήσεις δεν είναι ίδιου τύπου με τις δικές μας και συνοδεύονται από το evidence του BIRD, άρα η σύγκριση με το IMDb είναι ενδεικτική. Αναλυτικά στο `bird_superhero/README.md`.
 - Τα όρια της cache αφορούν μόνο την ομοιότητα των ερωτήσεων, άρα ισχύουν τα ίδια και με άλλο LLM.
 
 ### Βαθμονόμηση των ορίων

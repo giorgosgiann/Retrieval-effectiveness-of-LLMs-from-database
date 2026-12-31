@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Νέα πειράματα, 3 runs το καθένα. Δεν αγγίζουν τα υπάρχοντα αποτελέσματα.
 #   ./run_extra.sh fixed         χωρίς cache, 5 σταθερά σωστά παραδείγματα σε κάθε ερώτηση
-#   ./run_extra.sh bookstore     μικρή δεύτερη βάση (40 ερωτήσεις), χωρίς cache  -> results_bookstore/
+#   ./run_extra.sh superhero     δεύτερη βάση: Superhero του BIRD (52 ερωτήσεις), χωρίς cache -> results_superhero/
 #   ./run_extra.sh llama         Llama χωρίς cache
 #   ./run_extra.sh llama-cache   Llama με cosine verified cache
 #   LIMIT=5 ./run_extra.sh fixed    γρήγορη δοκιμή, 1 run με 5 ερωτήσεις -> results_smoke/
@@ -20,11 +20,11 @@ case "${1:-}" in
   fixed)       CONFIG=fixed_examples;            set -- --mode fixed ;;
   llama)       CONFIG="nocache_$SLUG";           set -- --mode nocache --model "$LLAMA" ;;
   llama-cache) CONFIG="cosine_verified_$SLUG";   set -- --similarity cosine --model "$LLAMA" ;;
-  bookstore)   CONFIG=nocache; DIR=results_bookstore
-               export PGDATABASE=bookstore
-               set -- --mode nocache --db-label bookstore --questions bookstore/questions.txt \
-                      --ground-truth bookstore/ground_truth.json --meta bookstore/meta.json ;;
-  *) echo "Χρήση: ./run_extra.sh fixed|bookstore|llama|llama-cache" >&2; exit 1 ;;
+  superhero)   CONFIG=nocache; DIR=results_superhero
+               export PGDATABASE=superhero
+               set -- --mode nocache --db-label superhero --questions bird_superhero/questions.txt \
+                      --ground-truth bird_superhero/ground_truth.json --meta bird_superhero/meta.json ;;
+  *) echo "Χρήση: ./run_extra.sh fixed|superhero|llama|llama-cache" >&2; exit 1 ;;
 esac
 
 if [ -n "$LIMIT" ]; then
