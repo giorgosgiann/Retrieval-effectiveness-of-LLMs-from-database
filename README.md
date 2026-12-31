@@ -155,6 +155,8 @@ python summarize.py                                   # πίνακας με μέ
 | `./run_extra.sh fixed` | Χωρίς cache, με τα ίδια 5 σωστά παραδείγματα σε κάθε ερώτηση | Βοηθά η cache επειδή βρίσκει *παρόμοια* ερώτηση, ή αρκεί οποιοδήποτε σωστό παράδειγμα; |
 | `./run_extra.sh superhero` | Χωρίς cache, στη βάση Superhero του BIRD Mini-Dev, 10 πίνακες και 52 ερωτήσεις (→ `results_superhero/`) | Φταίει το IMDb για το χαμηλό ποσοστό; |
 | `./run_extra.sh superhero-cache` | Η Superhero με verified cache, πρώτα cosine και μετά BERTScore | Βοηθά η cache και σε άλλη βάση; |
+| `./run_extra.sh superhero-fixed` | Η Superhero χωρίς cache, με 5 δικά της σταθερά παραδείγματα | Ισχύει και εδώ ό,τι έδειξαν τα σταθερά παραδείγματα στο IMDb; |
+| `./run_extra.sh superhero-unverified` | Η Superhero με unverified cache, πρώτα cosine και μετά BERTScore | Τι γίνεται αν στη cache μπαίνουν και λάθος SQL; |
 | `./run_extra.sh llama` | Llama 3.1 8B χωρίς cache | Φταίει το μοντέλο; |
 | `./run_extra.sh llama-cache` | Llama 3.1 8B με cosine verified cache | Βοηθά η cache και σε άλλο μοντέλο; |
 
