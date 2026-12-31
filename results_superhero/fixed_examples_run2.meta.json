@@ -1,0 +1,56 @@
+{
+  "config": "fixed_examples",
+  "run": 2,
+  "started": "2027-01-01T00:20:51",
+  "mode": "fixed",
+  "similarity": null,
+  "exact_policy": null,
+  "cache_policy": null,
+  "exact_threshold": 0.92,
+  "similar_threshold": 0.6,
+  "thresholds_source": null,
+  "ollama_model": "qwen2.5:latest",
+  "ollama_model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "seed": null,
+  "temperature": 0.0,
+  "num_predict": 1024,
+  "max_agent_steps": 15,
+  "embedding_revision": null,
+  "cache_backend": null,
+  "database": "superhero",
+  "fixed_examples": [
+    {
+      "question": "List the superpowers of Hellboy. (Evidence: Hellboy refers to superhero_name = 'Hellboy'; superpowers refers to power_name)",
+      "sql": "SELECT sp.power_name FROM public.superhero s JOIN public.hero_power hp ON hp.hero_id = s.id JOIN public.superpower sp ON sp.id = hp.power_id WHERE s.superhero_name = 'Hellboy'"
+    },
+    {
+      "question": "How many superheroes with yellow eyes were published by George Lucas? (Evidence: yellow eyes refers to colour = 'Yellow' and eye_colour_id = colour.id; published by George Lucas refers to publisher_name = 'George Lucas')",
+      "sql": "SELECT COUNT(*) FROM public.superhero s JOIN public.colour c ON c.id = s.eye_colour_id JOIN public.publisher p ON p.id = s.publisher_id WHERE c.colour = 'Yellow' AND p.publisher_name = 'George Lucas'"
+    },
+    {
+      "question": "Which Android superheroes have a combat attribute value above 60? (Evidence: Android superheroes refers to race = 'Android'; combat attribute value above 60 refers to attribute_name = 'Combat' AND attribute_value > 60)",
+      "sql": "SELECT s.superhero_name FROM public.superhero s JOIN public.race r ON r.id = s.race_id JOIN public.hero_attribute ha ON ha.hero_id = s.id JOIN public.attribute a ON a.id = ha.attribute_id WHERE r.race = 'Android' AND a.attribute_name = 'Combat' AND ha.attribute_value > 60"
+    },
+    {
+      "question": "What percentage of the superheroes who have the Telepathy power are good? (Evidence: have the Telepathy power refers to power_name = 'Telepathy'; good refers to alignment = 'Good'; percentage = good superheroes with the power * 100 / all superheroes with the power)",
+      "sql": "SELECT COUNT(CASE WHEN al.alignment = 'Good' THEN 1 END) * 100.0 / COUNT(*) FROM public.superhero s JOIN public.hero_power hp ON hp.hero_id = s.id JOIN public.superpower sp ON sp.id = hp.power_id LEFT JOIN public.alignment al ON al.id = s.alignment_id WHERE sp.power_name = 'Telepathy'"
+    },
+    {
+      "question": "For each gender, how many superheroes belong to the Alien race? (Evidence: Alien race refers to race = 'Alien')",
+      "sql": "SELECT g.gender, COUNT(*) FROM public.superhero s JOIN public.gender g ON g.id = s.gender_id JOIN public.race r ON r.id = s.race_id WHERE r.race = 'Alien' GROUP BY g.gender"
+    }
+  ],
+  "questions_file": "bird_superhero/questions.txt",
+  "n_questions": 52,
+  "python": "3.12.7",
+  "packages": {
+    "ollama": "0.4.7",
+    "psycopg2-binary": "2.9.10",
+    "sentence-transformers": "3.4.1",
+    "torch": "2.6.0",
+    "transformers": "4.48.3",
+    "bert-score": "0.3.13"
+  },
+  "finished": "2027-01-01T00:31:25",
+  "wall_time_s": 634.0
+}
