@@ -338,6 +338,26 @@ def test_fixed_examples_are_not_in_the_benchmark():
         assert entity not in questions
 
 
+def test_superhero_fixed_examples_are_not_in_the_questions():
+    d = os.path.join(ROOT, "bird_superhero")
+    with open(os.path.join(d, "fixed_examples.json"), encoding="utf-8") as f:
+        examples = json.load(f)
+    with open(os.path.join(d, "questions.txt"), encoding="utf-8") as f:
+        questions = f.read().lower()
+    with open(os.path.join(d, "ground_truth.json"), encoding="utf-8") as f:
+        gold = f.read().lower()
+    assert len(examples) == 5
+    for e in examples:
+        assert check_read_only_sql(e["sql"]) is None and "(Evidence: " in e["question"]
+    for entity in ("Hellboy", "Yellow", "George Lucas", "Android", "Combat", "Telepathy", "'Good'", "Alien"):
+        assert any(entity in e["sql"] for e in examples)
+        assert entity.lower() not in questions and entity.lower() not in gold
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from build_bird_superhero import TABLES
+    assert all(any(f"public.{t} " in e["sql"] for e in examples) for t in TABLES)
+
+
 def test_superhero_files():
     import sys
     sys.path.insert(0, os.path.join(ROOT, "tools"))
