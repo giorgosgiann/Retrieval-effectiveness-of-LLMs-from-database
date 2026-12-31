@@ -20,6 +20,8 @@ import statistics
 from collections import Counter, defaultdict
 
 _RUN_RE = re.compile(r"^(?P<config>.+)_run(?P<run>\d+)\.csv$")
+# <similarity>[_<exact policy>]_<cache policy>[_<μοντέλο>][_<tag>], όπως το φτιάχνει το evaluate.py
+_CACHE_CONFIG_RE = re.compile(r"^.+?_(?:un)?verified(?P<suffix>_.+)?$")
 _IMDB_ID_RE = re.compile(r"\b(?:tt|nm)\d{7,9}\b")   # ίδιο με sql_utils.imdb_ids
 
 
@@ -75,7 +77,8 @@ def run_stats(rows: list[dict]) -> dict:
     exact = [r for r in rows if r["Match Type"] == "Exact Match"]
     s["exact_correct_strict"] = sum(r["Correct (strict)"] == "Yes" for r in exact)
 
-    # Διάδοση λαθών: λάθος SQL που μπήκε στη cache και μετά δόθηκε σε άλλη ερώτηση (reuse ή hint).
+    # Λάθος SQL που μπήκε στη cache και μετά δόθηκε σε άλλη ερώτηση (reuse ή hint). Το wrong_after_wrong
+    # μετρά και ερωτήσεις που ο agent θα έχανε ούτως ή άλλως· για την επίδραση της cache βλ. cache_harm().
     added = [r for r in rows if r["Added To Cache"] == "Yes"]
     s["cache_added"] = len(added)
     s["cache_added_wrong"] = sum(r["Correct (strict)"] != "Yes" for r in added)
@@ -84,10 +87,32 @@ def run_stats(rows: list[dict]) -> dict:
     s["served"] = len(served)
     s["served_wrong"] = len(from_wrong)
     s["served_wrong_reused"] = sum(r["Match Type"] == "Exact Match" for r in from_wrong)
-    s["propagated"] = sum(r["Correct (strict)"] != "Yes" for r in from_wrong)
+    s["wrong_after_wrong"] = sum(r["Correct (strict)"] != "Yes" for r in from_wrong)
     s["served_right_but_wrong"] = sum(r["Cached Entry Correct"] == "Yes" and r["Correct (strict)"] != "Yes"
                                       for r in served)
     return s
+
+
+def baseline_config(config: str) -> str | None:
+    """Η ρύθμιση χωρίς cache με το ίδιο μοντέλο/tag, π.χ. cosine_verified_llama3.1-8b → nocache_llama3.1-8b."""
+    m = _CACHE_CONFIG_RE.match(config)
+    return "nocache" + (m.group("suffix") or "") if m else None
+
+
+def cache_harm(rows: list[dict], nocache_rows: list[dict] | None) -> dict:
+    """Ερωτήσεις σωστές (strict) χωρίς cache, αλλά λάθος εδώ αφού δόθηκε λάθος SQL από τη cache.
+
+    Exact: το λάθος SQL επαναχρησιμοποιήθηκε αυτούσιο, άρα το λάθος ήρθε από τη cache.
+    Hint: το LLM έγραψε δικό του SQL, άρα είναι πιθανή επίδραση και όχι βέβαιη αιτία.
+    Κενό dict αν το nocache run λείπει ή δεν έχει όλες τις ερωτήσεις.
+    """
+    base = {r["Question ID"]: r["Correct (strict)"] for r in nocache_rows or []}
+    if any(r["Question ID"] not in base for r in rows):
+        return {}
+    lost = [r for r in rows if r.get("Cached Entry Correct", "") in ("No", "NA")
+            and r["Correct (strict)"] != "Yes" and base[r["Question ID"]] == "Yes"]
+    exact = sum(r["Match Type"] == "Exact Match" for r in lost)
+    return {"harm": len(lost), "harm_exact": exact, "harm_hint": len(lost) - exact}
 
 
 def mean_sd(values: list[float], fmt: str = "{:.1f}") -> str:
@@ -102,6 +127,14 @@ def mean_sd(values: list[float], fmt: str = "{:.1f}") -> str:
 def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
     configs = sorted(runs, key=lambda c: (c != "nocache", c != "fixed_examples", "unverified" in c, c))
     per = {c: [run_stats(rows) for _, rows in sorted(runs[c].items())] for c in configs}
+    for c in configs:
+        base = baseline_config(c)
+        if base is None:
+            continue
+        harms = [cache_harm(rows, runs.get(base, {}).get(k)) for k, rows in sorted(runs[c].items())]
+        for s, h in zip(per[c], harms):
+            # Αν λείπει το nocache έστω για ένα run, η γραμμή μένει «–» αντί για μέσο όρο σε λιγότερα runs.
+            s.update(h if all(harms) else dict.fromkeys(("harm", "harm_exact", "harm_hint")))
     out = ["# Σύνοψη αποτελεσμάτων", "",
            "Τιμές: μέσος όρος ± τυπική απόκλιση (δείγματος) ανάμεσα στα runs κάθε ρύθμισης.", ""]
 
@@ -113,7 +146,7 @@ def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
                    ["| | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)])
         out.append("| Runs | " + " | ".join(str(len(per[c])) for c in cols) + " |")
         for label, key, fmt in metrics:
-            cells = [mean_sd([s.get(key, 0) for s in per[c]], fmt) for c in cols]
+            cells = [mean_sd([v for s in per[c] if (v := s.get(key, 0)) is not None], fmt) for c in cols]
             out.append(f"| {label} | " + " | ".join(cells) + " |")
         out.append("")
 
@@ -143,16 +176,22 @@ def summarize(runs: dict[str, dict[int, list[dict]]]) -> str:
     table("Τύπος απόφασης της cache (πλήθος ερωτήσεων)",
           [(k.removeprefix("match:"), k, "{:.1f}") for k in match_types] +
           [("Exact Match που ήταν σωστά (strict)", "exact_correct_strict", "{:.1f}")])
-    table("Διάδοση λαθών από την cache", [
+    table("Λάθος SQL στη cache και επίδραση στις απαντήσεις", [
         ("SQL που μπήκαν στη cache", "cache_added", "{:.1f}"),
         ("…από αυτά με λάθος αποτέλεσμα", "cache_added_wrong", "{:.1f}"),
         ("Ερωτήσεις που πήραν SQL από τη cache (reuse ή hint)", "served", "{:.1f}"),
         ("…από λάθος καταχώριση της cache", "served_wrong", "{:.1f}"),
         ("…από λάθος καταχώριση, ως Exact reuse (χωρίς LLM)", "served_wrong_reused", "{:.1f}"),
-        ("Λάθη που διαδόθηκαν (λάθος καταχώριση → λάθος απάντηση)", "propagated", "{:.1f}"),
+        ("Λάθος απάντηση μετά από λάθος καταχώριση (και όσες ήταν λάθος και χωρίς cache)", "wrong_after_wrong", "{:.1f}"),
+        ("Σωστές χωρίς cache, λάθος μετά από λάθος καταχώριση", "harm", "{:.1f}"),
+        ("…από Exact reuse (το λάθος διαδόθηκε)", "harm_exact", "{:.1f}"),
+        ("…από hint (πιθανή επίδραση)", "harm_hint", "{:.1f}"),
         ("Σωστή καταχώριση αλλά λάθος απάντηση", "served_right_but_wrong", "{:.1f}"),
     ], cols=[c for c in configs if not c.startswith(("nocache", "fixed_examples"))],
-        note="Με verified cache οι λάθος καταχωρίσεις πρέπει να είναι 0· η unverified δείχνει τι θα γινόταν χωρίς τον έλεγχο.")
+        note="Με verified cache οι λάθος καταχωρίσεις πρέπει να είναι 0· η unverified δείχνει τι θα γινόταν χωρίς τον έλεγχο. "
+             "Οι τρεις γραμμές «Σωστές χωρίς cache…» συγκρίνουν κάθε ερώτηση (strict) με το nocache run που έχει τον ίδιο "
+             "αριθμό. Σε Exact reuse το λάθος SQL δόθηκε αυτούσιο. Σε hint το LLM έγραψε δικό του SQL, οπότε μέρος της "
+             "διαφοράς μπορεί να είναι διακύμανση ανάμεσα στα runs.")
     groups = sorted({k.split(":")[1] for c in configs for s in per[c] for k in s if k.startswith("group:")})
     if groups:
         rows = []
