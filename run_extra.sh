@@ -2,6 +2,8 @@
 # Νέα πειράματα, 3 runs το καθένα. Δεν αγγίζουν τα υπάρχοντα αποτελέσματα.
 #   ./run_extra.sh fixed         χωρίς cache, 5 σταθερά σωστά παραδείγματα σε κάθε ερώτηση
 #   ./run_extra.sh superhero     δεύτερη βάση: Superhero του BIRD (52 ερωτήσεις), χωρίς cache -> results_superhero/
+#   ./run_extra.sh superhero-cache   Superhero με verified cache: πρώτα cosine, μετά BERTScore
+#                                (ή ένα από τα δύο: superhero-cosine, superhero-bertscore)
 #   ./run_extra.sh llama         Llama χωρίς cache
 #   ./run_extra.sh llama-cache   Llama με cosine verified cache
 #   LIMIT=5 ./run_extra.sh fixed    γρήγορη δοκιμή, 1 run με 5 ερωτήσεις -> results_smoke/
@@ -16,15 +18,27 @@ LLAMA="${LLAMA:-llama3.1:8b}"
 SLUG="$(printf '%s' "${LLAMA%:latest}" | tr -cs 'A-Za-z0-9_.' '-')"
 DIR=results
 
+if [ "${1:-}" = superhero-cache ]; then
+  ./run_extra.sh superhero-cosine
+  exec ./run_extra.sh superhero-bertscore
+fi
+
 case "${1:-}" in
   fixed)       CONFIG=fixed_examples;            set -- --mode fixed ;;
   llama)       CONFIG="nocache_$SLUG";           set -- --mode nocache --model "$LLAMA" ;;
   llama-cache) CONFIG="cosine_verified_$SLUG";   set -- --similarity cosine --model "$LLAMA" ;;
-  superhero)   CONFIG=nocache; DIR=results_superhero
+  superhero|superhero-cosine|superhero-bertscore)
+               # Η cache κάθε run είναι δικό της αρχείο στο results_superhero/cache/ και ξεκινά άδεια:
+               # δεν ανακατεύεται με την cache του IMDb. Όρια και guard είναι ίδια με του IMDb.
+               DIR=results_superhero
                export PGDATABASE=superhero
-               set -- --mode nocache --db-label superhero --questions bird_superhero/questions.txt \
+               case "$1" in
+                 superhero) CONFIG=nocache; set -- --mode nocache ;;
+                 *) SIM="${1#superhero-}"; CONFIG="${SIM}_verified"; set -- --similarity "$SIM" --cache-policy verified ;;
+               esac
+               set -- "$@" --db-label superhero --questions bird_superhero/questions.txt \
                       --ground-truth bird_superhero/ground_truth.json --meta bird_superhero/meta.json ;;
-  *) echo "Χρήση: ./run_extra.sh fixed|superhero|llama|llama-cache" >&2; exit 1 ;;
+  *) echo "Χρήση: ./run_extra.sh fixed|superhero|superhero-cache|llama|llama-cache" >&2; exit 1 ;;
 esac
 
 if [ -n "$LIMIT" ]; then

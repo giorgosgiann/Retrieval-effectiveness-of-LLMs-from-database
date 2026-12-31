@@ -344,6 +344,13 @@ def test_superhero_files():
     assert (q, g, m["1"]["bird_question_id"]) == (["Who? (Evidence: a b)"], {"1": "SELECT 2"}, 7)
 
 
+def test_guard_allows_no_reuse_between_superhero_questions():
+    """Οι 52 ερωτήσεις είναι όλες διαφορετικές: ο έλεγχος δεν πρέπει να επιτρέψει κανένα Exact."""
+    with open(os.path.join(ROOT, "bird_superhero", "meta.json"), encoding="utf-8") as f:
+        qs = [v["question"] for v in json.load(f).values()]
+    assert [(a, b) for a in qs for b in qs if a != b and not cache_guard.compare(a, b)] == []
+
+
 def test_summary_without_cache_configs():
     """Η ρύθμιση με σταθερά παραδείγματα μπαίνει δίπλα στο nocache και όχι στον πίνακα διάδοσης λαθών."""
     import summarize
