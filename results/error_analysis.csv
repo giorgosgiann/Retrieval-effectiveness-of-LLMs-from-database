@@ -2399,3 +2399,603 @@ bertscore_verified,3,197,E,How many movies directed by Martin Scorsese feature R
 bertscore_verified,3,198,E,How many movies directed by Tim Burton feature Johnny Depp?,ok,Όνομα σε στήλη που έχει κωδικούς,,No,
 bertscore_verified,3,199,E,What is the highest rated movie starring Denzel Washington with at least 100000 votes?,ok,Λάθος ρόλος συντελεστή,,No,
 bertscore_verified,3,200,E,What is the highest rated movie starring Meryl Streep with at least 100000 votes?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,1,1,A,Who directed the movie Pulp Fiction?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,1,2,A,Which actors starred in the movie The Matrix (1999)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tp.person_id does not exist
+nocache_llama3.1-8b,1,3,A,How many movies did Steven Spielberg direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""director_name"" does not exist"
+nocache_llama3.1-8b,1,4,A,What year was the movie Inception released?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,5,A,What is the IMDb rating of the movie The Dark Knight?,ok,Άλλο,,No,
+nocache_llama3.1-8b,1,6,A,List the movies Leonardo DiCaprio acted in between 2010 and 2015.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,7,A,What are the genres of the movie Interstellar?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,1,8,A,How many votes does the movie Fight Club have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.ratings does not exist
+nocache_llama3.1-8b,1,9,A,Who wrote the movie The Godfather?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,1,10,A,What is the runtime of the movie Titanic (1997)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column ta.tconst does not exist
+nocache_llama3.1-8b,1,11,A,Who composed the music for the movie The Lion King (1994)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,1,12,A,In what year did Alfred Hitchcock die?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,1,13,A,Who was the cinematographer of the movie Blade Runner (1982)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.tconst does not exist
+nocache_llama3.1-8b,1,14,A,Which movies did Denis Villeneuve direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,1,15,A,Who produced the movie The Social Network?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t4.title does not exist
+nocache_llama3.1-8b,1,16,A,Which movies did Aaron Sorkin write?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tw.name_id does not exist
+nocache_llama3.1-8b,1,17,A,How many movies did Martin Scorsese direct between 1990 and 1999?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,1,18,A,Which actresses appeared in the movie La La Land?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,19,A,Which movies released in 2008 have more than 1000000 votes?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,1,20,A,What is the IMDb rating of the TV series Breaking Bad?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.title_id does not exist
+nocache_llama3.1-8b,1,21,A,How many movies did Stephen King write?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,22,A,What are the primary professions of Clint Eastwood?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""professions"" does not exist"
+nocache_llama3.1-8b,1,23,A,What is the original title of the movie Spirited Away?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,24,A,What is the most voted movie Keanu Reeves acted in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,1,25,A,How many movies were released in 1994?,ok,Άλλο,,No,
+nocache_llama3.1-8b,1,26,A,How many Horror movies were released in 2018?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,27,A,Which movie directed by Tim Burton has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.id does not exist
+nocache_llama3.1-8b,1,28,A,How many writers does the movie Casablanca have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,1,29,A,Which movies did Harrison Ford act in during 1982?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,30,A,How many actors and actresses are credited in the movie Heat (1995)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.person_id does not exist
+nocache_llama3.1-8b,1,31,B,Can you tell me the name of the director of Pulp Fiction?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,1,32,B,Who played in The Matrix (1999)?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,33,B,What is the total number of films directed by Steven Spielberg?,ok,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,1,34,B,When did the film Inception come out?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""title"" does not exist"
+nocache_llama3.1-8b,1,35,B,Tell me the IMDb rating for The Dark Knight.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.average_rating does not exist
+nocache_llama3.1-8b,1,36,B,Which films feature Leonardo DiCaprio released from 2010 to 2015?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,37,B,What genres does Interstellar belong to?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.genres does not exist
+nocache_llama3.1-8b,1,38,B,What is the number of votes for Fight Club?,ok,Άλλο,,No,
+nocache_llama3.1-8b,1,39,B,Who is the screenwriter of The Godfather?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,1,40,B,How long is the movie Titanic (1997)?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,41,B,Who is the composer of the film score of The Lion King (1994)?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column t1.name does not exist
+nocache_llama3.1-8b,1,42,B,When did Alfred Hitchcock pass away?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.nconst does not exist
+nocache_llama3.1-8b,1,43,B,Who did the cinematography for Blade Runner (1982)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column mc.name_id does not exist
+nocache_llama3.1-8b,1,44,B,List all the films directed by Denis Villeneuve.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.title does not exist
+nocache_llama3.1-8b,1,45,B,Who were the producers of The Social Network?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column pr.name does not exist
+nocache_llama3.1-8b,1,46,B,List the films written by Aaron Sorkin.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,1,47,B,What is the number of films Martin Scorsese directed from 1990 to 1999?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.start_year does not exist
+nocache_llama3.1-8b,1,48,B,Name the actresses in the cast of La La Land.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""AS"""
+nocache_llama3.1-8b,1,49,B,List the 2008 films with over 1000000 votes.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tg.genres does not exist
+nocache_llama3.1-8b,1,50,B,How is the TV show Breaking Bad rated on IMDb?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.averagerating does not exist
+nocache_llama3.1-8b,1,51,B,What is the number of films written by Stephen King?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""name"" does not exist"
+nocache_llama3.1-8b,1,52,B,What does Clint Eastwood do professionally according to IMDb?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.job does not exist
+nocache_llama3.1-8b,1,53,B,Under what original title was Spirited Away released?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,54,B,Which film starring Keanu Reeves has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.id does not exist
+nocache_llama3.1-8b,1,55,B,What is the number of films that came out in 1994?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,56,B,What is the number of Horror films from 2018?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,57,B,What is the most voted film by director Tim Burton?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.ratings does not exist
+nocache_llama3.1-8b,1,58,B,What is the number of credited writers of Casablanca?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.writer_id does not exist
+nocache_llama3.1-8b,1,59,B,List the films Harrison Ford appeared in that were released in 1982.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""ON"""
+nocache_llama3.1-8b,1,60,B,What is the number of cast members listed for Heat (1995)?,ok,Λάθος ρόλος συντελεστή,,Yes,
+nocache_llama3.1-8b,1,61,C,Who directed the movie The Dark Knight?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,1,62,C,Which actors starred in the movie Forrest Gump?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,1,63,C,How many movies did Quentin Tarantino direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""primary_title"" does not exist"
+nocache_llama3.1-8b,1,64,C,What year was the movie The Shawshank Redemption released?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,1,65,C,What is the IMDb rating of the movie Gladiator (2000)?,empty,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,66,C,List the movies Tom Hanks acted in between 2000 and 2005.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,67,C,What are the genres of the movie The Silence of the Lambs?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,1,68,C,How many votes does the movie Inception have?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,69,C,Who wrote the movie Pulp Fiction?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,1,70,C,What is the runtime of the movie The Godfather?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,1,71,C,Who composed the music for the movie Jurassic Park?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,72,C,In what year did Stanley Kubrick die?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,1,73,C,Who was the cinematographer of the movie The Revenant?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,1,74,C,Which movies did Wes Anderson direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,1,75,C,Who produced the movie Whiplash (2014)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,1,76,C,Which movies did Charlie Kaufman write?,ok,Άλλο,,No,
+nocache_llama3.1-8b,1,77,C,How many movies did Ridley Scott direct between 2000 and 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column title_basics.start_year does not exist
+nocache_llama3.1-8b,1,78,C,Which actresses appeared in the movie Black Swan?,empty,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,1,79,C,Which movies released in 2014 have more than 1000000 votes?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,1,80,C,What is the IMDb rating of the TV series Game of Thrones?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.episodecount does not exist
+nocache_llama3.1-8b,1,81,C,How many movies did Woody Allen write?,ok,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,1,82,C,What are the primary professions of Quentin Tarantino?,ok,Άλλο,,No,
+nocache_llama3.1-8b,1,83,C,What is the original title of the movie Life Is Beautiful?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,84,C,What is the most voted movie Christian Bale acted in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,1,85,C,How many movies were released in 2005?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,1,86,C,How many Western movies were released in 1965?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,1,87,C,Which movie directed by Francis Ford Coppola has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,1,88,C,How many writers does the movie Toy Story have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tw.name_id does not exist
+nocache_llama3.1-8b,1,89,C,Which movies did Natalie Portman act in during 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,1,90,C,How many actors and actresses are credited in the movie The Usual Suspects?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.title_name does not exist
+nocache_llama3.1-8b,1,91,C,Who directed the movie Goodfellas?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,1,92,C,Which actors starred in the movie Saving Private Ryan?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,1,93,C,How many movies did Stanley Kubrick direct?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,94,C,What year was the movie The Green Mile released?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,95,C,What is the IMDb rating of the movie Schindler's List?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""s"""
+nocache_llama3.1-8b,1,96,C,List the movies Brad Pitt acted in between 1995 and 2000.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,97,C,What are the genres of the movie Back to the Future?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,1,98,C,How many votes does the movie The Prestige have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.num_votes does not exist
+nocache_llama3.1-8b,1,99,C,Who wrote the movie Memento?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column nb.name does not exist
+nocache_llama3.1-8b,1,100,C,What is the runtime of the movie Braveheart?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,1,101,C,"Who composed the music for the movie The Good, the Bad and the Ugly?",error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.name_id does not exist
+nocache_llama3.1-8b,1,102,C,In what year did Heath Ledger die?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.birthdate does not exist
+nocache_llama3.1-8b,1,103,C,Who was the cinematographer of the movie Skyfall?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,1,104,C,Which movies did Sofia Coppola direct?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,syntax error at end of input
+nocache_llama3.1-8b,1,105,C,Who produced the movie Parasite (2019)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,1,106,C,Which movies did Jonathan Nolan write?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,1,107,C,How many movies did Clint Eastwood direct between 2000 and 2009?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""title_id"" does not exist"
+nocache_llama3.1-8b,1,108,C,Which actresses appeared in the movie Pretty Woman?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column n1.title_id does not exist
+nocache_llama3.1-8b,1,109,C,Which movies released in 1999 have more than 1000000 votes?,empty,Άλλο,,No,
+nocache_llama3.1-8b,1,110,C,What is the IMDb rating of the TV series The Wire?,ok,Άλλο,,No,
+nocache_llama3.1-8b,1,111,D,How many movies did Christopher Nolan direct after 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""id"" does not exist"
+nocache_llama3.1-8b,1,112,D,How many movies did Christopher Nolan direct before 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.job does not exist
+nocache_llama3.1-8b,1,113,D,Which movies directed by Steven Spielberg have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,1,114,D,Which movies directed by Steven Spielberg have a rating below 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,1,115,D,What is the highest rated movie directed by Quentin Tarantino?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,1,116,D,What is the lowest rated movie directed by Quentin Tarantino?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column tr.rating does not exist
+nocache_llama3.1-8b,1,117,D,How many movies did Martin Scorsese direct after 2000?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.job does not exist
+nocache_llama3.1-8b,1,118,D,How many movies did Martin Scorsese direct before 2000?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.job does not exist
+nocache_llama3.1-8b,1,119,D,Which movies directed by Clint Eastwood have a rating above 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,1,120,D,Which movies directed by Clint Eastwood have a rating below 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""primarytitle"" does not exist"
+nocache_llama3.1-8b,1,121,D,Which movies directed by Ridley Scott have a rating above 7?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,syntax error at end of input
+nocache_llama3.1-8b,1,122,D,Which movies directed by Ridley Scott have a rating below 7?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,syntax error at end of input
+nocache_llama3.1-8b,1,123,D,What is the highest rated movie directed by Stanley Kubrick?,empty,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,124,D,What is the lowest rated movie directed by Stanley Kubrick?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,125,D,What is the highest rated movie directed by David Fincher?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,1,126,D,What is the lowest rated movie directed by David Fincher?,empty,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,127,D,What is the longest movie directed by James Cameron?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,1,128,D,What is the shortest movie directed by James Cameron?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""director"" does not exist"
+nocache_llama3.1-8b,1,129,D,What is the longest movie directed by Alfred Hitchcock?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,130,D,What is the shortest movie directed by Alfred Hitchcock?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,131,D,What was the first movie directed by Sergio Leone?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,1,132,D,What was the last movie directed by Sergio Leone?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,
+nocache_llama3.1-8b,1,133,D,What was the first movie directed by Akira Kurosawa?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,
+nocache_llama3.1-8b,1,134,D,What was the last movie directed by Akira Kurosawa?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,135,D,Who wrote the movie Alien?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column nb.name does not exist
+nocache_llama3.1-8b,1,136,D,Who directed the movie Alien?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,1,137,D,Who wrote the movie Jaws?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,1,138,D,Who directed the movie Jaws?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.id does not exist
+nocache_llama3.1-8b,1,139,D,Which movies directed by David Lynch have more than 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,1,140,D,Which movies directed by David Lynch have fewer than 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,1,141,E,Which actors appeared in both Pulp Fiction and Django Unchained?,empty,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,1,142,E,What are the top 5 highest rated movies directed by Martin Scorsese with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,1,143,E,What is the average rating of movies directed by Christopher Nolan?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,1,144,E,Which movies did Brad Pitt and George Clooney both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,145,E,How many movies were released in 1994 with a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,1,146,E,Which actor has appeared in the most movies directed by Martin Scorsese?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,1,147,E,What is the longest movie directed by Peter Jackson?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,148,E,How many movies has Tom Hanks acted in?,ok,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,1,149,E,Which movies starring Brad Pitt have a rating above 8?,empty,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,150,E,What is the birth year of Christopher Nolan?,ok,Άλλο,,No,
+nocache_llama3.1-8b,1,151,E,Which movies did Quentin Tarantino both write and direct?,empty,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,1,152,E,What is the average runtime of movies directed by Steven Spielberg?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.director does not exist
+nocache_llama3.1-8b,1,153,E,Which movie released in 2010 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,1,154,E,What are the three highest rated movies of 1999 with at least 50000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.rating does not exist
+nocache_llama3.1-8b,1,155,E,Which actors appeared in both The Godfather and The Godfather Part II?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c1"""
+nocache_llama3.1-8b,1,156,E,Which actors appeared in both Ocean's Eleven (2001) and Ocean's Twelve?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""s"""
+nocache_llama3.1-8b,1,157,E,Which actors appeared in both The Lord of the Rings: The Fellowship of the Ring and The Lord of the Rings: The Two Towers?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,1,158,E,Which actors appeared in both Batman Begins and The Dark Knight Rises?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,1,159,E,What are the top 3 highest rated movies directed by Steven Spielberg with at least 200000 votes?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,160,E,What are the top 3 highest rated movies directed by Christopher Nolan with at least 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.director does not exist
+nocache_llama3.1-8b,1,161,E,What are the top 5 highest rated movies directed by Stanley Kubrick with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,1,162,E,Which movies did Robert De Niro and Al Pacino both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,163,E,Which movies did Tom Hanks and Meg Ryan both appear in?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,1,164,E,Which movies did Ben Affleck and Matt Damon both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,165,E,Which movies did Leonardo DiCaprio and Kate Winslet both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,1,166,E,How many movies were released in 2000 with a rating above 8?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,167,E,How many movies were released in 2015 with a rating above 7.5?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,168,E,How many movies were released in 1980 with a rating above 8?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,1,169,E,Which actor has appeared in the most movies directed by Quentin Tarantino?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,1,170,E,Which actor has appeared in the most movies directed by Steven Spielberg?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,171,E,Which actor has appeared in the most movies directed by Christopher Nolan?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,172,E,Which movies starring Leonardo DiCaprio have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""people"" does not exist"
+nocache_llama3.1-8b,1,173,E,Which movies starring Tom Hanks have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.primaryname does not exist
+nocache_llama3.1-8b,1,174,E,Which movies starring Morgan Freeman have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column nb.nameid does not exist
+nocache_llama3.1-8b,1,175,E,Which movies did Christopher Nolan both write and direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,1,176,E,Which movies did Woody Allen both write and direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,1,177,E,Which movies did James Cameron both write and direct?,empty,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,1,178,E,What is the average runtime of movies directed by Stanley Kubrick?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,1,179,E,What is the average runtime of movies directed by Christopher Nolan?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,1,180,E,Which movie released in 1994 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,1,181,E,Which movie released in 2008 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,1,182,E,What are the three highest rated movies of 1994 with at least 50000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.vote_count does not exist
+nocache_llama3.1-8b,1,183,E,What are the three highest rated movies of 2019 with at least 50000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.rating does not exist
+nocache_llama3.1-8b,1,184,E,Which movies directed by Martin Scorsese did Leonardo DiCaprio act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column pd.name does not exist
+nocache_llama3.1-8b,1,185,E,Which movies directed by David Fincher did Brad Pitt act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column t.title does not exist
+nocache_llama3.1-8b,1,186,E,Which movies directed by Quentin Tarantino did Samuel L. Jackson act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,1,187,E,Which movies directed by Steven Spielberg did Tom Hanks act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""imdb.title"" does not exist"
+nocache_llama3.1-8b,1,188,E,With how many different directors has Tom Hanks worked on movies as an actor?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""WHERE"""
+nocache_llama3.1-8b,1,189,E,With how many different directors has Leonardo DiCaprio worked on movies as an actor?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""WHERE"""
+nocache_llama3.1-8b,1,190,E,Which genre appears most often among the movies directed by Alfred Hitchcock?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column m.director does not exist
+nocache_llama3.1-8b,1,191,E,Which genre appears most often among the movies directed by Steven Spielberg?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""imdb.genres"" does not exist"
+nocache_llama3.1-8b,1,192,E,What is the average rating of Horror movies released in 2018 with at least 10000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,1,193,E,What is the average rating of Comedy movies released in 2000 with at least 10000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,1,194,E,Which directors have directed at least 5 movies rated above 8 with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t3.primary_name does not exist
+nocache_llama3.1-8b,1,195,E,Which people both wrote and directed the movie Inception?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,1,196,E,Which people both wrote and directed the movie The Matrix (1999)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,1,197,E,How many movies directed by Martin Scorsese feature Robert De Niro?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""AS"""
+nocache_llama3.1-8b,1,198,E,How many movies directed by Tim Burton feature Johnny Depp?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,1,199,E,What is the highest rated movie starring Denzel Washington with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.persons does not exist
+nocache_llama3.1-8b,1,200,E,What is the highest rated movie starring Meryl Streep with at least 100000 votes?,empty,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,1,A,Who directed the movie Pulp Fiction?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,2,2,A,Which actors starred in the movie The Matrix (1999)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tp.person_id does not exist
+nocache_llama3.1-8b,2,3,A,How many movies did Steven Spielberg direct?,ok,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,2,4,A,What year was the movie Inception released?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,2,5,A,What is the IMDb rating of the movie The Dark Knight?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,6,A,List the movies Leonardo DiCaprio acted in between 2010 and 2015.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,7,A,What are the genres of the movie Interstellar?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,2,8,A,How many votes does the movie Fight Club have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.ratings does not exist
+nocache_llama3.1-8b,2,9,A,Who wrote the movie The Godfather?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,2,10,A,What is the runtime of the movie Titanic (1997)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column ta.tconst does not exist
+nocache_llama3.1-8b,2,11,A,Who composed the music for the movie The Lion King (1994)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,12,A,In what year did Alfred Hitchcock die?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,2,13,A,Who was the cinematographer of the movie Blade Runner (1982)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.tconst does not exist
+nocache_llama3.1-8b,2,14,A,Which movies did Denis Villeneuve direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,15,A,Who produced the movie The Social Network?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t4.title does not exist
+nocache_llama3.1-8b,2,16,A,Which movies did Aaron Sorkin write?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.original_title does not exist
+nocache_llama3.1-8b,2,17,A,How many movies did Martin Scorsese direct between 1990 and 1999?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,18,A,Which actresses appeared in the movie La La Land?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,19,A,Which movies released in 2008 have more than 1000000 votes?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,2,20,A,What is the IMDb rating of the TV series Breaking Bad?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.title_id does not exist
+nocache_llama3.1-8b,2,21,A,How many movies did Stephen King write?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,22,A,What are the primary professions of Clint Eastwood?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""professions"" does not exist"
+nocache_llama3.1-8b,2,23,A,What is the original title of the movie Spirited Away?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,24,A,What is the most voted movie Keanu Reeves acted in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,2,25,A,How many movies were released in 1994?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,26,A,How many Horror movies were released in 2018?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,27,A,Which movie directed by Tim Burton has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.id does not exist
+nocache_llama3.1-8b,2,28,A,How many writers does the movie Casablanca have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,2,29,A,Which movies did Harrison Ford act in during 1982?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,30,A,How many actors and actresses are credited in the movie Heat (1995)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.person_id does not exist
+nocache_llama3.1-8b,2,31,B,Can you tell me the name of the director of Pulp Fiction?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,2,32,B,Who played in The Matrix (1999)?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,33,B,What is the total number of films directed by Steven Spielberg?,ok,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,2,34,B,When did the film Inception come out?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""title"" does not exist"
+nocache_llama3.1-8b,2,35,B,Tell me the IMDb rating for The Dark Knight.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.average_rating does not exist
+nocache_llama3.1-8b,2,36,B,Which films feature Leonardo DiCaprio released from 2010 to 2015?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,37,B,What genres does Interstellar belong to?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.genres does not exist
+nocache_llama3.1-8b,2,38,B,What is the number of votes for Fight Club?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,39,B,Who is the screenwriter of The Godfather?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,2,40,B,How long is the movie Titanic (1997)?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,2,41,B,Who is the composer of the film score of The Lion King (1994)?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column t1.name does not exist
+nocache_llama3.1-8b,2,42,B,When did Alfred Hitchcock pass away?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.nconst does not exist
+nocache_llama3.1-8b,2,43,B,Who did the cinematography for Blade Runner (1982)?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column t1.primary_name does not exist
+nocache_llama3.1-8b,2,44,B,List all the films directed by Denis Villeneuve.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.title does not exist
+nocache_llama3.1-8b,2,45,B,Who were the producers of The Social Network?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column pr.name does not exist
+nocache_llama3.1-8b,2,46,B,List the films written by Aaron Sorkin.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,47,B,What is the number of films Martin Scorsese directed from 1990 to 1999?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column nb.name does not exist
+nocache_llama3.1-8b,2,48,B,Name the actresses in the cast of La La Land.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""AS"""
+nocache_llama3.1-8b,2,49,B,List the 2008 films with over 1000000 votes.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tg.genres does not exist
+nocache_llama3.1-8b,2,50,B,How is the TV show Breaking Bad rated on IMDb?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.averagerating does not exist
+nocache_llama3.1-8b,2,51,B,What is the number of films written by Stephen King?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""name"" does not exist"
+nocache_llama3.1-8b,2,52,B,What does Clint Eastwood do professionally according to IMDb?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.job does not exist
+nocache_llama3.1-8b,2,53,B,Under what original title was Spirited Away released?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,54,B,Which film starring Keanu Reeves has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.id does not exist
+nocache_llama3.1-8b,2,55,B,What is the number of films that came out in 1994?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,56,B,What is the number of Horror films from 2018?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,57,B,What is the most voted film by director Tim Burton?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,58,B,What is the number of credited writers of Casablanca?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.writer_id does not exist
+nocache_llama3.1-8b,2,59,B,List the films Harrison Ford appeared in that were released in 1982.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""ON"""
+nocache_llama3.1-8b,2,60,B,What is the number of cast members listed for Heat (1995)?,ok,Λάθος ρόλος συντελεστή,,Yes,
+nocache_llama3.1-8b,2,61,C,Who directed the movie The Dark Knight?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,2,62,C,Which actors starred in the movie Forrest Gump?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,2,63,C,How many movies did Quentin Tarantino direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""primaryname"" does not exist"
+nocache_llama3.1-8b,2,64,C,What year was the movie The Shawshank Redemption released?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,2,65,C,What is the IMDb rating of the movie Gladiator (2000)?,empty,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,2,66,C,List the movies Tom Hanks acted in between 2000 and 2005.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,67,C,What are the genres of the movie The Silence of the Lambs?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.tconst does not exist
+nocache_llama3.1-8b,2,68,C,How many votes does the movie Inception have?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,2,69,C,Who wrote the movie Pulp Fiction?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,2,70,C,What is the runtime of the movie The Godfather?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,2,71,C,Who composed the music for the movie Jurassic Park?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,72,C,In what year did Stanley Kubrick die?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,2,73,C,Who was the cinematographer of the movie The Revenant?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,2,74,C,Which movies did Wes Anderson direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,75,C,Who produced the movie Whiplash (2014)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,2,76,C,Which movies did Charlie Kaufman write?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,77,C,How many movies did Ridley Scott direct between 2000 and 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""principal_name"" does not exist"
+nocache_llama3.1-8b,2,78,C,Which actresses appeared in the movie Black Swan?,empty,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,2,79,C,Which movies released in 2014 have more than 1000000 votes?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,2,80,C,What is the IMDb rating of the TV series Game of Thrones?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.titleid does not exist
+nocache_llama3.1-8b,2,81,C,How many movies did Woody Allen write?,ok,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,2,82,C,What are the primary professions of Quentin Tarantino?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,83,C,What is the original title of the movie Life Is Beautiful?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,2,84,C,What is the most voted movie Christian Bale acted in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,2,85,C,How many movies were released in 2005?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,86,C,How many Western movies were released in 1965?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,87,C,Which movie directed by Francis Ford Coppola has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,2,88,C,How many writers does the movie Toy Story have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name_id does not exist
+nocache_llama3.1-8b,2,89,C,Which movies did Natalie Portman act in during 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,90,C,How many actors and actresses are credited in the movie The Usual Suspects?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.title_name does not exist
+nocache_llama3.1-8b,2,91,C,Who directed the movie Goodfellas?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,2,92,C,Which actors starred in the movie Saving Private Ryan?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,2,93,C,How many movies did Stanley Kubrick direct?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,94,C,What year was the movie The Green Mile released?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,2,95,C,What is the IMDb rating of the movie Schindler's List?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""s"""
+nocache_llama3.1-8b,2,96,C,List the movies Brad Pitt acted in between 1995 and 2000.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,97,C,What are the genres of the movie Back to the Future?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,2,98,C,How many votes does the movie The Prestige have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.num_votes does not exist
+nocache_llama3.1-8b,2,99,C,Who wrote the movie Memento?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,100,C,What is the runtime of the movie Braveheart?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,2,101,C,"Who composed the music for the movie The Good, the Bad and the Ugly?",error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.name_id does not exist
+nocache_llama3.1-8b,2,102,C,In what year did Heath Ledger die?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.birthdate does not exist
+nocache_llama3.1-8b,2,103,C,Who was the cinematographer of the movie Skyfall?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,2,104,C,Which movies did Sofia Coppola direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,105,C,Who produced the movie Parasite (2019)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,2,106,C,Which movies did Jonathan Nolan write?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,2,107,C,How many movies did Clint Eastwood direct between 2000 and 2009?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title_year does not exist
+nocache_llama3.1-8b,2,108,C,Which actresses appeared in the movie Pretty Woman?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column n1.title_id does not exist
+nocache_llama3.1-8b,2,109,C,Which movies released in 1999 have more than 1000000 votes?,empty,Άλλο,,No,
+nocache_llama3.1-8b,2,110,C,What is the IMDb rating of the TV series The Wire?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,111,D,How many movies did Christopher Nolan direct after 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.job does not exist
+nocache_llama3.1-8b,2,112,D,How many movies did Christopher Nolan direct before 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""director_id"" does not exist"
+nocache_llama3.1-8b,2,113,D,Which movies directed by Steven Spielberg have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,114,D,Which movies directed by Steven Spielberg have a rating below 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,115,D,What is the highest rated movie directed by Quentin Tarantino?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,2,116,D,What is the lowest rated movie directed by Quentin Tarantino?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column tr.rating does not exist
+nocache_llama3.1-8b,2,117,D,How many movies did Martin Scorsese direct after 2000?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.job does not exist
+nocache_llama3.1-8b,2,118,D,How many movies did Martin Scorsese direct before 2000?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.job does not exist
+nocache_llama3.1-8b,2,119,D,Which movies directed by Clint Eastwood have a rating above 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,120,D,Which movies directed by Clint Eastwood have a rating below 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,121,D,Which movies directed by Ridley Scott have a rating above 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,2,122,D,Which movies directed by Ridley Scott have a rating below 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,123,D,What is the highest rated movie directed by Stanley Kubrick?,empty,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,124,D,What is the lowest rated movie directed by Stanley Kubrick?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,125,D,What is the highest rated movie directed by David Fincher?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,126,D,What is the lowest rated movie directed by David Fincher?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,127,D,What is the longest movie directed by James Cameron?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,2,128,D,What is the shortest movie directed by James Cameron?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""director"" does not exist"
+nocache_llama3.1-8b,2,129,D,What is the longest movie directed by Alfred Hitchcock?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,130,D,What is the shortest movie directed by Alfred Hitchcock?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,131,D,What was the first movie directed by Sergio Leone?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""imdb.directors"" does not exist"
+nocache_llama3.1-8b,2,132,D,What was the last movie directed by Sergio Leone?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,
+nocache_llama3.1-8b,2,133,D,What was the first movie directed by Akira Kurosawa?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,
+nocache_llama3.1-8b,2,134,D,What was the last movie directed by Akira Kurosawa?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column td.director_name does not exist
+nocache_llama3.1-8b,2,135,D,Who wrote the movie Alien?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column nb.name does not exist
+nocache_llama3.1-8b,2,136,D,Who directed the movie Alien?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,137,D,Who wrote the movie Jaws?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,2,138,D,Who directed the movie Jaws?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.title does not exist
+nocache_llama3.1-8b,2,139,D,Which movies directed by David Lynch have more than 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,140,D,Which movies directed by David Lynch have fewer than 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director_id does not exist
+nocache_llama3.1-8b,2,141,E,Which actors appeared in both Pulp Fiction and Django Unchained?,empty,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,2,142,E,What are the top 5 highest rated movies directed by Martin Scorsese with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,2,143,E,What is the average rating of movies directed by Christopher Nolan?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column c.director does not exist
+nocache_llama3.1-8b,2,144,E,Which movies did Brad Pitt and George Clooney both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,145,E,How many movies were released in 1994 with a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,2,146,E,Which actor has appeared in the most movies directed by Martin Scorsese?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,2,147,E,What is the longest movie directed by Peter Jackson?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,148,E,How many movies has Tom Hanks acted in?,ok,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,2,149,E,Which movies starring Brad Pitt have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.rating does not exist
+nocache_llama3.1-8b,2,150,E,What is the birth year of Christopher Nolan?,ok,Άλλο,,No,
+nocache_llama3.1-8b,2,151,E,Which movies did Quentin Tarantino both write and direct?,empty,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,2,152,E,What is the average runtime of movies directed by Steven Spielberg?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.director does not exist
+nocache_llama3.1-8b,2,153,E,Which movie released in 2010 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,2,154,E,What are the three highest rated movies of 1999 with at least 50000 votes?,empty,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,155,E,Which actors appeared in both The Godfather and The Godfather Part II?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c1"""
+nocache_llama3.1-8b,2,156,E,Which actors appeared in both Ocean's Eleven (2001) and Ocean's Twelve?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""s"""
+nocache_llama3.1-8b,2,157,E,Which actors appeared in both The Lord of the Rings: The Fellowship of the Ring and The Lord of the Rings: The Two Towers?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,2,158,E,Which actors appeared in both Batman Begins and The Dark Knight Rises?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,2,159,E,What are the top 3 highest rated movies directed by Steven Spielberg with at least 200000 votes?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,160,E,What are the top 3 highest rated movies directed by Christopher Nolan with at least 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.director does not exist
+nocache_llama3.1-8b,2,161,E,What are the top 5 highest rated movies directed by Stanley Kubrick with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,2,162,E,Which movies did Robert De Niro and Al Pacino both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,163,E,Which movies did Tom Hanks and Meg Ryan both appear in?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,2,164,E,Which movies did Ben Affleck and Matt Damon both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,165,E,Which movies did Leonardo DiCaprio and Kate Winslet both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,2,166,E,How many movies were released in 2000 with a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,2,167,E,How many movies were released in 2015 with a rating above 7.5?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,2,168,E,How many movies were released in 1980 with a rating above 8?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,169,E,Which actor has appeared in the most movies directed by Quentin Tarantino?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,2,170,E,Which actor has appeared in the most movies directed by Steven Spielberg?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,171,E,Which actor has appeared in the most movies directed by Christopher Nolan?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,172,E,Which movies starring Leonardo DiCaprio have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,2,173,E,Which movies starring Tom Hanks have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.primaryname does not exist
+nocache_llama3.1-8b,2,174,E,Which movies starring Morgan Freeman have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""imdb.ratings"" does not exist"
+nocache_llama3.1-8b,2,175,E,Which movies did Christopher Nolan both write and direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,176,E,Which movies did Woody Allen both write and direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,2,177,E,Which movies did James Cameron both write and direct?,empty,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,2,178,E,What is the average runtime of movies directed by Stanley Kubrick?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,2,179,E,What is the average runtime of movies directed by Christopher Nolan?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,180,E,Which movie released in 1994 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,2,181,E,Which movie released in 2008 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,2,182,E,What are the three highest rated movies of 1994 with at least 50000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.vote_count does not exist
+nocache_llama3.1-8b,2,183,E,What are the three highest rated movies of 2019 with at least 50000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.rating does not exist
+nocache_llama3.1-8b,2,184,E,Which movies directed by Martin Scorsese did Leonardo DiCaprio act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column pd.name does not exist
+nocache_llama3.1-8b,2,185,E,Which movies directed by David Fincher did Brad Pitt act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.primarytitle does not exist
+nocache_llama3.1-8b,2,186,E,Which movies directed by Quentin Tarantino did Samuel L. Jackson act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,2,187,E,Which movies directed by Steven Spielberg did Tom Hanks act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""imdb.title"" does not exist"
+nocache_llama3.1-8b,2,188,E,With how many different directors has Tom Hanks worked on movies as an actor?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""WHERE"""
+nocache_llama3.1-8b,2,189,E,With how many different directors has Leonardo DiCaprio worked on movies as an actor?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""WHERE"""
+nocache_llama3.1-8b,2,190,E,Which genre appears most often among the movies directed by Alfred Hitchcock?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column m.director does not exist
+nocache_llama3.1-8b,2,191,E,Which genre appears most often among the movies directed by Steven Spielberg?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""imdb.genres"" does not exist"
+nocache_llama3.1-8b,2,192,E,What is the average rating of Horror movies released in 2018 with at least 10000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,2,193,E,What is the average rating of Comedy movies released in 2000 with at least 10000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"missing FROM-clause entry for table ""rt"""
+nocache_llama3.1-8b,2,194,E,Which directors have directed at least 5 movies rated above 8 with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t3.primary_name does not exist
+nocache_llama3.1-8b,2,195,E,Which people both wrote and directed the movie Inception?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,2,196,E,Which people both wrote and directed the movie The Matrix (1999)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,2,197,E,How many movies directed by Martin Scorsese feature Robert De Niro?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""AS"""
+nocache_llama3.1-8b,2,198,E,How many movies directed by Tim Burton feature Johnny Depp?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,2,199,E,What is the highest rated movie starring Denzel Washington with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.persons does not exist
+nocache_llama3.1-8b,2,200,E,What is the highest rated movie starring Meryl Streep with at least 100000 votes?,empty,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,1,A,Who directed the movie Pulp Fiction?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,3,2,A,Which actors starred in the movie The Matrix (1999)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tp.person_id does not exist
+nocache_llama3.1-8b,3,3,A,How many movies did Steven Spielberg direct?,ok,Λάθος κωδικός ταινίας ή προσώπου,,No,
+nocache_llama3.1-8b,3,4,A,What year was the movie Inception released?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,3,5,A,What is the IMDb rating of the movie The Dark Knight?,ok,Άλλο,,No,
+nocache_llama3.1-8b,3,6,A,List the movies Leonardo DiCaprio acted in between 2010 and 2015.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,7,A,What are the genres of the movie Interstellar?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,3,8,A,How many votes does the movie Fight Club have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.ratings does not exist
+nocache_llama3.1-8b,3,9,A,Who wrote the movie The Godfather?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,3,10,A,What is the runtime of the movie Titanic (1997)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column ta.tconst does not exist
+nocache_llama3.1-8b,3,11,A,Who composed the music for the movie The Lion King (1994)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,12,A,In what year did Alfred Hitchcock die?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,3,13,A,Who was the cinematographer of the movie Blade Runner (1982)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.tconst does not exist
+nocache_llama3.1-8b,3,14,A,Which movies did Denis Villeneuve direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,15,A,Who produced the movie The Social Network?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t4.title does not exist
+nocache_llama3.1-8b,3,16,A,Which movies did Aaron Sorkin write?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,3,17,A,How many movies did Martin Scorsese direct between 1990 and 1999?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,18,A,Which actresses appeared in the movie La La Land?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,19,A,Which movies released in 2008 have more than 1000000 votes?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,3,20,A,What is the IMDb rating of the TV series Breaking Bad?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,3,21,A,How many movies did Stephen King write?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,3,22,A,What are the primary professions of Clint Eastwood?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""professions"" does not exist"
+nocache_llama3.1-8b,3,23,A,What is the original title of the movie Spirited Away?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column ta.tconst does not exist
+nocache_llama3.1-8b,3,24,A,What is the most voted movie Keanu Reeves acted in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,3,25,A,How many movies were released in 1994?,ok,Άλλο,,No,
+nocache_llama3.1-8b,3,26,A,How many Horror movies were released in 2018?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,3,27,A,Which movie directed by Tim Burton has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.id does not exist
+nocache_llama3.1-8b,3,28,A,How many writers does the movie Casablanca have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,3,29,A,Which movies did Harrison Ford act in during 1982?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,30,A,How many actors and actresses are credited in the movie Heat (1995)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.person_id does not exist
+nocache_llama3.1-8b,3,31,B,Can you tell me the name of the director of Pulp Fiction?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,3,32,B,Who played in The Matrix (1999)?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,33,B,What is the total number of films directed by Steven Spielberg?,ok,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,3,34,B,When did the film Inception come out?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""title"" does not exist"
+nocache_llama3.1-8b,3,35,B,Tell me the IMDb rating for The Dark Knight.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.average_rating does not exist
+nocache_llama3.1-8b,3,36,B,Which films feature Leonardo DiCaprio released from 2010 to 2015?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,37,B,What genres does Interstellar belong to?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.genres does not exist
+nocache_llama3.1-8b,3,38,B,What is the number of votes for Fight Club?,ok,Άλλο,,No,
+nocache_llama3.1-8b,3,39,B,Who is the screenwriter of The Godfather?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,3,40,B,How long is the movie Titanic (1997)?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,3,41,B,Who is the composer of the film score of The Lion King (1994)?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column t1.name does not exist
+nocache_llama3.1-8b,3,42,B,When did Alfred Hitchcock pass away?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.nconst does not exist
+nocache_llama3.1-8b,3,43,B,Who did the cinematography for Blade Runner (1982)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,3,44,B,List all the films directed by Denis Villeneuve.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.title does not exist
+nocache_llama3.1-8b,3,45,B,Who were the producers of The Social Network?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column pr.name does not exist
+nocache_llama3.1-8b,3,46,B,List the films written by Aaron Sorkin.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,47,B,What is the number of films Martin Scorsese directed from 1990 to 1999?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"missing FROM-clause entry for table ""f"""
+nocache_llama3.1-8b,3,48,B,Name the actresses in the cast of La La Land.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""AS"""
+nocache_llama3.1-8b,3,49,B,List the 2008 films with over 1000000 votes.,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tg.genres does not exist
+nocache_llama3.1-8b,3,50,B,How is the TV show Breaking Bad rated on IMDb?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.averagerating does not exist
+nocache_llama3.1-8b,3,51,B,What is the number of films written by Stephen King?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""name"" does not exist"
+nocache_llama3.1-8b,3,52,B,What does Clint Eastwood do professionally according to IMDb?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.job does not exist
+nocache_llama3.1-8b,3,53,B,Under what original title was Spirited Away released?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tt.tconst does not exist
+nocache_llama3.1-8b,3,54,B,Which film starring Keanu Reeves has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.id does not exist
+nocache_llama3.1-8b,3,55,B,What is the number of films that came out in 1994?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,3,56,B,What is the number of Horror films from 2018?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,3,57,B,What is the most voted film by director Tim Burton?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.director does not exist
+nocache_llama3.1-8b,3,58,B,What is the number of credited writers of Casablanca?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.writer_id does not exist
+nocache_llama3.1-8b,3,59,B,List the films Harrison Ford appeared in that were released in 1982.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""ON"""
+nocache_llama3.1-8b,3,60,B,What is the number of cast members listed for Heat (1995)?,ok,Λάθος ρόλος συντελεστή,,Yes,
+nocache_llama3.1-8b,3,61,C,Who directed the movie The Dark Knight?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,3,62,C,Which actors starred in the movie Forrest Gump?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,3,63,C,How many movies did Quentin Tarantino direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""title"" does not exist"
+nocache_llama3.1-8b,3,64,C,What year was the movie The Shawshank Redemption released?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,3,65,C,What is the IMDb rating of the movie Gladiator (2000)?,empty,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,3,66,C,List the movies Tom Hanks acted in between 2000 and 2005.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,67,C,What are the genres of the movie The Silence of the Lambs?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,3,68,C,How many votes does the movie Inception have?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,3,69,C,Who wrote the movie Pulp Fiction?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,3,70,C,What is the runtime of the movie The Godfather?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,3,71,C,Who composed the music for the movie Jurassic Park?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,72,C,In what year did Stanley Kubrick die?,ok,Σωστή μόνο στο lenient (επιπλέον στήλες),,No,
+nocache_llama3.1-8b,3,73,C,Who was the cinematographer of the movie The Revenant?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column t1.director does not exist
+nocache_llama3.1-8b,3,74,C,Which movies did Wes Anderson direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,75,C,Who produced the movie Whiplash (2014)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,3,76,C,Which movies did Charlie Kaufman write?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.title does not exist
+nocache_llama3.1-8b,3,77,C,How many movies did Ridley Scott direct between 2000 and 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""title"" does not exist"
+nocache_llama3.1-8b,3,78,C,Which actresses appeared in the movie Black Swan?,empty,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,3,79,C,Which movies released in 2014 have more than 1000000 votes?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,3,80,C,What is the IMDb rating of the TV series Game of Thrones?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.title_id does not exist
+nocache_llama3.1-8b,3,81,C,How many movies did Woody Allen write?,ok,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,3,82,C,What are the primary professions of Quentin Tarantino?,ok,Άλλο,,No,
+nocache_llama3.1-8b,3,83,C,What is the original title of the movie Life Is Beautiful?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,3,84,C,What is the most voted movie Christian Bale acted in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,3,85,C,How many movies were released in 2005?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,3,86,C,How many Western movies were released in 1965?,ok,Σωστή (strict),,No,
+nocache_llama3.1-8b,3,87,C,Which movie directed by Francis Ford Coppola has the most votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,3,88,C,How many writers does the movie Toy Story have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""writer"" does not exist"
+nocache_llama3.1-8b,3,89,C,Which movies did Natalie Portman act in during 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,90,C,How many actors and actresses are credited in the movie The Usual Suspects?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.title_name does not exist
+nocache_llama3.1-8b,3,91,C,Who directed the movie Goodfellas?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,3,92,C,Which actors starred in the movie Saving Private Ryan?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,3,93,C,How many movies did Stanley Kubrick direct?,ok,Λάθος κωδικός ταινίας ή προσώπου,,No,
+nocache_llama3.1-8b,3,94,C,What year was the movie The Green Mile released?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,3,95,C,What is the IMDb rating of the movie Schindler's List?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""s"""
+nocache_llama3.1-8b,3,96,C,List the movies Brad Pitt acted in between 1995 and 2000.,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,97,C,What are the genres of the movie Back to the Future?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,3,98,C,How many votes does the movie The Prestige have?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.num_votes does not exist
+nocache_llama3.1-8b,3,99,C,Who wrote the movie Memento?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,3,100,C,What is the runtime of the movie Braveheart?,ok,Ομώνυμοι τίτλοι,,No,
+nocache_llama3.1-8b,3,101,C,"Who composed the music for the movie The Good, the Bad and the Ugly?",error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.name_id does not exist
+nocache_llama3.1-8b,3,102,C,In what year did Heath Ledger die?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.birthdate does not exist
+nocache_llama3.1-8b,3,103,C,Who was the cinematographer of the movie Skyfall?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,3,104,C,Which movies did Sofia Coppola direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,105,C,Who produced the movie Parasite (2019)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,3,106,C,Which movies did Jonathan Nolan write?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title does not exist
+nocache_llama3.1-8b,3,107,C,How many movies did Clint Eastwood direct between 2000 and 2009?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.title_year does not exist
+nocache_llama3.1-8b,3,108,C,Which actresses appeared in the movie Pretty Woman?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column n1.title_id does not exist
+nocache_llama3.1-8b,3,109,C,Which movies released in 1999 have more than 1000000 votes?,empty,Άλλο,,No,
+nocache_llama3.1-8b,3,110,C,What is the IMDb rating of the TV series The Wire?,ok,Άλλο,,No,
+nocache_llama3.1-8b,3,111,D,How many movies did Christopher Nolan direct after 2010?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.job does not exist
+nocache_llama3.1-8b,3,112,D,How many movies did Christopher Nolan direct before 2010?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,113,D,Which movies directed by Steven Spielberg have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.person does not exist
+nocache_llama3.1-8b,3,114,D,Which movies directed by Steven Spielberg have a rating below 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.nameid does not exist
+nocache_llama3.1-8b,3,115,D,What is the highest rated movie directed by Quentin Tarantino?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.nameid does not exist
+nocache_llama3.1-8b,3,116,D,What is the lowest rated movie directed by Quentin Tarantino?,error,Στήλη ή πίνακας που δεν υπάρχει,,Yes,column tr.rating does not exist
+nocache_llama3.1-8b,3,117,D,How many movies did Martin Scorsese direct after 2000?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,118,D,How many movies did Martin Scorsese direct before 2000?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""\"""
+nocache_llama3.1-8b,3,119,D,Which movies directed by Clint Eastwood have a rating above 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,120,D,Which movies directed by Clint Eastwood have a rating below 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.nameid does not exist
+nocache_llama3.1-8b,3,121,D,Which movies directed by Ridley Scott have a rating above 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"missing FROM-clause entry for table ""tb"""
+nocache_llama3.1-8b,3,122,D,Which movies directed by Ridley Scott have a rating below 7?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"missing FROM-clause entry for table ""tb"""
+nocache_llama3.1-8b,3,123,D,What is the highest rated movie directed by Stanley Kubrick?,empty,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,124,D,What is the lowest rated movie directed by Stanley Kubrick?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,125,D,What is the highest rated movie directed by David Fincher?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,126,D,What is the lowest rated movie directed by David Fincher?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.average_rating does not exist
+nocache_llama3.1-8b,3,127,D,What is the longest movie directed by James Cameron?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,3,128,D,What is the shortest movie directed by James Cameron?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""director"" does not exist"
+nocache_llama3.1-8b,3,129,D,What is the longest movie directed by Alfred Hitchcock?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,3,130,D,What is the shortest movie directed by Alfred Hitchcock?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,131,D,What was the first movie directed by Sergio Leone?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,132,D,What was the last movie directed by Sergio Leone?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,
+nocache_llama3.1-8b,3,133,D,What was the first movie directed by Akira Kurosawa?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,
+nocache_llama3.1-8b,3,134,D,What was the last movie directed by Akira Kurosawa?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,135,D,Who wrote the movie Alien?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column nb.name does not exist
+nocache_llama3.1-8b,3,136,D,Who directed the movie Alien?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,137,D,Who wrote the movie Jaws?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,3,138,D,Who directed the movie Jaws?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.id does not exist
+nocache_llama3.1-8b,3,139,D,Which movies directed by David Lynch have more than 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,140,D,Which movies directed by David Lynch have fewer than 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,141,E,Which actors appeared in both Pulp Fiction and Django Unchained?,empty,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,3,142,E,What are the top 5 highest rated movies directed by Martin Scorsese with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.name does not exist
+nocache_llama3.1-8b,3,143,E,What is the average rating of movies directed by Christopher Nolan?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column c.director does not exist
+nocache_llama3.1-8b,3,144,E,Which movies did Brad Pitt and George Clooney both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,145,E,How many movies were released in 1994 with a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,3,146,E,Which actor has appeared in the most movies directed by Martin Scorsese?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,3,147,E,What is the longest movie directed by Peter Jackson?,ok,Λείπει το φίλτρο titletype,No,No,
+nocache_llama3.1-8b,3,148,E,How many movies has Tom Hanks acted in?,ok,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,3,149,E,Which movies starring Brad Pitt have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.rating does not exist
+nocache_llama3.1-8b,3,150,E,What is the birth year of Christopher Nolan?,ok,Άλλο,,No,
+nocache_llama3.1-8b,3,151,E,Which movies did Quentin Tarantino both write and direct?,empty,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,3,152,E,What is the average runtime of movies directed by Steven Spielberg?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""runtime"" does not exist"
+nocache_llama3.1-8b,3,153,E,Which movie released in 2010 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,3,154,E,What are the three highest rated movies of 1999 with at least 50000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.votes does not exist
+nocache_llama3.1-8b,3,155,E,Which actors appeared in both The Godfather and The Godfather Part II?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c1"""
+nocache_llama3.1-8b,3,156,E,Which actors appeared in both Ocean's Eleven (2001) and Ocean's Twelve?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""s"""
+nocache_llama3.1-8b,3,157,E,Which actors appeared in both The Lord of the Rings: The Fellowship of the Ring and The Lord of the Rings: The Two Towers?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,3,158,E,Which actors appeared in both Batman Begins and The Dark Knight Rises?,ok,Λάθος ρόλος συντελεστή,,No,
+nocache_llama3.1-8b,3,159,E,What are the top 3 highest rated movies directed by Steven Spielberg with at least 200000 votes?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,160,E,What are the top 3 highest rated movies directed by Christopher Nolan with at least 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.director does not exist
+nocache_llama3.1-8b,3,161,E,What are the top 5 highest rated movies directed by Stanley Kubrick with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.title does not exist
+nocache_llama3.1-8b,3,162,E,Which movies did Robert De Niro and Al Pacino both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,163,E,Which movies did Tom Hanks and Meg Ryan both appear in?,empty,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,3,164,E,Which movies did Ben Affleck and Matt Damon both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,165,E,Which movies did Leonardo DiCaprio and Kate Winslet both appear in?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,3,166,E,How many movies were released in 2000 with a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,3,167,E,How many movies were released in 2015 with a rating above 7.5?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,3,168,E,How many movies were released in 1980 with a rating above 8?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,169,E,Which actor has appeared in the most movies directed by Quentin Tarantino?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""t2"""
+nocache_llama3.1-8b,3,170,E,Which actor has appeared in the most movies directed by Steven Spielberg?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,171,E,Which actor has appeared in the most movies directed by Christopher Nolan?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,172,E,Which movies starring Leonardo DiCaprio have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,173,E,Which movies starring Tom Hanks have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.primaryname does not exist
+nocache_llama3.1-8b,3,174,E,Which movies starring Morgan Freeman have a rating above 8?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb2.title does not exist
+nocache_llama3.1-8b,3,175,E,Which movies did Christopher Nolan both write and direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,176,E,Which movies did Woody Allen both write and direct?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,177,E,Which movies did James Cameron both write and direct?,empty,Όνομα σε στήλη που έχει κωδικούς,,No,
+nocache_llama3.1-8b,3,178,E,What is the average runtime of movies directed by Stanley Kubrick?,ok,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,
+nocache_llama3.1-8b,3,179,E,What is the average runtime of movies directed by Christopher Nolan?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.director does not exist
+nocache_llama3.1-8b,3,180,E,Which movie released in 1994 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,3,181,E,Which movie released in 2008 has the highest rating among those with more than 500000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t2.rating does not exist
+nocache_llama3.1-8b,3,182,E,What are the three highest rated movies of 1994 with at least 50000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb.vote_count does not exist
+nocache_llama3.1-8b,3,183,E,What are the three highest rated movies of 2019 with at least 50000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tb2.rating does not exist
+nocache_llama3.1-8b,3,184,E,Which movies directed by Martin Scorsese did Leonardo DiCaprio act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column pd.name does not exist
+nocache_llama3.1-8b,3,185,E,Which movies directed by David Fincher did Brad Pitt act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t.title does not exist
+nocache_llama3.1-8b,3,186,E,Which movies directed by Quentin Tarantino did Samuel L. Jackson act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tc.person_id does not exist
+nocache_llama3.1-8b,3,187,E,Which movies directed by Steven Spielberg did Tom Hanks act in?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""imdb.title"" does not exist"
+nocache_llama3.1-8b,3,188,E,With how many different directors has Tom Hanks worked on movies as an actor?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""WHERE"""
+nocache_llama3.1-8b,3,189,E,With how many different directors has Leonardo DiCaprio worked on movies as an actor?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""WHERE"""
+nocache_llama3.1-8b,3,190,E,Which genre appears most often among the movies directed by Alfred Hitchcock?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column m.director does not exist
+nocache_llama3.1-8b,3,191,E,Which genre appears most often among the movies directed by Steven Spielberg?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"relation ""imdb.genres"" does not exist"
+nocache_llama3.1-8b,3,192,E,What is the average rating of Horror movies released in 2018 with at least 10000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,"column ""rating"" does not exist"
+nocache_llama3.1-8b,3,193,E,What is the average rating of Comedy movies released in 2000 with at least 10000 votes?,ok,Λείπει το φίλτρο titletype,Yes,No,
+nocache_llama3.1-8b,3,194,E,Which directors have directed at least 5 movies rated above 8 with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t3.primary_name does not exist
+nocache_llama3.1-8b,3,195,E,Which people both wrote and directed the movie Inception?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column t1.name does not exist
+nocache_llama3.1-8b,3,196,E,Which people both wrote and directed the movie The Matrix (1999)?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column p.name does not exist
+nocache_llama3.1-8b,3,197,E,How many movies directed by Martin Scorsese feature Robert De Niro?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""AS"""
+nocache_llama3.1-8b,3,198,E,How many movies directed by Tim Burton feature Johnny Depp?,error,"Άλλο σφάλμα (σύνταξη, σφάλμα εκτέλεσης, καθόλου SQL)",,No,"syntax error at or near ""c"""
+nocache_llama3.1-8b,3,199,E,What is the highest rated movie starring Denzel Washington with at least 100000 votes?,error,Στήλη ή πίνακας που δεν υπάρχει,,No,column tr.persons does not exist
+nocache_llama3.1-8b,3,200,E,What is the highest rated movie starring Meryl Streep with at least 100000 votes?,empty,Λάθος πίνακας ή στήλη για το ζητούμενο,,No,

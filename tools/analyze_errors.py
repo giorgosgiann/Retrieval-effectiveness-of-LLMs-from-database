@@ -3,8 +3,8 @@
     pip install sqlglot
     PGUSER=imdb_reader PGPASSWORD=... python tools/analyze_errors.py
 
-Διαβάζει μόνο τα CSV του results/ για 4 ρυθμίσεις (nocache, fixed_examples, cosine_verified, bertscore_verified)
-και γράφει το results/error_analysis.csv, μία γραμμή ανά ερώτηση και run. Δεν τρέχει τον agent.
+Διαβάζει μόνο τα CSV του results/ για 5 ρυθμίσεις (nocache, fixed_examples, cosine_verified, bertscore_verified με Qwen, και
+nocache με Llama 3.1 8B) και γράφει το results/error_analysis.csv, μία γραμμή ανά ερώτηση και run. Δεν τρέχει τον agent.
 
 Η βάση χρειάζεται μόνο για το είδος του σφάλματος: κάθε SQL που είχε αποτύχει περνά από EXPLAIN, άρα δεν εκτελείται.
 Αρκεί και μια κενή βάση με το ίδιο σχήμα:
@@ -34,9 +34,10 @@ from sql_utils import check_read_only_sql, strip_trailing_semicolons  # noqa: E4
 from summarize import load_runs  # noqa: E402
 
 logging.getLogger("sqlglot").setLevel(logging.CRITICAL)
-CONFIGS = ["nocache", "fixed_examples", "cosine_verified", "bertscore_verified"]
+QWEN_CONFIGS = ["nocache", "fixed_examples", "cosine_verified", "bertscore_verified"]
+CONFIGS = QWEN_CONFIGS + ["nocache_llama3.1-8b"]
 # Από αυτές μαζεύονται οι σωστοί κωδικοί. Σταθερή λίστα, ώστε νέα runs στο results/ να μην αλλάζουν την ανάλυση.
-ID_CONFIGS = CONFIGS + ["cosine_unverified", "bertscore_unverified"]
+ID_CONFIGS = QWEN_CONFIGS + ["cosine_unverified", "bertscore_unverified"]
 
 CORRECT = "Σωστή (strict)"
 EXTRA_COLUMNS = "Σωστή μόνο στο lenient (επιπλέον στήλες)"
